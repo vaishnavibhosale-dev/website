@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#d9c9c4">
 <link rel="preload" as="image" href="img/home/door-scene.webp">
 <link rel="preload" as="image" href="img/home/door-leaf.webp">
+<link rel="preload" as="image" href="img/home/door-threshold.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -61,9 +62,17 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #door{will-change:opacity}
 .scene{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform}
 .scene>img.sc{position:absolute;left:0;top:0;width:1672px;height:941px}
-.leaf{position:absolute;left:753px;top:343px;width:184px;height:357px;transform-origin:0 50%;will-change:transform;backface-visibility:hidden}
+.leaf{position:absolute;left:753px;top:343px;width:184px;height:357px;transform-origin:0 50%;will-change:transform;backface-visibility:hidden;border-radius:1px;box-shadow:0 0 0 .6px rgba(140,86,88,.35)}
 .leaf img{width:100%;height:100%}
 .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,30,0),rgba(60,30,30,.55));opacity:var(--shade,0)}
+.reveal{position:absolute;left:752px;top:342px;width:186px;height:359px;pointer-events:none;
+  background:
+   linear-gradient(90deg,rgba(150,98,100,.98),rgba(176,120,121,.92) 5%,rgba(122,76,78,.7) 8%,rgba(70,40,43,.25) 13%,rgba(60,35,38,0) 22%),
+   linear-gradient(270deg,rgba(104,62,65,.98),rgba(132,82,84,.85) 5%,rgba(90,52,55,.45) 9%,rgba(60,35,38,0) 18%),
+   linear-gradient(180deg,rgba(96,56,59,.98),rgba(140,90,92,.7) 4%,rgba(80,46,49,.3) 9%,rgba(60,35,38,0) 16%),
+   linear-gradient(0deg,rgba(55,38,32,.6),rgba(55,38,32,0) 8%);
+  box-shadow:inset 0 0 38px 12px rgba(44,24,27,.5)}
+.threshold{position:absolute;left:733px;top:640px;width:215px;height:72px;pointer-events:none}
 .spill{position:absolute;left:700px;top:300px;width:290px;height:440px;pointer-events:none;opacity:0;mix-blend-mode:screen;
   background:radial-gradient(50% 50% at 50% 55%,rgba(255,236,228,.9),rgba(255,226,214,0) 70%)}
 
@@ -167,8 +176,10 @@ footer nav a:hover{border-color:#efe6e2}
       <div class="scene" id="scene">
         <img class="sc" src="img/home/door-scene.webp" alt="A pink door overgrown with roses, standing alone in a sunlit meadow" width="1672" height="941">
         <div class="spill" id="spill"></div>
-        <div class="leaf" id="leaf"><img src="img/home/door-leaf.webp" alt="" width="184" height="357"></div>
         <div class="pour" id="pour"></div>
+        <div class="reveal" aria-hidden="true"></div>
+        <div class="leaf" id="leaf"><img src="img/home/door-leaf.webp" alt="" width="184" height="357"></div>
+        <img class="threshold" src="img/home/door-threshold.webp" alt="" width="215" height="72">
       </div>
     </div>
     <div class="mist" id="mist" aria-hidden="true">
@@ -294,9 +305,9 @@ function render(force){
   scene.style.transform=`translate(${cx-D.hx*S}px,${cy-D.hy*S}px) scale(${S})`;
   leaf.style.transform=`perspective(620px) rotateY(${open*84}deg)`;
   leaf.style.setProperty('--shade',(open*.9).toFixed(3));
-  spill.style.opacity=Math.sin(open*Math.PI)*.6*(1-through);
+  spill.style.opacity=Math.sin(open*Math.PI)*.28*(1-through);
   const pr=seg(p,.26,.56);
-  pour.style.opacity=(Math.min(1,pr*1.6)*.95).toFixed(3);
+  pour.style.opacity=(Math.min(1,pr*1.6)*.62).toFixed(3);
   pour.style.transform=`scale(${1+pr*1.4})`;
 
   // 3. the mist fills the screen while we cross the threshold, then thins over the garden
@@ -314,13 +325,13 @@ function render(force){
   // 4. the garden emerges from the mist and settles into focus
   const settle=ease(seg(p,.52,.94));
   const gz=reduce?1:lerp(1.3,1,settle);
-  const blur=reduce?0:lerp(8,0,seg(p,.58,.88));
+  const blur=reduce?0:lerp(3.5,0,seg(p,.58,.88));
   const par=seg(p,.86,.92);
   const ox=mx*par*-14, oy=my*par*-8;
   const GS=g0*gz;
   const gcx=vw/2, gcy=vh/2;
   gc.style.transform=`translate(${gcx+(gx-gcx)*gz+ox}px,${gcy+(gy-gcy)*gz+oy}px) scale(${GS})`;
-  garden.style.filter=blur>.05?`blur(${blur.toFixed(2)}px) brightness(${lerp(1.12,1,settle).toFixed(3)})`:'none';
+  garden.style.filter=blur>.05?`blur(${blur.toFixed(2)}px) brightness(${lerp(1.05,1,settle).toFixed(3)})`:'none';
 
   const ui=seg(p,.86,.94);
   gui.style.opacity=ui;
