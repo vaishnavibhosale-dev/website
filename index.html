@@ -33,25 +33,29 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .layer{position:absolute;inset:0;overflow:hidden}
 
 /* garden (behind the door) */
-.canvas{position:absolute;left:0;top:0;width:2400px;height:2400px;transform-origin:0 0;will-change:transform}
+.canvas{position:absolute;left:0;top:0;width:1672px;height:2400px;transform-origin:0 0;will-change:transform}
 .canvas>img{position:absolute;pointer-events:none}
-.canvas .bg{left:0;top:0;width:2400px;height:2400px}
+.canvas .bg{left:0;top:0;width:1672px;height:2400px}
 .refl{opacity:.86;transition:opacity .5s ease,filter .5s ease}
 .refl.on{opacity:1;filter:brightness(1.12) saturate(1.08)}
 #garden{will-change:filter}
-.fog{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen;opacity:.55;
-  background:
-   radial-gradient(40% 22% at 30% 62%,rgba(246,232,228,.55),transparent 70%),
-   radial-gradient(35% 20% at 72% 70%,rgba(246,232,228,.45),transparent 70%),
-   radial-gradient(50% 30% at 50% 30%,rgba(250,240,236,.35),transparent 70%);
-  animation:drift 26s ease-in-out infinite alternate}
-.fog.f2{opacity:.4;animation-duration:34s;animation-direction:alternate-reverse;transform:scaleX(-1)}
-@keyframes drift{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,-2%,0)}}
-.hits{position:absolute;left:0;top:0;width:2400px;height:2400px;overflow:visible}
+.hits{position:absolute;left:0;top:0;width:1672px;height:2400px;overflow:visible}
 .hits a{outline:none;cursor:pointer}
 .hits polygon{fill:rgba(255,255,255,0);stroke:rgba(255,244,240,0);stroke-width:5;transition:stroke .4s,fill .4s;vector-effect:non-scaling-stroke}
 .hits a.on polygon,.hits a:focus-visible polygon{stroke:rgba(255,244,240,.9);fill:rgba(255,246,242,.06);filter:url(#glow)}
 #garden.locked .hits{pointer-events:none}
+
+
+/* mist: pours from the doorway, fills the screen as we pass through, then thins over the garden */
+.mist{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;will-change:opacity}
+.mist .m{position:absolute;inset:-12%;will-change:transform}
+.mist i{position:absolute;inset:0;width:200%;background:url(img/home/fog-a.webp) 0 0/50% 100% repeat-x;animation:mist 48s linear infinite}
+.mist .m2 i{background-image:url(img/home/fog-b.webp);animation-duration:70s;animation-direction:reverse;opacity:.85}
+.mist .wash{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,rgba(246,236,233,.95),rgba(240,228,226,.7) 60%,rgba(232,220,218,.55))}
+@keyframes mist{to{transform:translateX(-50%)}}
+.pour{position:absolute;left:640px;top:250px;width:410px;height:560px;pointer-events:none;opacity:0;transform-origin:50% 60%;
+  background:url(img/home/fog-a.webp) center/cover;
+  -webkit-mask:radial-gradient(closest-side,#000 35%,transparent);mask:radial-gradient(closest-side,#000 35%,transparent)}
 
 /* door scene */
 #door{will-change:opacity}
@@ -126,7 +130,7 @@ footer nav a:hover{border-color:#efe6e2}
   .brandmark{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
-  .fog{animation:none}
+  .mist i{animation:none}
   .intro .cue span.line{animation:none}
 }
 </style>
@@ -141,22 +145,21 @@ footer nav a:hover{border-color:#efe6e2}
     <!-- the garden of mirrors, waiting behind the door -->
     <div class="layer" id="garden">
       <div class="canvas" id="gcanvas">
-        <img class="bg" src="img/home/garden.webp" alt="" width="2400" height="2400" decoding="async">
-        <img class="refl" data-k="internship" src="img/home/refl-internship.webp" alt="" style="left:728px;top:645px;width:178px;height:945px">
-        <img class="refl" data-k="research"   src="img/home/refl-research.webp"   alt="" style="left:915px;top:950px;width:135px;height:442px">
-        <img class="refl" data-k="styling"    src="img/home/refl-styling.webp"    alt="" style="left:1128px;top:996px;width:124px;height:394px">
-        <img class="refl" data-k="brand"      src="img/home/refl-brand.webp"      alt="" style="left:1329px;top:1056px;width:92px;height:336px">
-        <img class="refl" data-k="cutting"    src="img/home/refl-cutting.webp"    alt="" style="left:1599px;top:704px;width:216px;height:926px">
-        <svg class="hits" viewBox="0 0 2400 2400" aria-label="Projects">
-          <defs><filter id="glow" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-          <a href="internship.html" data-k="internship" aria-label="Chapter 1, Summer internship at Blanco"><polygon points="732,650 819,723 901,1552 800,1585"/></a>
-          <a href="research.html"   data-k="research"   aria-label="Chapter 2, Fashion design research: Casa Reimagined"><polygon points="919,954 1017,978 1046,1387 943,1387"/></a>
-          <a href="styling.html"    data-k="styling"    aria-label="Chapter 3, Styling and photography: The Living Architecture"><polygon points="1132,1000 1229,1007 1248,1385 1150,1385"/></a>
-          <a href="brand.html"      data-k="brand"      aria-label="Chapter 4, Brand management: Raw Mango"><polygon points="1360,1061 1416,1068 1394,1387 1334,1383"/></a>
-          <a href="cutting.html"    data-k="cutting"    aria-label="Chapter 5, Cutting-edge fashion: Future Ritualism"><polygon points="1677,785 1811,708 1783,1625 1603,1580"/></a>
+        <img class="bg" src="img/home/garden.webp" alt="" width="1672" height="2400" decoding="async">
+        <img class="refl" data-k="internship" src="img/home/refl-internship.webp" alt="" style="left:358px;top:767px;width:176px;height:846px">
+        <img class="refl" data-k="research" src="img/home/refl-research.webp" alt="" style="left:553px;top:1029px;width:134px;height:376px">
+        <img class="refl" data-k="styling" src="img/home/refl-styling.webp" alt="" style="left:766px;top:1073px;width:100px;height:312px">
+        <img class="refl" data-k="brand" src="img/home/refl-brand.webp" alt="" style="left:1001px;top:1070px;width:95px;height:353px">
+        <img class="refl" data-k="cutting" src="img/home/refl-cutting.webp" alt="" style="left:1216px;top:813px;width:181px;height:780px">
+        <svg class="hits" viewBox="0 0 1672 2400" aria-label="Projects">
+          <defs><filter id="glow" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <a href="internship.html" data-k="internship" aria-label="Chapter 1, Summer internship at Blanco"><polygon points="362,771 449,839 530,1569 452,1609"/></a>
+          <a href="research.html" data-k="research" aria-label="Chapter 2, Fashion design research: Casa Reimagined"><polygon points="557,1033 650,1052 683,1401 578,1397"/></a>
+          <a href="styling.html" data-k="styling" aria-label="Chapter 3, Styling and photography: The Living Architecture"><polygon points="770,1077 851,1083 862,1369 781,1381"/></a>
+          <a href="brand.html" data-k="brand" aria-label="Chapter 4, Brand management: Raw Mango"><polygon points="1029,1074 1092,1079 1080,1419 1005,1419"/></a>
+          <a href="cutting.html" data-k="cutting" aria-label="Chapter 5, Cutting-edge fashion: Future Ritualism"><polygon points="1273,891 1393,817 1345,1589 1220,1564"/></a>
         </svg>
       </div>
-      <div class="fog"></div><div class="fog f2"></div>
     </div>
 
     <!-- the door in the meadow -->
@@ -165,7 +168,15 @@ footer nav a:hover{border-color:#efe6e2}
         <img class="sc" src="img/home/door-scene.webp" alt="A pink door overgrown with roses, standing alone in a sunlit meadow" width="1672" height="941">
         <div class="spill" id="spill"></div>
         <div class="leaf" id="leaf"><img src="img/home/door-leaf.webp" alt="" width="184" height="357"></div>
+        <div class="pour" id="pour"></div>
       </div>
+    </div>
+    <div class="mist" id="mist" aria-hidden="true">
+      <div class="wash" id="wash"></div>
+      <div class="m m1" id="m1"><i></i></div>
+      <div class="m m2" id="m2"><i></i></div>
+    </div>
+    <div class="layer" id="introL" style="pointer-events:none">
       <div class="intro" id="intro">
         <div>
           <p class="eyebrow">Fashion &amp; Apparel Design · Portfolio 2026</p>
@@ -225,7 +236,7 @@ const P={
 Object.values(P).forEach(p=>{const i=new Image();i.src=p.img});
 
 const $=id=>document.getElementById(id);
-const journey=$('journey'),stage=$('stage'),scene=$('scene'),leaf=$('leaf'),spill=$('spill'),door=$('door'),
+const mist=$('mist'),m1=$('m1'),m2=$('m2'),pour=$('pour'),journey=$('journey'),stage=$('stage'),scene=$('scene'),leaf=$('leaf'),spill=$('spill'),door=$('door'),
       garden=$('garden'),gc=$('gcanvas'),intro=$('intro'),gui=$('gui'),card=$('card');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let touch=matchMedia('(hover: none)').matches;
@@ -236,7 +247,7 @@ if(touch) $('hint').textContent='Tap a mirror to look closer';
 
 /* geometry (design pixels) */
 const D={w:1672,h:941,hx:845,hy:521,hw:184,hh:357};       // door scene + doorway
-const G={n:2400,fx:1255,fy:1130};                         // garden canvas + focal point
+const G={w:1672,h:2400,fx:878,fy:1200};                   // garden canvas + focal point (picture sits at y 729–1670)
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
@@ -252,11 +263,10 @@ function measure(){
   P0y=clamp(vh*.5,vh-(D.h-D.hy)*s0,D.hy*s0);
   zEnd=Math.max(vw/(D.hw*s0),vh/(D.hh*s0))*1.12;
   // garden: cover-fit around the mirrors
-  g0=Math.max(vw/G.n,vh/G.n);
-  if(vw/vh<1) g0=Math.max(g0,vw/1150);                  // portrait: keep all five mirrors in view
-  gx=clamp(vw/2-G.fx*g0,vw-G.n*g0,0);
-  gy=clamp(vh/2-G.fy*g0,vh-G.n*g0,0);
-  if(vw/vh>=1) gy=clamp(vh*.52-G.fy*g0,vh-G.n*g0,0);
+  g0=Math.max(vw/G.w,vh/G.h);
+  if(vw/vh<1.2) g0=Math.max(g0,vw/1120);                // portrait: keep all five mirrors in view
+  gx=clamp(vw/2-G.fx*g0,vw-G.w*g0,0);
+  gy=clamp(vh/2-G.fy*g0,vh-G.h*g0,0);
   render(true);
 }
 
@@ -274,9 +284,9 @@ function render(force){
   const ti=seg(p,0,.08);
   intro.style.opacity=1-ti; intro.style.transform=`translateY(${-ti*30}px)`;
 
-  // 2. walk up to the door, it opens, we pass through
-  const approach=ease(seg(p,.02,.36)), open=ease(seg(p,.22,.58)), through=easeIn(seg(p,.46,.86));
-  const z1=reduce?1:1.9;
+  // 2. walk up to the door; it opens and mist pours out
+  const approach=ease(seg(p,.02,.34)), open=ease(seg(p,.18,.48)), through=ease(seg(p,.40,.70));
+  const z1=reduce?1:1.8;
   let z=lerp(1,z1,approach); z=reduce?1:z*Math.pow(zEnd/z1,through);
   const c=approach*.6+through*.4;                          // drift the doorway to screen centre
   const cx=lerp(P0x,vw/2,c), cy=lerp(P0y,vh/2,c);
@@ -284,21 +294,33 @@ function render(force){
   scene.style.transform=`translate(${cx-D.hx*S}px,${cy-D.hy*S}px) scale(${S})`;
   leaf.style.transform=`perspective(620px) rotateY(${open*84}deg)`;
   leaf.style.setProperty('--shade',(open*.9).toFixed(3));
-  spill.style.opacity=(Math.sin(open*Math.PI)*.85+open*.25)*(1-through);
-  const fade=reduce?seg(p,.45,.75):seg(p,.82,.9);
+  spill.style.opacity=Math.sin(open*Math.PI)*.6*(1-through);
+  const pr=seg(p,.26,.56);
+  pour.style.opacity=(Math.min(1,pr*1.6)*.95).toFixed(3);
+  pour.style.transform=`scale(${1+pr*1.4})`;
+
+  // 3. the mist fills the screen while we cross the threshold, then thins over the garden
+  const rise=ease(seg(p,.34,.56)), clear=ease(seg(p,.62,.9));
+  const M=rise*(1-clear*.86);                               // leaves a little ambient mist behind
+  mist.style.opacity=M.toFixed(3);
+  $('wash').style.opacity=(rise*(1-clear)*.8).toFixed(3);     // the dense white-out only at the crossing
+  const drift=seg(p,.36,1);
+  m1.style.transform=`scale(${1+drift*.9}) translate3d(0,${-drift*4}%,0)`;
+  m2.style.transform=`scale(${1+drift*1.6}) translate3d(0,${drift*3}%,0)`;
+  const fade=reduce?seg(p,.5,.66):seg(p,.52,.62);           // the meadow dissolves only behind the mist
   door.style.opacity=1-fade;
   door.style.visibility=fade>=1?'hidden':'visible';
 
-  // 3. the garden settles into focus
-  const settle=seg(p,.30,.92);
-  const gz=reduce?1:lerp(1.45,1,ease(settle));
-  const blur=reduce?0:lerp(7,0,seg(p,.4,.88));
-  const par=seg(p,.9,1)>0?1:seg(p,.86,.92);
+  // 4. the garden emerges from the mist and settles into focus
+  const settle=ease(seg(p,.52,.94));
+  const gz=reduce?1:lerp(1.3,1,settle);
+  const blur=reduce?0:lerp(8,0,seg(p,.58,.88));
+  const par=seg(p,.86,.92);
   const ox=mx*par*-14, oy=my*par*-8;
   const GS=g0*gz;
   const gcx=vw/2, gcy=vh/2;
   gc.style.transform=`translate(${gcx+(gx-gcx)*gz+ox}px,${gcy+(gy-gcy)*gz+oy}px) scale(${GS})`;
-  garden.style.filter=blur>.05?`blur(${blur.toFixed(2)}px) brightness(${lerp(1.08,1,settle).toFixed(3)})`:'none';
+  garden.style.filter=blur>.05?`blur(${blur.toFixed(2)}px) brightness(${lerp(1.12,1,settle).toFixed(3)})`:'none';
 
   const ui=seg(p,.86,.94);
   gui.style.opacity=ui;
