@@ -2,712 +2,909 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaishnavi Bhosale — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Vaishnavi Bhosale — Atelier Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a design student's jury wall — confident, editorial, playful in motion, quiet in text.
-   IDEA: the reel's six "boring section killers" — tunnel, ring, scatter, room, curved panels, diagonal stack — each one holds a chapter.
-   PICTURE: the student's own slides, bent into those 3D layouts; jewellery as live 3D models.
-   COLOUR and TYPE: off-white paper, ink black; one reel accent per chapter (cobalt, pastel, signal red, Raw Mango green, hot pink). Archivo condensed + Inter Tight.
-   LAYOUT: full-bleed chapters, floating dark pill nav bottom-left, tiny corner labels; a "sketch" switch flips every card back to its wireframe. */
-:root{color-scheme:light dark;
- --bg:light-dark(#F2F1EC,#121211);--ink:light-dark(#141414,#EDECE7);--mut:light-dark(#66655f,#a3a29c);
- --line:light-dark(#dcdad2,#2d2d2b);--card:light-dark(#ffffff,#1d1d1c);--soft:light-dark(#e8e6df,#1a1a19);
- --blue:#1E5BFF;--red:#E8392B;--green:light-dark(#1F6B45,#4cb07c);--pink:#FF3E9A;--acc:var(--ink);
- --disp:"Archivo",Impact,"Arial Narrow",sans-serif;--body:"Inter Tight",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: playful but couture — a toy car on a cream linen island, gothic red accents.
+   IDEA: the portfolio as a sewing-table world you drive across, stitched paths leading to each project station.
+   PICTURE: the 3D island itself, full screen; the work hangs on billboards and a red runway.
+   COLOUR and TYPE: cream linen, oxblood, olive, black; Cormorant Garamond, EB Garamond, Pinyon Script.
+   LAYOUT: full-bleed canvas; small HUD corners; content opens in a paper panel over the world. */
+:root{--cream:#f3eddf;--ox:#5e0611;--ink:#2b1416;--soft:#6f5653;--olive:#7a7240}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9dfcb;color:var(--ink);font:17px/1.55 "EB Garamond",Georgia,serif;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{display:block;outline:none}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;color:var(--ox);text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.hud{position:fixed;z-index:5;pointer-events:none}
+.hud>*{pointer-events:auto}
+.tl{top:14px;left:14px}.tr{top:14px;right:14px;display:flex;gap:8px}.bl{bottom:14px;left:14px}.bc{bottom:22px;left:50%;transform:translateX(-50%)}
+.chip{background:#f3eddfe8;border:1px solid #5e061133;border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px);box-shadow:0 4px 18px #2b141622}
+.tl b{font:600 20px "Cormorant Garamond",serif;color:var(--ox)}
+.tl span{font-size:14px;color:var(--soft);margin-left:8px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid #5e061133;background:#f3eddfe8;color:var(--ox);font-size:17px;display:grid;place-items:center;box-shadow:0 4px 18px #2b141622}
+.keys{font-size:14px;color:var(--soft);line-height:1.8;max-width:330px;transition:opacity .6s}
+kbd{font:600 12px/1 ui-monospace,monospace;background:#fff;border:1px solid #cbbfa8;border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:var(--ink)}
+.prompt{display:flex;align-items:center;gap:14px;padding:10px 10px 10px 22px;background:var(--ox);color:var(--cream);border-radius:999px;box-shadow:0 10px 30px #5e061155;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.prompt.on{opacity:1;transform:none;pointer-events:auto}
+.prompt b{font:500 22px "Cormorant Garamond",serif}
+.prompt button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--cream);color:var(--ox)}
+/* intro */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#f6f0e3,#e3d6bc);transition:opacity .8s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .in{text-align:center;padding:24px;max-width:520px}
+#intro h1{font-size:clamp(48px,9vw,92px);line-height:.95}
+#intro .sc{font-family:"Pinyon Script",cursive;color:var(--ox);font-size:28px}
+#intro p{color:var(--soft);margin:14px 0 26px}
+.bar{height:3px;background:#5e061122;border-radius:3px;overflow:hidden;margin:0 auto 22px;width:220px}
+.bar i{display:block;height:100%;width:0;background:var(--ox);transition:width .2s}
+.go{min-height:50px;padding:0 30px;border:0;border-radius:999px;background:var(--ox);color:var(--cream);font-size:18px;opacity:.35;transition:.3s}
+.go.ready{opacity:1}
+/* panel */
+#panel{position:fixed;z-index:10;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--cream);box-shadow:-20px 0 60px #2b141640;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+#panel.open{transform:none}
+#panel header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 12px 28px;border-bottom:1px solid #d9cdb6}
+#panel header small{color:var(--soft);font-size:14px}
+#pbody{overflow-y:auto;padding:24px 28px 60px;overscroll-behavior:contain}
+#pbody h2{font-size:clamp(36px,6vw,48px);margin-bottom:14px}
+#pbody h3{font-size:22px;margin:24px 0 8px}
+#pbody p{margin:0 0 1em;max-width:62ch}
+#pbody img{display:block;width:100%;height:auto;margin:12px 0;background:#fff}
+#pbody .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pbody .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#pbody .g2 img,#pbody .g3 img{margin:0;aspect-ratio:3/4;object-fit:cover}
+#pbody figure{margin:0}#pbody figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+#pbody ul{padding-left:1.1em;margin:0 0 1em}
+.lbl{font:600 15px "Cormorant Garamond",serif;color:var(--ox);margin:18px 0 4px}
+.sw{display:flex;gap:10px}.sw div{flex:1;background:#fff;box-shadow:0 2px 8px #0002;font:13px/1.3 Arial,sans-serif;padding-bottom:8px}.sw span{display:block;aspect-ratio:1;margin-bottom:6px}.sw em{font-style:normal;padding:0 8px;display:block}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;border-top:1px solid #d9cdb6;padding-top:16px}
+.nav button,.drive{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ox);background:none;color:var(--ox)}
+/* map */
+#map{position:fixed;inset:0;z-index:15;background:#2b1416aa;display:none;place-items:center;padding:16px}
+#map.open{display:grid}
+#map .card{background:var(--cream);border-radius:6px;padding:24px;width:min(460px,100%);max-height:90vh;overflow:auto}
+#map ol{list-style:none;padding:0;margin:14px 0 0}
+#map li button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;border:0;border-bottom:1px solid #d9cdb6;background:none;text-align:left;font-size:18px;color:var(--ink)}
+#map li button:hover{color:var(--ox)}
+#map li i{font-style:normal;color:var(--olive);font-size:14px}
+/* touch */
+.touchbtns{display:none;gap:10px}
 
-/* chrome */
-.top{position:fixed;inset:14px 16px auto 16px;display:flex;justify-content:space-between;align-items:center;z-index:40;pointer-events:none;font-size:13px}
-.top>*{pointer-events:auto}
-.tag{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);padding:6px 10px;border-radius:8px}
-.sq{width:44px;height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center}
-.sq svg{width:18px;height:18px}
-.pill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:2px;background:#111;color:#f2f1ec;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none}
-.pill a{flex:none;text-decoration:none;font-size:13px;padding:10px 12px;border-radius:999px;color:#bdbcb6;white-space:nowrap}
-.pill a.on{color:#fff;background:#2a2a2a}
-.sw{flex:none;display:flex;align-items:center;gap:8px;border:0;background:#f2f1ec;color:#111;border-radius:999px;padding:6px 8px 6px 12px;margin-left:6px;font-size:13px;min-height:36px}
-.sw i{width:30px;height:18px;border-radius:9px;background:#c9c7bf;position:relative;transition:.25s}
-.sw i::before{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.25s}
-.sw[aria-pressed=true] i{background:#111}.sw[aria-pressed=true] i::before{left:14px}
-
-/* sections */
-.sec{position:relative;padding:clamp(72px,9vw,120px) max(5vw,16px) clamp(56px,7vw,96px)}
-.head{max-width:1240px;margin:0 auto clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 48px;align-items:end}
-.kick{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-bottom:12px}
-.kick b{width:10px;height:10px;border-radius:3px;background:var(--acc)}
-h1,h2{font-family:var(--disp);font-weight:800;font-stretch:72%;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h2{font-size:clamp(34px,5.2vw,60px)}
-h3{font-family:var(--disp);font-stretch:80%;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.1;margin:0 0 8px}
-.lede{font-size:17px;max-width:62ch;margin:0;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--mut)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-size:15px;text-decoration:none}
-.btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}
-.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:18px}
-.rb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px}
-.khint{text-align:center;font-size:13px;color:var(--mut);margin:12px 0 0}
-.cap{text-align:center;max-width:720px;margin:14px auto 0;min-height:52px}
-.cap small{display:block;color:var(--mut);font-size:13px}
-.cap strong{font-family:var(--disp);font-stretch:80%;font-size:clamp(20px,2.3vw,26px);font-weight:700;line-height:1.15}
-.wrap{max-width:1240px;margin:0 auto}
-
-/* cards + sketch mode */
-.c{position:relative;overflow:hidden;border-radius:8px;background:var(--soft)}
-.c img{width:100%;height:100%;object-fit:cover;transition:opacity .45s}
-.c::after{content:attr(data-l);position:absolute;inset:0;display:grid;place-items:center;background:var(--p,#C9C3EE);color:#2a2a2a;font:500 13px var(--body);opacity:0;transition:opacity .45s;pointer-events:none;border-radius:inherit}
-body.sketch .c::after{opacity:1}
-body.sketch .c img{opacity:0}
-
-/* hero tunnel */
-.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:76px;padding-bottom:84px}
-.hero h1{font-size:clamp(46px,9vw,128px);font-stretch:66%}
-.hero .sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:end}
-.hero .sub p{margin:0;max-width:46ch;font-size:17px}
-.tunnel{position:relative;overflow-x:clip;perspective:900px;min-height:280px;margin:clamp(16px,3vw,36px) calc(-1*max(5vw,16px))}
-.tunnel .c{position:absolute;left:0;top:0;border-radius:6px;will-change:transform;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-.chap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:1240px;margin:0 auto;width:100%}
-.chap a{text-decoration:none;border-top:2px solid var(--ink);padding-top:10px;font-size:14px;line-height:1.3}
-.chap a span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-
-/* ring */
-#internship{--acc:var(--blue)}
-.ringst{isolation:isolate;position:relative;overflow:hidden;height:clamp(300px,37vw,540px);max-width:1400px;margin:0 auto;touch-action:pan-y;user-select:none;cursor:grab}
-.ringst .c{position:absolute;left:0;top:0;aspect-ratio:16/9;border-radius:6px;box-shadow:0 8px 26px rgba(0,0,0,.12);cursor:pointer;will-change:transform}
-.ringnum{position:absolute;font-family:var(--disp);font-weight:900;font-stretch:62%;line-height:.85;color:var(--blue);pointer-events:none;text-align:center}
-.ringnum span{display:block;font:500 14px var(--body);color:var(--mut);margin-top:10px}
-.parts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-
-/* research placeholder */
-#research{--acc:#9d8fe8}
-.wire{position:relative;height:clamp(460px,48vw,600px);max-width:1240px;margin:0 auto;border:1px dashed var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.wire .b{position:absolute;border-radius:8px;display:grid;place-items:center;font-size:13px;color:#2a2a2a;animation:fl 7s ease-in-out infinite alternate}
-.wire .mid{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(440px,84%);background:var(--bg);border-radius:14px;padding:26px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.1);z-index:2}
-.wire .mid p{margin:8px 0 0;color:var(--mut)}
-@keyframes fl{from{transform:translateY(-8px) rotate(var(--r,0deg))}to{transform:translateY(10px) rotate(calc(var(--r,0deg)*-1))}}
-
-/* room */
-#styling{--acc:var(--red)}
-.room{position:relative;max-width:1240px;margin:0 auto;aspect-ratio:2.16/1;--wx:22%;--wy:16%;border-radius:14px;overflow:hidden;background:#f6d9d3}
-.room>div{position:absolute;inset:0}
-.room .ceil{clip-path:polygon(0 0,100% 0,calc(100% - var(--wx)) var(--wy),var(--wx) var(--wy));background:linear-gradient(#f9e7e2,#f3cfc7)}
-.room .floor{clip-path:polygon(0 100%,100% 100%,calc(100% - var(--wx)) calc(100% - var(--wy)),var(--wx) calc(100% - var(--wy)));background:linear-gradient(#e8b8ad,#d9958a)}
-.room .lw{clip-path:polygon(0 0,var(--wx) var(--wy),var(--wx) calc(100% - var(--wy)),0 100%)}
-.room .rw{clip-path:polygon(100% 0,calc(100% - var(--wx)) var(--wy),calc(100% - var(--wx)) calc(100% - var(--wy)),100% 100%)}
-.room .lw,.room .rw{border-radius:0;background:var(--red)}
-.room .lw img,.room .rw img{filter:saturate(.6) brightness(.55)}
-.room .wt{position:absolute;top:50%;translate:0 -50%;color:#fff;font-family:var(--disp);font-weight:800;font-stretch:70%;pointer-events:none;z-index:2}
-.room .lw .wt{left:0;width:var(--wx);text-align:center;font-size:clamp(28px,6vw,84px);line-height:.9}
-.room .rw .wt{right:0;width:var(--wx);padding:0 1.4%;font-size:clamp(13px,1.5vw,20px);line-height:1.1}
-.room .front{inset:var(--wy) var(--wx);border-radius:4px;cursor:zoom-in;box-shadow:0 20px 50px rgba(80,10,0,.25)}
-.room .front img{object-fit:contain;background:#fff}
-.thumbs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
-.thumbs button{flex:none;width:96px;aspect-ratio:16/9;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:var(--soft)}
-.thumbs button.on{border-color:var(--red)}
-.thumbs img{width:100%;height:100%;object-fit:cover}
-
-/* brand */
-#brand{--acc:var(--green)}
-.sub3{max-width:1240px;margin:clamp(40px,6vw,72px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;align-items:end;margin-bottom:22px}
-.sub3 p{margin:0;max-width:60ch}
-.diag{isolation:isolate;position:relative;height:clamp(400px,46vw,600px);max-width:1400px;margin:0 auto;touch-action:pan-y;user-select:none;cursor:grab;overflow:hidden}
-.diag .c{position:absolute;left:0;top:0;aspect-ratio:16/9;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.16);cursor:pointer;will-change:transform}
-.pv{max-width:1240px;width:100%;min-width:0;margin:0 auto}
-.pvst{position:relative;aspect-ratio:16/9;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.14);touch-action:pan-y;user-select:none;cursor:zoom-in}
-.pvst img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .25s,transform .35s}
-.pvst img.out{opacity:0;transform:translateX(var(--dx,0))}
-.pvn{position:absolute;left:14px;top:12px;font:600 12px/1 'Inter Tight',sans-serif;background:rgba(20,20,20,.72);color:#fff;padding:6px 9px;border-radius:99px}
-.pvst .rb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9)}
-.pvp{left:12px}.pvx{right:12px}
-.pvbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0 10px}
-.pvbar .cap{margin:0;text-align:left}
-.pvbar .btn{white-space:nowrap;flex:none}
-.pvth{contain:inline-size;display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
-.pvth button{flex:0 0 auto;width:132px;padding:0;border:2px solid transparent;border-radius:5px;overflow:hidden;background:#fff;opacity:.6;transition:opacity .2s,border-color .2s;scroll-snap-align:center}
-.pvth button img,.pvth .spr{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.pvth button[aria-current=true]{opacity:1;border-color:var(--ink,#111)}
-.pvth button:hover{opacity:1}
-@media (max-width:700px){.pvth button{width:96px}.pvst .rb{display:none}}
-@media (prefers-reduced-motion:reduce){.pvst img{transition:none}}
-.story{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:1240px;margin:0 auto;perspective:1000px}
-.story button{padding:0;border:0;background:none;text-align:left}
-.story .c{aspect-ratio:16/9;transition:transform .35s;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-.story button:nth-child(1) .c{transform:rotateY(18deg)}.story button:nth-child(2) .c{transform:rotateY(9deg)}
-.story button:nth-child(4) .c{transform:rotateY(-9deg)}.story button:nth-child(5) .c{transform:rotateY(-18deg)}
-.story button:hover .c{transform:translateY(-6px) scale(1.04)}
-.story small{display:block;font-size:13px;color:var(--mut);margin-top:8px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1240px;margin:18px auto 0}
-.facts div{border-top:1px solid var(--line);padding-top:10px;font-size:14px}
-.facts b{display:block;font-family:var(--disp);font-stretch:80%;font-size:20px}
-.jw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:0;max-width:1400px;margin:0 auto;align-items:stretch;min-height:520px}
-.panel{position:relative;padding:28px;display:flex;flex-direction:column;justify-content:center;color:#10261a}
-.panel svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.panel h3{font-size:clamp(26px,3vw,38px)}
-.panel p{margin:0;font-size:15px;max-width:30ch}
-.panel.r{text-align:right;align-items:flex-end;color:#221a3d}
-.panel.l p{margin-right:22%}.panel.r p{margin-left:22%}
-.jwc{background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.14);display:flex;flex-direction:column;overflow:hidden;margin:18px 0;position:relative;z-index:1}
-.tabs{display:flex;gap:6px;padding:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.tabs button{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}
-.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
-.view{position:relative;flex:1;min-height:360px;background:radial-gradient(circle at 50% 40%,light-dark(#ffffff,#2a2a28),light-dark(#e9e7e0,#151514))}
-.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}
-.view .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut);font-size:14px}
-.view .soon{position:absolute;inset:16%;border:1px dashed #9d8fe8;border-radius:14px;background:#e7e2fb;color:#2a2244;display:grid;place-items:center;text-align:center;padding:20px}
-.jwf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:13px;color:var(--mut)}
-.fin{display:flex;gap:6px}
-.fin button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line)}
-.fin button.on{border-color:var(--ink)}
-
-/* scatter */
-#cutting{--acc:var(--pink)}
-.scat{isolation:isolate;position:relative;height:clamp(640px,66vw,820px);max-width:1300px;margin:0 auto;perspective:1200px}
-.scat .s{position:absolute;transform-style:preserve-3d;transition:transform .25s ease-out}
-.scat .c{width:100%;aspect-ratio:3/4;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.18)}
-.scat figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.35}
-.tc2{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.1)}
-.tc2.big{background:var(--pink);color:#fff}
-.tc2.big h3{font-size:clamp(34px,4vw,54px);font-stretch:66%;font-weight:900;line-height:.95}
-.tc2.big p{margin:10px 0 16px}
-.tc2.big .btn{border-color:#fff;color:#fff}
-.tc2 q{font-family:var(--disp);font-stretch:80%;font-size:clamp(18px,1.8vw,23px);font-weight:600;line-height:1.2;quotes:none}
-.kw{display:flex;flex-wrap:wrap;gap:8px}
-.kw span{background:#111;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
-
-/* overlays */
-.ov{position:fixed;inset:0;z-index:1000;background:rgba(12,12,12,.94);display:none;color:#f2f1ec}
-.ov.open{display:flex}
-#lb{flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 20px}
-#lb img{max-width:min(1400px,100%);max-height:calc(100svh - 170px);object-fit:contain;border-radius:4px;background:#fff}
-#lb .lbc{margin-top:14px;text-align:center;font-size:14px;color:#cfcdc6;max-width:720px}
-#lb .lbc b{display:block;color:#fff;font-size:16px;font-weight:600}
-.x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#f2f1ec;color:#111;font-size:22px}
-.lbn{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
-.lbn.p{left:12px}.lbn.n{right:12px}
-#rd{overflow-y:auto;background:var(--bg);color:var(--ink);display:none}
-#rd.open{display:block}
-#rd article{max-width:720px;margin:0 auto;padding:80px 20px 100px}
-#rd article h2{font-size:clamp(34px,5vw,52px);margin-bottom:8px}
-#rd article h4{font-family:var(--disp);font-stretch:80%;font-size:22px;margin:32px 0 6px}
-#rd article p{margin:0 0 14px}
-#rd figure{margin:20px 0;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;font-size:14px;color:var(--mut)}
-#rd figure img{border-radius:6px}
-#rd .x{position:fixed;background:var(--ink);color:var(--bg)}
-#idx{flex-direction:column;justify-content:center;padding:40px max(6vw,20px)}
-#idx a{display:flex;justify-content:space-between;gap:20px;align-items:baseline;text-decoration:none;border-top:1px solid #333;padding:16px 0;font-family:var(--disp);font-stretch:70%;font-weight:800;font-size:clamp(30px,6vw,72px);line-height:1}
-#idx a span{font:400 14px var(--body);color:#9c9a93;white-space:nowrap}
-footer{padding:clamp(80px,10vw,140px) max(5vw,16px) 120px;text-align:center}
-footer h2{font-size:clamp(60px,14vw,200px);font-stretch:62%}
-footer p{color:var(--mut);margin:12px 0 0}
-
-@media(max-width:900px){
- .head,.sub3{grid-template-columns:minmax(0,1fr)}
- .jw{grid-template-columns:minmax(0,1fr)}
- .panel{min-height:200px}.panel.l p,.panel.r p{margin:0}
- .scat{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
- .scat .s{position:static;width:auto!important;transform:none!important}
- .scat .wide{grid-column:1/-1}
- .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px){
- .chap{grid-template-columns:repeat(2,minmax(0,1fr))}
- .room{aspect-ratio:1.6/1;--wx:10%;--wy:14%}
- .room .wt{display:none}
- .story{grid-template-columns:repeat(2,minmax(0,1fr))}
- .story .c{transform:none!important}
- .thumbs button{width:76px}
- .hero h1{font-size:clamp(44px,15vw,80px)}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.keys .tc{display:none}
+#mini{position:fixed;z-index:5;right:14px;bottom:14px;width:150px;height:150px;border-radius:50%;background:#f3eddfcc;box-shadow:0 6px 22px #2b141633;cursor:pointer;display:none}
+body.playing #mini{display:block}
+.keys.min{opacity:0;pointer-events:none;transform:translateY(8px)}.keys{transition:opacity .5s,transform .5s}
+@media(max-width:600px){#mini{width:92px;height:92px;bottom:84px;right:10px}.tl b{font-size:17px}.tl.chip{padding:6px 12px}.tr{gap:6px}.tr .ib{width:40px;height:40px}.toast{top:64px;max-width:90vw;text-align:center}}
+@media(max-width:420px){.tl.chip{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.chips{position:sticky;top:-24px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;margin:6px 0 4px;background:var(--cream);border-bottom:1px solid #d9cdb6}
+.chips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #5e061155;background:#fff9;color:var(--ox);font-size:15px}
+.chips button:hover{background:var(--ox);color:var(--cream)}
+#pbody section{padding-top:8px}#pbody section h3{font-size:28px;margin:26px 0 10px}
+#pbody .cover{aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.soon{border:1px dashed #5e061166;border-radius:10px;padding:22px;margin-top:18px;background:#fff6}
+.muted{color:var(--soft)}
+#map ol ol{margin:0 0 6px 18px}#map ol ol button{min-height:40px;font-size:16px;color:var(--soft)}
+#map small{font-size:13px;color:var(--soft)}
+#fade{position:fixed;inset:0;z-index:9;background:#0d0405;opacity:0;pointer-events:none}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #5e061133;background:#f3eddfe8;color:var(--ox);box-shadow:0 4px 18px #2b141622;display:none;font-size:16px;white-space:nowrap}
+body.inhall .pill{display:inline-flex;align-items:center}body.inhall #mapBtn,body.inhall #mini{display:none!important}
+#hallbar{top:66px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:12px;max-width:calc(100vw - 24px);background:#140708cc;color:#f3eddf;border:1px solid #c9a45c55;border-radius:999px;padding:6px 8px 6px 18px;backdrop-filter:blur(6px)}
+body.inhall #hallbar{display:flex}
+#hallbar b{font:500 18px "Cormorant Garamond",serif;white-space:nowrap;color:#e9cf9c}
+#hallbar ol{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+#hallbar button{min-height:36px;padding:0 12px;border-radius:999px;border:0;background:none;color:#f3eddfaa;font-size:15px;white-space:nowrap}
+#hallbar li.on button{background:#f3eddf;color:var(--ox)}
+.prompt .primary{background:#c9a45c;color:#2b1416}
+body.inhall .prompt{background:#140708e6;border:1px solid #c9a45c66}
+@media(max-width:700px){#hallbar b{display:none}#hallbar{top:64px;padding-left:8px}.pill{padding:0 12px;font-size:14px}body.inhall .tl{display:none}body.inhall #soundBtn,body.inhall #helpBtn{display:none}}
+#joy{position:fixed;z-index:6;left:22px;bottom:22px;width:136px;height:136px;border-radius:50%;background:radial-gradient(circle,#f3eddf55,#f3eddf22);border:2px solid #5e061166;box-shadow:inset 0 0 0 10px #f3eddf33,0 6px 22px #2b141633;display:none;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a32035,#5e0611);box-shadow:0 4px 12px #2b141666;transition:transform .08s}
+#joy.on i{transition:none}#joy.on{border-color:#5e0611}
+.tbtns{right:18px;bottom:24px;display:none;flex-direction:column;gap:12px;align-items:flex-end}
+.tbtns button{width:70px;height:70px;border-radius:50%;border:2px solid #5e061155;background:#f3eddfe0;color:var(--ox);font:600 15px "EB Garamond",serif;box-shadow:0 6px 18px #2b141633;touch-action:none}
+.tbtns button:active{background:var(--ox);color:var(--cream)}
+body.touch.playing #joy{display:block}body.touch.playing .tbtns{display:flex}
+body.touch .keys .kb{display:none}body.touch .keys .tc{display:block}
+.zoom{position:fixed;z-index:5;right:14px;bottom:176px;display:none;flex-direction:column;gap:6px}
+body.playing .zoom{display:flex}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid #5e061133;background:#f3eddfe8;color:var(--ox);font-size:22px;line-height:1;box-shadow:0 4px 14px #2b141622}
+.zoom button[aria-pressed=true]{background:var(--ox);color:var(--cream)}
+.bigmap{margin:14px 0 4px;text-align:center}.bigmap canvas{width:min(100%,420px);aspect-ratio:1;border-radius:50%;cursor:pointer;box-shadow:0 6px 22px #2b141633}.bigmap p{font-size:14px;color:var(--soft);margin:8px 0 0}
+body.touch .bc{bottom:176px}
+body.touch #mini{bottom:auto;top:66px;right:12px;width:96px;height:96px}
+body.touch .zoom{bottom:auto;top:172px;right:18px}
+body.touch.inhall .zoom{top:120px}
+@media(max-width:600px){body:not(.touch) .zoom{bottom:118px}}
+#hallbar li{flex:none}
+body.touch .toast{top:auto;bottom:250px}
+body.touch .bl{bottom:auto;top:64px;left:12px;right:126px}
+body.touch .keys{font-size:13px;line-height:1.45;max-width:none;padding:8px 12px}
+body.touch.inhall .bl{display:none}
+@media(max-width:600px){.prompt{white-space:nowrap;padding:8px 8px 8px 16px;gap:10px}.prompt b{font-size:17px}.prompt button{min-height:40px;padding:0 14px}}
+.toast{position:fixed;z-index:7;top:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:8px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){.tl span{display:none}.keys{max-width:230px}.prompt b{font-size:19px}}
 </style>
 </head>
 <body>
+<div id="intro"><div class="in">
+ <div class="sc">welcome to the atelier of</div>
+ <h1>Vaishnavi Bhosale</h1>
+ <p>A fashion design portfolio you drive through. Each project has its own corner of the island. Drive the little red car into an embroidery hoop to open the work — knocking over spools is encouraged.</p>
+ <div class="bar"><i id="prog"></i></div>
+ <button class="go" id="go" disabled>Loading…</button>
+ <p id="v1link" hidden style="margin-top:18px;font-size:15px"><a href="v1.html" style="color:var(--ox)">Prefer scrolling? View the classic site (v1)</a></p>
+</div></div>
 
-<div class="top">
- <span class="tag">Vaishnavi Bhosale · Jury review</span>
- <button class="sq" id="menu" aria-label="Open chapter index"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
+<div class="hud tl chip"><b>Vaishnavi Bhosale</b><span id="visits"></span></div>
+<div class="hud tr"><button class="pill" id="viewBtn">Outside view</button><button class="pill" id="exitBtn">← Back to island</button><button class="ib" id="mapBtn" aria-label="Map of stations (M)" title="Map (M)">◎</button><button class="ib" id="resetBtn" aria-label="Respawn car (R)" title="Respawn (R)">↺</button><button class="ib" id="soundBtn" aria-label="Sound" aria-pressed="true" title="Sound on/off">♪</button><button class="ib" id="helpBtn" aria-label="Show controls" title="Controls">?</button></div>
+<div class="hud bl"><div class="keys chip" id="keys" aria-live="polite" style="border-radius:14px">
+ <div class="kb"><kbd>W A S D</kbd> or arrows to drive · <kbd>Shift</kbd> boost · <kbd>Space</kbd> jump<br><kbd>Enter</kbd> open station · <kbd>M</kbd> map · <kbd>R</kbd> respawn · <kbd>H</kbd> honk · drag to look around · scroll or <kbd>+</kbd> <kbd>−</kbd> to zoom · <kbd>O</kbd> overview<br>Inside a project: <kbd>V</kbd> switch view · <kbd>Esc</kbd> back to the island</div>
+ <div class="tc">Left stick drives · drag the screen to look around · pinch or use + / − to zoom · ⤢ shows the whole island</div>
+</div></div>
+<div class="hud bc" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+ <div class="prompt" id="prompt"><b id="ptxt">About</b><button id="enterBtn" class="primary" hidden>Step inside</button><button id="openBtn">Open</button></div>
+ 
 </div>
+<div id="joy" aria-hidden="true"><i></i></div>
+<div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in (+)" title="Zoom in (+)">+</button><button id="zout" aria-label="Zoom out (−)" title="Zoom out (−)">−</button><button id="zover" aria-label="Overview of the whole island (O)" title="Overview (O)" aria-pressed="false">⤢</button></div>
+<div id="fade" aria-hidden="true"></div>
+<nav id="hallbar" class="hud" aria-label="Chapters in this project"></nav>
+<div class="hud tbtns"><button id="boostBtn" aria-label="Boost">Boost</button><button id="jumpBtn" aria-label="Jump">Jump</button></div>
+<canvas id="mini" width="150" height="150" aria-label="Minimap — open the station map" role="button" tabindex="0"></canvas>
+<div class="toast" id="toast"></div>
 
-<nav class="pill" aria-label="Chapters">
- <a href="#internship">Internship</a><a href="#research">Research</a><a href="#styling">Styling</a><a href="#brand">Brand</a><a href="#cutting">Cutting edge</a>
- <button class="sw" id="sketch" aria-pressed="false">Sketch <i></i></button>
-</nav>
+<aside id="panel" aria-hidden="true"><header><small id="pnum"></small><button class="ib" id="closeBtn" aria-label="Close and keep driving">×</button></header><div id="pbody"></div></aside>
+<div id="map" role="dialog" aria-label="Map"><div class="card"><h2 style="font-size:34px">Map</h2><p style="color:var(--soft);margin:6px 0 0;font-size:15px">Jump straight to a project or chapter.</p><div class="bigmap"><canvas id="bigmap" width="640" height="640" aria-label="Island map — tap a hoop to travel there"></canvas><p>Tap a hoop on the map, or pick from the list.</p></div><ol id="mlist"></ol><button class="drive" id="mclose" style="margin-top:16px">Keep driving</button></div></div>
 
-<!-- HERO -->
-<header class="sec hero" id="top">
- <div class="sub">
-  <h1>Vaishnavi<br>Bhosale</h1>
-  <p>Fashion &amp; Apparel Design, 4th year. Portfolio and jury review in five chapters: an internship, a research project, styling and photography, brand management, and cutting-edge fashion.</p>
- </div>
- <div class="tunnel" id="tunnel" aria-hidden="true"></div>
- <div class="chap">
-  <a href="internship.html">Summer internship<span>Blanco · open project →</span></a>
-  <a href="#research">Fashion design research<span>Casa Reimagined · extended in styling</span></a>
-  <a href="styling.html">Styling &amp; photography<span>The Living Architecture · open project →</span></a>
-  <a href="brand.html">Fashion brand management<span>Raw Mango · open project →</span></a>
-  <a href="cutting.html">Cutting-edge fashion<span>Future Ritualism · 3D jewellery · open project →</span></a>
- </div>
-</header>
-
-<!-- INTERNSHIP: ring -->
-<section class="sec" id="internship">
- <div class="head">
-  <div><div class="kick"><b></b>Summer internship</div><h2>Two months at Blanco, from bespoke design to the shop floor</h2></div>
-  <div>
-   <p class="lede">Month one inside Blanco Bespoke: a white shirt collection built from years of order books, quick sketches for clients and time with the karigars. Month two in retail: catalogues, visual merchandising, a stock system, store communication and a styling shoot.</p>
-   <div class="chips"><span>Blanco Bespoke</span><span>39 slides</span><span>Offer letter, recommendation and certificate included</span></div>
-  </div>
- </div>
- <div class="ringst" id="ring" aria-label="Internship slides in a ring. Drag, or use the buttons."></div>
- <div class="cap" id="ringcap" aria-live="polite"></div>
- <div class="ctrls">
-  <button class="rb" id="rp" aria-label="Previous slide">←</button>
-  <div class="parts"><button class="btn" data-go="0">Part I · Bespoke</button><button class="btn" data-go="21">Part II · Retail</button><button class="btn" id="ropen">Open slide</button><a class="btn fill" href="internship.html">Open the full project →</a></div>
-  <button class="rb" id="rn" aria-label="Next slide">→</button>
- </div>
- <p class="khint">Swipe or drag the arc, or use the ← → keys</p>
-</section>
-
-<!-- RESEARCH -->
-<section class="sec" id="research">
- <div class="head">
-  <div><div class="kick"><b></b>Fashion design research project</div><h2>Casa Reimagined</h2></div>
-  <div>
-   <p class="lede">Casa Batlló reimagined through fashion. Most visitors look up at the façade; this project looks closer, at the balconies, bone columns, roof scales, oak doors and stained glass, read for how they are built. Fourteen weeks of research, sampling and eleven explorations led to two sculptural, soft-structured womenswear garments.</p>
-   <div class="chips"><span>Casa Batlló</span><span>Research report</span><span>2 garments</span></div>
-  </div>
- </div>
- <div class="pv" id="pvr">
-  <div class="pvst" aria-label="Casa Reimagined report. Swipe, or use the arrows."><img alt="" draggable="false"><span class="pvn"></span>
-   <button class="rb pvp" aria-label="Previous spread">←</button><button class="rb pvx" aria-label="Next spread">→</button></div>
-  <div class="pvbar"><div class="cap" aria-live="polite"></div><button class="btn pvo">Full screen</button></div>
-  <div class="pvth"></div>
- </div>
- <a class="btn fill" href="research.html" style="margin-top:20px">Open the full project →</a>
-</section>
-
-<!-- STYLING: room -->
-<section class="sec" id="styling">
- <div class="head">
-  <div><div class="kick"><b></b>Fashion styling &amp; photography</div><h2>The Living Architecture</h2></div>
-  <div>
-   <p class="lede">A fashion editorial inspired by the interiors of Antoni Gaudí's Casa Batlló: a woman who seems to have emerged from within its walls. Creative direction for photography, accessories, hair, make-up, styling and set, then the final images across five lighting stories. It extends the fashion design research project, as a separate module.</p>
-   <div class="chips"><span>Casa Batlló</span><span>13 slides</span></div>
-  </div>
- </div>
- <div class="pv" id="pvl">
-  <div class="pvst" aria-label="The Living Architecture slides. Swipe, or use the arrows."><img alt="" draggable="false"><span class="pvn"></span>
-   <button class="rb pvp" aria-label="Previous slide">←</button><button class="rb pvx" aria-label="Next slide">→</button></div>
-  <div class="pvbar"><div class="cap" aria-live="polite"></div><button class="btn pvo">Full screen</button></div>
-  <div class="pvth"></div>
- </div>
- <a class="btn fill" href="styling.html" style="margin-top:20px">Open the full project →</a>
-</section>
-
-<!-- BRAND -->
-<section class="sec" id="brand">
- <div class="head">
-  <div><div class="kick"><b></b>Fashion brand management</div><h2>Raw Mango as a commercial system</h2></div>
-  <p class="lede">How does Raw Mango turn its creative identity into a collection calendar, a product hierarchy, a retail experience and a production system? Four outputs: a brand creative direction, a collection-cycle and merchandising study, a pre-sale Instagram campaign, and a Summer 2026 merchandise assortment plan.</p>
-  <a class="btn fill" href="brand.html" style="margin-top:16px;grid-column:2;justify-self:start">Open the full project →</a>
- </div>
-
-
- <div class="sub3"><h3>Raw Mango: a creative direction</h3><p>The brand identity study: overview, essence and the Creator archetype, visual codes of silhouette, colour and material, motif and image-making, storytelling, a customer persona and an identity board, closed with an honest critique.</p></div>
- <div class="room" id="room">
-  <div class="ceil"></div><div class="floor"></div>
-  <div class="lw c" data-l="Number"><img alt=""><div class="wt" id="rnum"></div></div>
-  <div class="rw c" data-l="Title"><img alt=""><div class="wt" id="rtit"></div></div>
-  <div class="front c" data-l="Image" id="rfront" role="button" tabindex="0" aria-label="Open this slide"><img alt=""></div>
- </div>
- <div class="cap" id="roomcap" aria-live="polite"></div>
- <div class="ctrls"><button class="rb" id="sp" aria-label="Previous slide">←</button><button class="btn fill" id="sopen">Open slide</button><button class="rb" id="sn" aria-label="Next slide">→</button></div>
- <div class="thumbs" id="sthumbs"></div>
-
- <div class="sub3"><h3>Collection cycles &amp; merchandising strategies</h3><p>Collection types and launch rhythm, price architecture, the sari's strategic role, product tiers, store design in Lodhi Colony and Chennai, mannequin styling, the website as a second store, and the crafts behind it.</p></div>
- <div class="diag" id="diag" aria-label="Collection cycles slides. Drag, or use the buttons."></div>
- <div class="cap" id="diagcap" aria-live="polite"></div>
- <div class="ctrls"><button class="rb" id="dp" aria-label="Previous slide">←</button><button class="btn fill" id="dopen">Open slide</button><button class="rb" id="dn" aria-label="Next slide">→</button></div>
-
- <div class="sub3"><h3>Promotional poster: Three Days to Discover</h3><p>An Instagram Story ad that builds anticipation for Raw Mango's Annual Online Sale, proposed before the event: refined imagery, minimal type and a restrained palette.</p></div>
- <div class="story" id="story"></div>
- <div class="facts">
-  <div><b>Three Days to Discover</b>Tagline</div>
-  <div><b>Explore the Sale</b>Call to action</div>
-  <div><b>Instagram Story</b>Medium, pre-event stage</div>
-  <div><b>25–45 years</b>Design-conscious shoppers</div>
- </div>
-
- <div class="sub3"><h3>Summer 2026 assortment plan: The Sun Returns</h3><p>A 30-style merchandise assortment for Raw Mango's summer: collection concept and moodboard, category split, a planning sheet for every style, a four-tier price structure from ₹7,800 to ₹1,49,800, and five coordinated looks.</p></div>
- <div class="pv" id="pv">
-  <div class="pvst" aria-label="Assortment plan slides. Swipe, or use the arrows."><img id="pvimg" alt="" draggable="false"><span class="pvn" id="pvn"></span>
-   <button class="rb pvp" id="pvp" aria-label="Previous slide">←</button><button class="rb pvx" id="pvx" aria-label="Next slide">→</button></div>
-  <div class="pvbar"><div class="cap" id="pvcap" aria-live="polite"></div><button class="btn pvo">Full screen</button></div>
-  <div class="pvth" id="pvth"></div>
- </div>
-
-</section>
-
-<!-- CUTTING EDGE: scatter -->
-<section class="sec" id="cutting">
- <div class="head">
-  <div><div class="kick"><b></b>Cutting-edge fashion</div><h2>Future Ritualism: ceremonial clothing for imagined societies</h2></div>
-  <p class="lede">A speculative direction that asks how societies that don't exist yet might dress their beliefs, hierarchies and ceremonies, read through three couture collections, alongside jewellery modelled in 3D.</p>
-  <a class="btn fill" href="cutting.html" style="margin-top:16px;grid-column:2;justify-self:start">Open the full project →</a>
- </div>
- <div class="scat" id="scat">
-  <div class="s wide" data-d="10" style="left:30%;top:7%;width:38%"><div class="tc2"><div class="kw"><span>Symbolic ornament</span><span>Futuristic regalia</span><span>Dramatic ritual dressing</span></div></div></div>
-  <figure class="s" data-d="40" style="left:3%;top:3%;width:18%;margin:0"><div class="c" data-l="Image"><img src="img/fr-1.webp" alt="Blue sculptural couture gown"></div><figcaption>Cosmic regalia. Iris van Herpen, Earthrise (2021)</figcaption></figure>
-  <figure class="s" data-d="30" style="left:78%;top:1%;width:17%;margin:0"><div class="c" data-l="Image"><img src="img/fr-2.webp" alt="White feathered couture look"></div><figcaption>Movement and transcendence. Earthrise (2021)</figcaption></figure>
-  <div class="s wide" data-d="0" style="left:29%;top:30%;width:42%"><div class="tc2 big"><h3>Future Ritualism</h3><p>The potential lies not in a futuristic look, but in coherent visual languages that carry the values of imagined cultures.</p><button class="btn" id="read">Read the paper</button></div></div>
-  <figure class="s" data-d="35" style="left:5%;top:56%;width:17%;margin:0"><div class="c" data-l="Image"><img src="img/fr-3.webp" alt="Blue patterned look on a dark runway"></div><figcaption>Transformative surfaces. Anrealage, Invisible (SS24)</figcaption></figure>
-  <figure class="s" data-d="45" style="left:79%;top:52%;width:17%;margin:0"><div class="c" data-l="Image"><img src="img/fr-4.webp" alt="Ivory and gold sculpted gown in a hall"></div><figcaption>Organic regalia. Yuima Nakazato, SILENT (SS26)</figcaption></figure>
-  <div class="s" data-d="20" style="left:26%;top:67%;width:25%"><div class="tc2"><q>What might future societies choose to celebrate, protect, remember and believe in?</q></div></div>
-  <div class="s" data-d="25" style="left:54%;top:72%;width:22%"><div class="tc2" style="font-size:15px">Three case studies, then a critique: symbolism, materials, function, sustainability and cultural responsibility, and a personal design direction.</div></div>
- </div>
- <div class="sub3"><h3>Jewellery in 3D</h3><p>A hair pin, a ring and a pair of drop earrings modelled in 3D, drawn from Casa Batlló and the Art Nouveau period. Drag to turn a piece, scroll or pinch to zoom.</p></div>
- <div class="jw">
-  <div class="panel l"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fdcb1"/><stop offset=".6" stop-color="#c8ecd2"/><stop offset="1" stop-color="#e9d79a"/></linearGradient></defs><path d="M0 0H72C58 22 100 34 100 50S58 78 72 100H0Z" fill="url(#gl)"/></svg>
-   <h3>Casa Batlló</h3><p>Gaudí's house in Barcelona: bone-like columns, a scaled roof and a facade that moves like water. The ring takes its curves.</p></div>
-  <div class="jwc">
-   <div class="tabs" role="tablist">
-    <button class="on" data-m="comb" role="tab">Ginkgo hair pin</button><button data-m="ring" role="tab">Casa Batlló ring</button><button data-m="ear" role="tab">Drop earrings</button>
-   </div>
-   <div class="view c" data-l="Media" id="view"><div class="msg" id="vmsg">Loading model…</div></div>
-   <div class="jwf"><span id="vinfo">110 × 68 mm</span><span class="fin" id="fin"><button style="background:#d4af6a" data-f="gold" class="on" aria-label="Gold finish"></button><button style="background:#d9d9de" data-f="silver" aria-label="Silver finish"></button><button style="background:#f1ece2" data-f="resin" aria-label="Ivory resin finish"></button></span></div>
-  </div>
-  <div class="panel r"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gr" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9adf2"/><stop offset=".6" stop-color="#dcd5fb"/><stop offset="1" stop-color="#f5c6d3"/></linearGradient></defs><path d="M100 0H28C42 22 0 34 0 50S42 78 28 100H100Z" fill="url(#gr)"/></svg>
-   <h3>Art Nouveau</h3><p>Around 1890–1910: whiplash lines and ornament taken from plants. The hair pin is built on the ginkgo leaf.</p></div>
- </div>
-</section>
-
-<footer><h2>Thank you</h2><p>Vaishnavi Bhosale · Portfolio and jury review, 2026</p></footer>
-
-<!-- overlays -->
-<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Slide viewer">
- <button class="x" data-close aria-label="Close">×</button>
- <button class="lbn p" aria-label="Previous">←</button><button class="lbn n" aria-label="Next">→</button>
- <img alt=""><div class="lbc"></div>
-</div>
-<div class="ov" id="idx" role="dialog" aria-modal="true" aria-label="Chapter index">
- <button class="x" data-close aria-label="Close">×</button>
- <a href="internship.html">Summer internship <span>Open project →</span></a>
- <a href="research.html">Fashion design research <span>Open project →</span></a>
- <a href="styling.html">Styling &amp; photography <span>Open project →</span></a>
- <a href="brand.html">Brand management <span>Open project →</span></a>
- <a href="cutting.html">Cutting-edge fashion <span>Open project →</span></a>
-</div>
-<div class="ov" id="rd" role="dialog" aria-modal="true" aria-label="Research paper">
- <button class="x" data-close aria-label="Close">×</button>
- <article>
-  <div class="kick"><b style="background:var(--pink)"></b>Cutting-edge fashion · research paper</div>
-  <h2>Future Ritualism: Ceremonial Clothing for Imagined Societies</h2>
-  <p style="color:var(--mut)">Symbolic ornament · Futuristic regalia · Dramatic ritual dressing. Vaishnavi Bhosale. 1,498 words.</p>
-  <h4>Abstract</h4>
-  <p>Future Ritualism is a speculative fashion direction that imagines how societies yet to exist might express beliefs, hierarchies and collective identities through ceremonial clothing. This paper examines the direction through three contemporary fashion examples: Iris van Herpen’s Earthrise (2021), Anrealage’s Invisible (Spring/Summer 2024), and Yuima Nakazato’s SILENT (Spring/Summer 2026). It analyses symbolism, material experimentation, functionality, cultural responsibility and sustainability. It argues that the direction’s potential lies not simply in futuristic appearance, but in coherent visual languages that communicate the values of imagined cultures.</p>
-  <h4>1. Introduction to the selected direction</h4>
-  <p>Clothing has historically communicated meanings beyond protection and decoration. Ceremonial garments can signify spiritual beliefs, social status, collective identity and transitions between stages of life. Coronation robes, wedding attire, religious vestments and ritual ornaments demonstrate how dress can transform the body into a visible expression of cultural values.</p>
-  <p>For this research, Future Ritualism is defined as a speculative fashion direction in which designers imagine ceremonial clothing for societies that do not yet exist. It combines the symbolic functions of historical ritual dress with futuristic regalia, sculptural silhouettes, experimental materials and imagined systems of belief. Unlike conventional science-fiction costume, it requires clothing to communicate a coherent cultural narrative rather than merely suggest an advanced technological era.</p>
-  <p>The direction draws on historical ceremonial dress, speculative world-building and experimental fashion technology. Historical dress offers a foundation for understanding how clothing communicates identity; science fiction allows designers to imagine alternative social structures; and experimental couture provides techniques for translating concepts into physical forms. Crane and Bovone (2006) argue that fashion can be studied as material culture through the creation, communication and interpretation of symbolic value. This framework is relevant because a garment’s meaning depends not only on its appearance, but also on the context in which it is designed, presented and worn.</p>
-  <p>Future Ritualism is therefore best treated as a proposed design framework, not a formally established fashion movement. Its relevance lies in asking how people might express belonging, reverence, authority and transformation amid technological change and environmental uncertainty.</p>
-  <h4>2.1 Iris van Herpen: Earthrise (2021)</h4>
-  <p>Dutch designer Iris van Herpen combines couture craftsmanship with scientific research, technology and organic forms. Her Earthrise Haute Couture collection, presented in July 2021, explored humanity’s relationship with Earth through a cosmic perspective. The collection’s narrative considered the planet as an interconnected living system (Iris van Herpen, 2021).</p>
-  <p>A notable garment was created for world-champion skydiver Domitille Kiger. It incorporated thousands of blue spheres arranged in colour gradients, evoking Earth viewed from space. The garment’s movement was revealed during an aerial performance, demonstrating how couture can be developed for an unusual physical environment (Vogue, 2021).</p>
-  <p>Earthrise is relevant to Future Ritualism because its forms can be interpreted as ceremonial expressions of planetary interconnectedness. Spherical ornament evokes celestial bodies, while movement suggests transformation and transcendence. This is a speculative reading: the collection was not presented as the dress of a fictional civilisation. However, it demonstrates how abstract ideas can be translated into material form through silhouette, ornament, colour and performance.</p>
-  <figure><img src="img/fr-1.webp" alt=""><figcaption>Figure 1. Earthrise-inspired cosmic regalia: spherical ornament and layered blue forms. Iris van Herpen, Earthrise (2021).</figcaption></figure>
-  <figure><img src="img/fr-2.webp" alt=""><figcaption>Figure 2. Earthrise-inspired movement and transcendence: a conceptual interpretation of aerial ceremony.</figcaption></figure>
-  <h4>2.2 Anrealage: Invisible (Spring/Summer 2024)</h4>
-  <p>Japanese designer Kunihiko Morinaga founded Anrealage in 2003. The brand investigates clothing, perception and technology. Its Spring/Summer 2024 collection, Invisible, used photochromic PVC that could shift from transparent to colourful under ultraviolet light. The presentation also explored metamerism, where colour perception changes under different light sources (Anrealage, 2023; Fédération de la Haute Couture et de la Mode, 2023).</p>
-  <p>This approach transforms clothing from a static surface into a changing visual experience. Instead of relying solely on embroidery or attached ornament, the garments use environmental conditions to influence their appearance. In a speculative ritual context, a garment might reveal a concealed pattern during a ceremony or distinguish participants at different stages of a communal event. Such an application would make ornament interactive. The collection itself should not be misrepresented as a ritual-fashion project; its relevance is its documented experimentation with light and perception.</p>
-  <figure><img src="img/fr-3.webp" alt=""><figcaption>Figure 3. Invisible-inspired transformative surfaces: transparent forms that become visually prominent under light. Anrealage, Invisible (SS24).</figcaption></figure>
-  <h4>2.3 Yuima Nakazato: SILENT (Spring/Summer 2026)</h4>
-  <p>Japanese couture designer Yuima Nakazato explores nature, material processes and experimental construction. His Spring/Summer 2026 collection, SILENT, developed from observations of Yakushima Island, including ancient cedar trees, river-smoothed stones and landscapes shaped over long periods (Yuima Nakazato, 2026).</p>
-  <p>The collection combined digitally printed textiles with ceramic components created through extensive handwork. Epson also supported experiments using recovered textile material and digital printing. Printing transparent ink onto silk organza reduced fraying at cut edges, suggesting that printing can influence construction rather than simply decorate a surface (Epson, 2026).</p>
-  <p>These processes are relevant to Future Ritualism because materials can carry narratives. Tree rings, geological formations and weathered surfaces could inspire garments that evoke memory, endurance and the relationship between people and the natural environment. For a fictional society that regards geological time as sacred, such forms could become ceremonial regalia. Recovered textiles might also communicate a commitment to resource conservation.</p>
-  <figure><img src="img/fr-4.webp" alt=""><figcaption>Figure 5. SILENT-inspired organic regalia: sculptural layers and nature-derived forms. Yuima Nakazato, SILENT (SS26).</figcaption></figure>
-  <h4>3.1 Design potential and symbolic communication</h4>
-  <p>Future Ritualism’s central design principle is that each visual decision should contribute to the imagined society’s system of meaning. A community organised around celestial observation might use concentric forms and reflective surfaces; a society centred on ecological preservation might favour biomorphic silhouettes and reclaimed materials; and a technologically advanced civilisation might use responsive textiles to distinguish ceremonial roles. World-building gives designers a reason to connect form, ornament and material to a garment’s purpose.</p>
-  <p>Symbolism nevertheless requires research and coherence. Sacred motifs or culturally specific forms should not be treated as interchangeable decoration. Designers must distinguish between studying existing traditions and inventing new symbolic systems.</p>
-  <h4>3.2 Materials, technology and functionality</h4>
-  <p>Three-dimensional printing, digitally printed textiles, photochromic surfaces and sculptural construction expand the possibilities of ceremonial dress. Yet technical novelty does not automatically create meaningful design. Electronic components can require batteries and maintenance; rigid structures may restrict movement; and elaborate embellishment can increase weight, cost and end-of-life complexity. Ceremonial garments must still accommodate walking, dancing or prolonged standing. Technology should contribute to the concept or function rather than act as an unnecessary signifier of futurism.</p>
-  <h4>3.3 Consumer relevance and sustainability</h4>
-  <p>Potential applications include couture, performance costume, film, immersive exhibitions and experimental presentations. Although highly specialised garments may have a limited direct consumer market, their principles could inform modular accessories, transformable clothing and detachable ornaments. Sustainability must be assessed across production, use, repair and disposal. Recovered textile materials offer one possible approach, but no single material choice proves that a whole garment is sustainable. Durable construction, repairable structures, reusable ornaments and disassembly for material recovery would better align dramatic design with environmental responsibility.</p>
-  <h4>3.4 Cultural responsibility</h4>
-  <p>Ceremonial dress can express belonging and belief, but borrowing sacred motifs or religious forms without understanding their significance risks reducing living traditions to aesthetic decoration. Research, attribution and consultation are essential when designers engage with existing cultural practices. A speculative society should ideally develop its own coherent symbolism rather than rely on superficial combinations of recognisable cultural references.</p>
-  <h4>4. My perspective: a personal reflection</h4>
-  <p>I find Future Ritualism compelling because it positions fashion as a tool for constructing worlds rather than simply responding to trends. I would develop a fictional civilisation that considers humans temporary participants in a larger cosmic ecosystem. Its ceremonial garments could combine spine-like structures, shell-inspired surfaces and translucent elements that evoke water or celestial movement. Detachable ornaments could distinguish different ceremonies or stages of social transformation.</p>
-  <p>I would begin by defining the society’s beliefs, environment, social structure and important ceremonies before developing a visual code for colour, silhouette, ornament and material. I would experiment with sculpted textiles, recovered materials and lightweight fabricated components, prioritising movement, repair and reconfiguration. Technology would be used only when it supported the garment’s symbolic or functional purpose.</p>
-  <p>A weakness of this direction is that futuristic fashion can look impressive without developing a convincing conceptual foundation. Metallic surfaces, exaggerated headpieces and dramatic silhouettes may suggest science fiction, but they do not automatically create a meaningful ritual system. Without a clear relationship between form and narrative, the result risks becoming costume without context. I am also concerned that elaborate one-off garments can create waste. Detachable components, reusable ornaments and repairable structures would allow visual complexity without requiring every ceremonial object to be entirely new.</p>
-  <p>Ultimately, I believe Future Ritualism can expand fashion’s role in speculative design and couture. Its value lies not simply in predicting what people might wear in the future, but in asking what future societies might choose to celebrate, protect, remember and believe in.</p>
-  <h4>5. Conclusion</h4>
-  <p>Future Ritualism provides a framework for exploring ceremonial dress, speculative world-building, technological experimentation and symbolic communication. Earthrise, Invisible and SILENT demonstrate relevant possibilities through sculptural couture, transformative surfaces and material innovation. These collections are not a formally established Future Ritualism movement, but they provide credible starting points for developing its visual and conceptual language. Its future potential depends on uniting imaginative aesthetics with coherent symbolism, practical construction, cultural awareness and responsible material choices.</p>
-  <h4>6. References</h4>
-  <p style="font-size:14px">Anrealage (2023). Spring/Summer 2024: Invisible. Official collection presentation and press release.<br>Crane, D. and Bovone, L. (2006). ‘Approaches to material culture: The sociology of fashion and clothing’, Poetics, 34(6), pp. 319–333. doi:10.1016/j.poetic.2006.10.002.<br>Epson (2026). The future of fashion co-created with YUIMA NAKAZATO: Paris Haute Couture Fashion Week Spring/Summer 2026. Corporate case study.<br>Fédération de la Haute Couture et de la Mode (2023). Anrealage: Womenswear Spring/Summer 2024. Official collection page.<br>Iris van Herpen (2021). Earthrise: Haute Couture collection. Official collection and editorial.<br>Vogue (2021). Iris van Herpen Fall 2021 Couture Collection. Vogue Runway, 5 July.<br>Yuima Nakazato (2026). Couture Spring/Summer 2026: SILENT. Official collection and designer’s statement.<br>All accessed 25 October 2026. Images: open-source collection visuals, credited to each house.</p>
- </article>
-</div>
-
-<script src="js/three.min.js"></script>
-<script src="js/OrbitControls.js"></script>
-<script src="js/RoomEnvironment.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const PAST=['#C9C3EE','#F6CDB0','#F6E7A6','#BDE8C1','#BFE0F5','#F5C6D3'];
-const LBL=['Card','Image','Title','Text','Image','Card'];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const D={
- si:{name:'Summer internship',t:['Summer internship review: Blanco Bespoke','Month one: inside bespoke','The white shirt collection','The white shirt collection: flats','The white shirt collection: details','The white shirt collection: line-up','From research to design','Details customers ask for','Brand motif mapping','Blanco-inspired motif','Button selection','Fabric and reference board','Technical flats','Shirt detail studies','Quick sketches, clear communication','Craftsmanship made visible: learning from karigars','Understanding the bespoke workflow','Thaan, stock and resourceful material use','Store layout','Store layout: fabric walls','Month one reflection','Part II: retail, merchandising and operations','Month two: from product to retail','Building the garment catalogues','Visual merchandising shapes the product story','Visual merchandising in store','Digital store communication','Casualwear stock arrival','Creating a recognisable stock system','From datasheet to shop floor','Stock datasheet','Datasheet at work','Retail operations and styling shoot','Styling shoot','Festive campaign','Offer letter','Letter of recommendation','Certificate of internship','Final reflection']},
- cd:{name:'Raw Mango creative direction',t:['Raw Mango: creative direction','Brand overview: handloom, reread as contemporary luxury','Brand essence: tradition that keeps evolving','Brand personality: the Creator','Design aesthetic: silhouette, colour, material','Visual codes: motif, logo, image-making','Storytelling: clothes placed inside a culture','Customer persona: she wears taste, not logos','Brand identity board','Critical analysis: strong identity, honest tensions','Sources and image credits','Thank you']},
- cc:{name:'Collection cycles & merchandising',t:['Collection cycles & merchandising strategies','Brand overview and research approach','From identity to commercial system','How Raw Mango structures its collections','Collection frequency and launch patterns','Style counts by launch','Product categories and price ranges','Price architecture','Why the sari remains strategically important','Product hierarchy','Retail design: Lodhi Colony, New Delhi','Retail design: Chennai','Store locations analysis','Product displays and grouping','Mannequin styling','Digital merchandising: the website','Website: home page','Website: product grid','Website: product detail page','Website: footer','Crafts: Chanderi, Ikat, Mashru','Crafts: Sooti, Varanasi brocade, tie and dye','Key observations','Research sources','Thank you']},
- sp:{name:'Summer 2026 assortment plan',t:['Summer 2026 merchandise assortment plan','Brand overview: Raw Mango','Collection overview: The Sun Returns','Moodboard: colour, material, motif','Style distribution: 30 proposed styles','Merchandise roles in the assortment','Planning sheet: saris','Planning sheet: kurtas and blouses','Planning sheet: occasionwear and odhanis','Pricing strategy: four tiers','Visual collection assortment board','Coordinated looks and merchandising justification','Colour, material and pricing range','Commercial opportunities and summary','Conclusion: 30 styles, 10 saris, 5 looks']},
- cr:{name:'Casa Reimagined',t:['Cover','Synopsis · 01 Introduction','Project brief · Problem statement','Target audience · Objectives','Methodology · 02 Research','Art Nouveau · Gaudí','Marine references · Inside the house','The five elements · Skull balconies','Bone columns · Roof scales','Oak doors · Stained glass','Handles · Handrail','The signature blue · Ceilings','Market study · Gaudí in fashion','Trends · Positioning','Insights · How might we','03 Ideation · Moodboard','Colour palette · Silhouettes','Surface development · Materials','Material library · Embroidery','Design explorations','Explorations · Inspiration map','Inspiration map, continued','Inspiration map · 04 Design execution','Shortlist · Garment 01','Garment 02 · Prototypes','USP & business · 05 Conclusion','Look closer.']},sl:{name:'The Living Architecture',t:['The Living Architecture: concept','Photography direction','Accessory direction','Hair direction','Make-up direction','Styling and pose references','Space design and palette','Final images: stained-glass light','Final images: stained-glass interior','Final images: bronze studio','Final image: bronze studio','Final image: underwater light','Final images: blue light']},
- pp:{name:'Promotional poster',t:['Promotional poster: Raw Mango','Campaign theme and concept','Why this campaign','Instagram Story ad: Annual Online Sale','Thank you']}
-};
-const NT={pp:1,cd:1};const src=(k,i,th)=>`img/${k}-${th&&!NT[k]?'t':''}${String(i+1).padStart(2,'0')}.webp`;
-const card=(k,i,j,th=true)=>{const d=document.createElement('div');d.className='c';d.dataset.l=LBL[j%6];d.style.setProperty('--p',PAST[j%6]);d.innerHTML=`<img src="${src(k,i,th)}" alt="${D[k].t[i].replace(/"/g,'')}" loading="lazy" draggable="false">`;return d};
-const wrapI=(d,n)=>((d%n)+n+n/2)%n-n/2;
+const $=s=>document.querySelector(s);
+const IMG='img/';
+/* =====================================================================
+   PORTFOLIO CONTENT — edit this list to add or update projects.
+   Each project becomes its own district on the island, with a gate, a
+   main hoop (project overview) and one small hoop per chapter.
+   status:'live' shows chapters; status:'soon' shows a covered plinth.
+   To add project 05: copy a 'soon' entry, give it n:'05', a new k, and
+   chapters:[{id,t,html}] when its pages are ready.
+   ===================================================================== */
+const ABOUT={k:'about',n:'VB',t:'About',cat:'Fashion & apparel design student',html:`<h2>About</h2><img src="${IMG}portrait.webp" alt="Portrait of Vaishnavi Bhosale">
+ <p class="lbl">Education</p><p>MIT WPU Pune — Bachelor of Design, Fashion Design<br>Specialization in Fashion and Apparel Design, 2023–2027</p>
+ <p class="lbl">Skills</p><p>Digital illustration · Draping · Pattern making · Styling · Graphic design</p>
+ <p class="lbl">Software</p><p>Adobe Photoshop · Adobe Illustrator · Adobe InDesign · Figma · Procreate · Blender</p>
+ <p class="lbl">Work experience</p><ul><li><b>Equip9</b> — Graphic Designer, Character Designer · May–July 2022 (3 months)</li><li><b>Dynamic</b> — Freelance Product Designer · Dec 2024–Jan 2025 (1 month)</li><li><b>Equip9</b> — Head Designer, 3D Designer · March–May 2025 (3 months)</li><li><b>Simplux</b> — Graphic Designer · July–Nov 2025 (5 months)</li></ul>`};
+const ASPECT={"cr/bal2":0.694,"cr/bl1":0.666,"cr/col2":0.646,"cr/e01":0.627,"cr/e05":0.877,"cr/em1":0.795,"cr/facade":0.774,"cr/g01":0.708,"cr/g02":0.708,"cr/mood":0.573,"cut/ear1":0.252,"cut/pin2":0.618,"cut/ring":1.01,"cut/worn-ear":0.846,"cut/worn-pin":0.867,"cut/worn-ring":0.807,"in/buttons":2.301,"in/datasheet":3.181,"in/det1":2.83,"in/flats":1.314,"in/grid":1.556,"in/karigar":0.748,"in/lineup":2.83,"in/mood":2.418,"in/motif":1.777,"in/order":0.75,"in/p039":0.75,"in/p047":1.777,"in/p049":1.333,"in/p074":0.797,"in/p075":0.749,"in/store":1.778,"looks/c1-0":0.573,"looks/c2-0":0.809,"looks/k1-0":1.136,"looks/k2-0":0.689,"looks/r1-0":0.825,"looks/r2-0":0.806,"rm/cat-sari":0.667,"rm/chennai-house":0.794,"rm/col-runway":0.72,"rm/id-pers":0.667,"rm/mannequin":1.0,"rm/story-ad":0.599,"rm/vm-hero":1.0,"rm/web-home":2.454,"sp/board1":0.521,"sp/mood":1.775,"st/f01":0.782,"st/f02":0.667,"st/f03":0.666,"st/f05":0.75,"st/f08":0.666,"st/ref1":1.333};
+const LM_CHAPTERS=[
+  {id:'concept',t:'Concept',html:`<p>This collection is rooted in the psyche of Lady Macbeth, where ambition and power drive a noblewoman into emotional ruin. Inspired by Shakespeare’s original text and 11th-century Scotland, the designs visually narrate her transformation — from regal dominance to psychological decay.</p>
+   <p><em>Role in the story:</em> Macbeth’s wife, the Lady of Glamis, who later becomes Queen of Scotland after Macbeth seizes the throne. She is central to his transformation from noble warrior to tyrannical murderer, persuading him to kill King Duncan.</p>
+   <p class="lbl">Themes</p><p>Power · Ambition · Guilt · Control · Repression · Femininity · Decay</p>`},
+  {id:'mood',t:'Mood & materials',html:`<img src="${IMG}moodboard.webp" alt="Mood board">
+   <div class="sw"><div><span style="background:#4a1c12"></span><em><b>PANTONE®</b><br>19-1018 TCX<br><b>Ganache</b></em></div><div><span style="background:#8f1323"></span><em><b>PANTONE®</b><br>19-1554 TCX<br><b>Savvy Red</b></em></div><div><span style="background:#29272b"></span><em><b>PANTONE®</b><br>19-3911 TCX<br><b>Black Beauty</b></em></div></div>
+   <div class="g3" style="margin-top:14px">${[['fab-buffalo','Red & black check'],['fab-tartan','Tartan'],['fab-lace','Lace'],['fab-satin','Red satin'],['fab-taffeta','Black satin'],['fab-fringe','Bead fringe']].map(m=>`<figure><img src="${IMG}${m[0]}.webp" alt="${m[1]}" style="aspect-ratio:1"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>`},
+  {id:'form',t:'Form & ideation',html:`<p>32 draped silhouettes explored on the croquis, then coloured sketches; ticked designs moved forward to the line-up.</p><img src="${IMG}form-exploration.webp" alt="Form exploration"><img src="${IMG}ideation-1.webp" alt="Ideation row one"><img src="${IMG}ideation-2.webp" alt="Ideation row two">`},
+  {id:'lineup',t:'Final line-up',html:`<p>Nine looks. Look 05 was taken through tech pack and construction to the final garment.</p><div class="g3">${[1,2,3,4,5,6,7,8,9].map(i=>`<figure><img src="${IMG}look-${i}.webp" alt="Look 0${i}" style="object-fit:contain;background:#f3eddf"><figcaption>Look 0${i}${i===5?' ★ made':''}</figcaption></figure>`).join('')}</div>`},
+  {id:'tech',t:'Tech pack',html:`<p>Look 05, specified for production.</p><p class="lbl">Corset top</p>${['tp-cover-corset','tp-cf-corset','tp-cb-corset'].map(n=>`<img src="${IMG}${n}.webp" alt="Tech pack sheet, corset top">`).join('')}<p class="lbl">Skirt</p>${['tp-cover-skirt','tp-cf-skirt','tp-cb-skirt'].map(n=>`<img src="${IMG}${n}.webp" alt="Tech pack sheet, skirt">`).join('')}`},
+  {id:'process',t:'Process',html:`<div class="g2">${[['pr-drape-front','Draping — front'],['pr-drape-side','Draping — side'],['pr-drape-34','Draping — three-quarter'],['pr-patterns','Patterns'],['pr-pinning','Pinning'],['pr-pinning-2','Pinning'],['pr-tacking','Hand-tacking'],['pr-transparent','Transparent corset base'],['pr-bodice','Assembled bodice']].map(p=>`<figure><img src="${IMG}${p[0]}.webp" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('')}</div>`},
+  {id:'final',t:'Final garment',html:`<p>Look 05 realised in full: a structured black corset with a hand-tacked red draped bust and beaded waist trim, over a black skirt finished with tiers of red and black check.</p><img src="${IMG}fg-model.webp" alt="Final garment worn"><div class="g2">${[['fg-full','On the form'],['fg-bodice','Bodice'],['fg-corset','Corset detail'],['fg-skirt','Tiered skirt']].map(p=>`<figure><img src="${IMG}${p[0]}.webp" alt="${p[1]}" style="object-fit:contain;background:#fff"><figcaption>${p[1]}</figcaption></figure>`).join('')}</div>`}];
+const PROJECTS=[
+ {n:'01',k:'macbeth',t:'Lady Macbeth',cat:'Costume design',status:'live',cover:'fg-model',chapters:LM_CHAPTERS},
+ {n:'02',k:'blanco',t:'Summer internship',sub:'Blanco',cat:'Two months at Blanco bespoke menswear, Pune',status:'live',cover:'in/store',centre:'rail',chapters:[
+  {id:'overview',t:'Overview',text:['From the cutting table of a bespoke menswear house to its shop floor: how customer preference becomes design, craft and service.','Month one was inside bespoke: customer preferences, quick communication with the tailors, craftsmanship and material awareness. Month two moved to retail: catalogues, visual merchandising, stock, billing and styling.'],imgs:[['in/store','The Blanco store in Pune']]},
+  {id:'shirt',t:'The white shirt collection',text:['The collection that got me the internship. It is built on “The Butterfly Effect”: a minor change can alter everything around it, so one small detail changes the whole shirt. Blanco asked me to keep developing it.'],imgs:[['in/mood','The Butterfly Effect moodboard'],['in/lineup','Line-up of the first white shirt sketches'],['in/det1','Cut-dana work, fabric manipulation and box pleats']]},
+  {id:'motif',t:'Order books to koi',text:['Before going further I read three to four years of Blanco’s order books. Most shirts were either corporate or fashion-trendy, with nothing in between, so the white shirt collection wasn’t viable for Blanco’s market.','With the founder, Pranav Bhagwat, I developed a motif for the brand instead: the Blanco “b” becoming a koi, chosen for its serenity, carried through buttons, flats and references.'],imgs:[['in/order','A Blanco order sheet with measurements and a hand-drawn shirt'],['in/motif','The Blanco “b” developing into a koi'],['in/buttons','Button designs'],['in/flats','Technical flats']]},
+  {id:'koi',t:'Eleven koi shirts',text:['The final koi collection, garment by garment, across classics, creative and casual.'],imgs:[['looks/c1-0','Classics · Pintucked mandarin'],['looks/c2-0','Classics · Navy contrast collar'],['looks/r1-0','Creative · Scale yoke'],['looks/r2-0','Creative · Painted koi sleeve'],['looks/k1-0','Casual · Camp collar, short sleeve'],['looks/k2-0','Casual · Utility overshirt']]},
+  {id:'craft',t:'Karigars, thaan and stock',text:['Talking with karigars and watching them work made the craft visible: a design becomes a garment through skill, material knowledge and careful execution. Quick, clear sketches carry the intent to the masterji.','Fabric is recorded through thaan entries; incoming, outgoing and used stock is logged with reference numbers, and scraps are used resourcefully.'],imgs:[['in/karigar','A karigar hand-embroidering a motif'],['in/p039','Folded thaans of shirting']]},
+  {id:'retail',t:'Month two: retail',text:['I built garment catalogues by category, rearranged the floor every other week, and ran the casualwear section after a large delivery arrived, with a datasheet for every style so any staff member could identify a product.'],imgs:[['in/p049','The store floor with its sculptural tree display'],['in/p047','Mannequins in white sherwanis by the staircase'],['in/datasheet','Datasheet of styles, details and sizes']]},
+  {id:'shoot',t:'Styling the festive shoot',text:['At the end of the internship I worked with Blanco’s social media team and styled looks for a festive shoot, with guidance.'],imgs:[['in/p074','Let the Festivities campaign image'],['in/p075','Model in an embroidered sherwani'],['in/grid','Festive campaign grid']]}]},
+ {n:'03',k:'casa',t:'Casa Reimagined',cat:'Fashion design research',status:'live',cover:'cr/facade',centre:'bones',chapters:[
+  {id:'overview',t:'Overview',text:['Casa Batlló, reimagined through fashion: two sculptural, soft-structured womenswear looks built from the details most visitors walk past.','Souvenirs, prints and collections keep reusing the same few images — the trencadís façade, the mask balconies, the dragon roof. Translated literally, a building becomes a costume. The question: how can the balconies, columns, roof scales, doors and stained glass, read for how they are built rather than how they are photographed, become a contemporary fashion language without copying the building?'],imgs:[['cr/facade','Casa Batlló façade with balconies and roof']]},
+  {id:'house',t:'Inside the house',text:['Gaudí remodelled an ordinary house between 1904 and 1906 with the best craftsmen in iron, wood, glass, ceramic and stone, so almost nothing inside is standard.','In the lightwell the blue tiles are darker at the top and lighter at the bottom, and the windows grow larger lower down, so daylight reaches every floor evenly: cobalt to pearl grey.'],imgs:[['cr/bal2','The mask balconies'],['cr/col2','A bone column in front of a stained-glass window'],['cr/bl1','The lightwell, blue tiles deepening towards the skylight']]},
+  {id:'ideation',t:'Soft structure',text:['Garments that hold a sculpted shape but follow the body, as Gaudí’s rails and columns do: flowing water, delicate shells and underwater light, anchored in curved ceilings, sculptural furniture and stained glass.','Curves never meet at a right angle; structure is visible; light passes through layers; detail rewards a second look.'],imgs:[['cr/mood','Moodboard: shells, stained glass, blue tiles and soft shapes'],['cr/e01','Exploration sketch'],['cr/e05','Exploration sketch']]},
+  {id:'library',t:'Surface library',text:['Every technique has a source in the house, sampled on the real base fabrics and kept within the cobalt-to-pearl palette.'],imgs:[['cr/em1','Mirror discs and baroque pearls linked by bugle beads on cobalt silk']]},
+  {id:'final',t:'Two garments, one blue',text:['Garment 01, The Dragon’s Back: overlapping roof scales in the lightwell’s cobalt-to-pearl gradient.','Garment 02, House of Masks and Bones: finished and photographed for The Living Architecture editorial.'],imgs:[['cr/g01','Garment 01 final illustration'],['cr/g02','Garment 02 final illustration'],['st/f01','Garment 02, finished, in the stained-glass room']]},
+  {id:'future',t:'A method that travels',text:['The detail-to-garment matrix can be reused for any building: a transferable tool for architecture-led design.','Next: a hardware line from the hand-moulded closures, bio-based or recycled sheers and resins, a wider interior study (Casa Milà, Casa Calvet), and a capsule with a heritage institution.'],imgs:[]}]},
+ {n:'04',k:'living',t:'The Living Architecture',cat:'Fashion styling & photography',status:'live',cover:'st/f02',centre:'studio',chapters:[
+  {id:'overview',t:'Overview',text:['A fashion editorial inspired by the interiors of Casa Batlló: a woman who seems to have emerged from within its walls.','An extension of my fashion design research project on Casa Batlló, assessed as a separate module.'],imgs:[['st/f02','The look beside a stained-glass window']]},
+  {id:'direction',t:'Concept & direction',text:['Gaudí’s interiors blur architecture and nature. The editorial explores the body and organic architecture, translating qualities of the house into clothes. Before the shoot, every department got its own reference board.'],imgs:[['st/ref1','A direction board for the shoot']]},
+  {id:'palette',t:'Wood to water',text:['The set moves from the warm wood, plaster and bronze of the house to the teal and indigo of its stained glass. The same order runs down the skirt, from ochre at the waist to indigo at the hem.'],imgs:[['st/f03','Full look against the stained glass']]},
+  {id:'light',t:'Five lighting stories',text:['One garment, five rooms of light: from sunlight through stained glass to deep water.'],imgs:[['st/f01','Sunlight through stained glass'],['st/f05','Lighting story'],['st/f08','Lighting story']]}]},
+ {n:'05',k:'rawmango',t:'Raw Mango',cat:'Fashion brand management',status:'live',cover:'rm/chennai-house',centre:'drapes',chapters:[
+  {id:'overview',t:'Overview',text:['How does Raw Mango translate its creative identity into a collection calendar, product hierarchy, retail experience and production system?','Indian handloom, textile experimentation, colour, craft and contemporary design form the foundation, with stores in Indian metro cities and direct-to-consumer e-commerce.'],imgs:[['rm/chennai-house','Raw Mango’s Chennai store, a white heritage bungalow']]},
+  {id:'identity',t:'Tradition that evolves',text:['Heritage here is a living design resource, not a fixed archive: confident, curious, never loud. Value lies in design authorship — turning textile knowledge into a new aesthetic, not only preserving it.'],imgs:[['rm/id-pers','A model in a bright pink sari beside a sculptural column']]},
+  {id:'collections',t:'Collections & categories',text:['A textile-first house: a limited number of styles per major collection rather than fast-fashion volume. The sari anchors the range; lehengas, kurtas, jackets and separates carry the same language to other occasions.'],imgs:[['rm/col-runway','Runway collection'],['rm/cat-sari','The sari category']]},
+  {id:'retail',t:'Stores like galleries',text:['Across cities the stores share one philosophy: local architecture, minimal interiors, custom furniture and uncluttered displays that keep the textiles in focus. The website works as a second store with its own hierarchy.'],imgs:[['rm/vm-hero','Statement garments on mannequins'],['rm/mannequin','Mannequins in saris on a chequered floor'],['rm/web-home','The Raw Mango website home page']]},
+  {id:'campaign',t:'Three Days to Discover',text:['A pre-event Instagram Story ad for Raw Mango’s Annual Online Sale, the only markdown of the year.'],imgs:[['rm/story-ad','Instagram Story ad for the Annual Online Sale']]},
+  {id:'sun',t:'The Sun Returns',text:['A proposed summer range: the sun returns and the natural world rises with it. A 30-style assortment built on breathable handloom textiles, lightness and movement, with saris anchoring the range.'],imgs:[['sp/mood','The Sun Returns moodboard'],['sp/board1','Chartreuse sari with a bow-tied blouse']]}]},
+ {n:'06',k:'jewellery',t:'Jewellery in 3D',cat:'3D design · Casa Batlló & Art Nouveau',status:'live',cover:'cut/ear1',centre:'jewels',chapters:[
+  {id:'overview',t:'Overview',text:['A hair pin, a ring and a pair of drop earrings, drawn from Casa Batlló and the Art Nouveau period, modelled in 3D to print.','The worn images are AI-generated visualisations (ring) and concept frames turned black and white, with my 3D renders placed on them.'],imgs:[['cut/ear1','The drop earrings rendered in 3D']]},
+  {id:'pin',t:'Ginkgo hair pin',text:['Built on the ginkgo leaf, a favourite plant of Art Nouveau (around 1890–1910): whiplash lines and ornament taken from nature. 110 × 68 mm, set into a low bun with the fan above the hair.'],imgs:[['cut/pin2','The ginkgo hair pin'],['cut/worn-pin','The pin worn in a low bun']]},
+  {id:'ring',t:'Casa Batlló ring',text:['Gaudí’s house in Barcelona: bone-like columns, a scaled roof and a façade that moves like water. The band takes its curves. Indian size 9.5 · 15.8 mm inner diameter.'],imgs:[['cut/ring','The ring'],['cut/worn-ring','The ring on the hand']]},
+  {id:'earrings',t:'Drop earrings',text:['A gold frame of curving ribs, like the façade’s window frames, each set with 16 inserts in six colours that recall Casa Batlló’s mosaic of glass and ceramic discs. 95 × 25 mm each, printed as separate parts with butterfly backs on a stud post.'],imgs:[['cut/ear1','The earring, front'],['cut/worn-ear','The earrings worn, lobe to jaw']]}]},
+];
+PROJECTS.forEach(p=>p.chapters.forEach(c=>{if(c.html)return;c.html=(c.text||[]).map(t=>`<p>${t}</p>`).join('')+(c.imgs.length?`<div class="${c.imgs.length>1?'g2':''}">${c.imgs.map(([k,cap])=>`<figure><img src="${IMG}${k}.webp" alt="${cap}" loading="lazy" style="aspect-ratio:${ASPECT[k]||1};object-fit:contain;background:#fff"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:'');c.board=c.board||(c.imgs[0]&&c.imgs[0][0])}));
 
-/* lightbox */
-const lb=$('#lb'),lbi=$('img',lb),lbc=$('.lbc',lb);let L={k:'si',i:0};
-function openLB(k,i){L={k,i};showLB();lb.classList.add('open');document.body.style.overflow='hidden';$('.x',lb).focus()}
-function showLB(){const d=D[L.k];lbi.src=src(L.k,L.i);lbi.alt=d.t[L.i];lbc.innerHTML=`<b>${d.t[L.i]}</b>${d.name} · ${L.i+1} / ${d.t.length}`;[1,-1].forEach(s=>{const im=new Image();im.src=src(L.k,(L.i+s+d.t.length)%d.t.length)})}
-function stepLB(s){const n=D[L.k].t.length;L.i=(L.i+s+n)%n;showLB()}
-$('.p',lb).onclick=()=>stepLB(-1);$('.n',lb).onclick=()=>stepLB(1);
-let sx=null;lb.addEventListener('pointerdown',e=>sx=e.clientX);lb.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)stepLB(e.clientX<sx?1:-1);sx=null});
-function closeAll(){$$('.ov.open').forEach(o=>o.classList.remove('open'));document.body.style.overflow=''}
-$$('[data-close]').forEach(b=>b.onclick=closeAll);
-$('#idx').addEventListener('click',e=>{if(e.target.closest('a'))closeAll()});
-$('#menu').onclick=()=>{$('#idx').classList.add('open');$('#idx .x').focus()};
-$('#read').onclick=()=>{$('#rd').classList.add('open');$('#rd').scrollTop=0;document.body.style.overflow='hidden';$('#rd .x').focus()};
-addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(lb.classList.contains('open')){if(e.key==='ArrowRight')stepLB(1);if(e.key==='ArrowLeft')stepLB(-1)}});
+/* ---------- layout: About + projects on a ring, each with a local frame ---------- */
+const RING=62;const AREAS=[ABOUT,...PROJECTS];
+AREAS.forEach((s,i)=>{const a=Math.PI+1.2566*(1-i)*(5/AREAS.length);s.a=a;s.x=Math.sin(a)*RING;s.z=Math.cos(a)*RING;s.ux=Math.sin(a);s.uz=Math.cos(a);s.az=Math.atan2(-s.ux,-s.uz);s.depth=s.k==='macbeth'?46:38;s.wide=s.k==='macbeth'?30:21});
+const P=(s,d,side=0)=>[s.x+s.ux*d+s.uz*side,s.z+s.uz*d-s.ux*side];
+/* chapter hoop spots inside a live project district: [d, side, focus d, focus side] */
+const CH_SPOTS={concept:[0,0,9,0],mood:[5,-15,11,-19],form:[18,-14,24,-16],lineup:[12,0,28,0],tech:[18,14,24,15],process:[5,15,10,16],final:[31,14,37,15]};
+const GEN_SPOTS=[[6,-14],[6,14],[19,-15],[19,15],[31,-9],[31,9]];const HOOPS=[];
+AREAS.forEach(s=>{HOOPS.push({area:s,ch:null,r:6,x:s.x,z:s.z,label:s.t,f:P(s,9)});
+ if(s.status==='live')s.chapters.forEach((c,j)=>{if(j===0)return;let sp;if(s.k==='macbeth')sp=CH_SPOTS[c.id]||[10,0,14,0];else{const g=GEN_SPOTS[j-1]||[36,0];sp=[g[0],g[1],g[0]+6,g[1]*1.1]}const[x,z]=P(s,sp[0],sp[1]);HOOPS.push({area:s,ch:c.id,r:3.4,x,z,label:c.t,f:P(s,sp[2],sp[3])})})});
+HOOPS.forEach((h,i)=>h.key=h.area.k+':'+(h.ch||'main'));
+const visited=new Set();
 
-/* sketch switch */
-$('#sketch').onclick=e=>{const on=document.body.classList.toggle('sketch');e.currentTarget.setAttribute('aria-pressed',on)};
+/* ---------- renderer ---------- */
+const mobile=matchMedia('(pointer:coarse)').matches;
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',logarithmicDepthBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.6:2));R.setSize(innerWidth,innerHeight);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+document.body.prepend(R.domElement);
+const lin=c=>new THREE.Color(c).convertSRGBToLinear();
+const scene=new THREE.Scene();
+{const c=document.createElement('canvas');c.width=4;c.height=512;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#f7efe0');g.addColorStop(.55,'#efe2c8');g.addColorStop(1,'#e2d1ad');x.fillStyle=g;x.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t}
+scene.fog=new THREE.Fog(lin('#eadcbf'),80,175);
+const cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.8,700);
+scene.add(new THREE.HemisphereLight(lin('#fff3e0'),lin('#9c855c'),.95));
+const sun=new THREE.DirectionalLight(lin('#ffe9cc'),1.9);sun.castShadow=true;const SM=mobile?1024:2048;sun.shadow.mapSize.set(SM,SM);
+Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:1,far:130});sun.shadow.bias=-.0004;sun.shadow.normalBias=.05;sun.shadow.radius=3;
+scene.add(sun,sun.target);
+const LM=new THREE.LoadingManager();const TL=new THREE.TextureLoader(LM);
+const tex=n=>{const t=TL.load(IMG+n+'.webp');t.encoding=THREE.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:lin(c),roughness:.8,metalness:0},o));
+const mat={cream:M('#f3eddf'),ox:M('#5e0611'),red:M('#9b1424'),olive:M('#7a7240'),black:M('#1d1416',{roughness:.6}),gold:M('#c9a45c',{roughness:.32,metalness:.75}),steel:M('#c9c6c0',{roughness:.25,metalness:.9}),white:M('#fbf8f0'),wood:M('#c59a62',{roughness:.6})};
+const add=(g,m,x=0,y=0,z=0,cast=true,parent=TGT)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o};
+const statics=[],dyn=[];let TGT=scene,TST=statics,TDY=dyn;const sc=(x,z,r)=>TST.push({x,z,r});
 
-/* active nav */
-const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$('.pill a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-$$('section.sec').forEach(s=>navIO.observe(s));
+/* ---------- ground: linen, tape-measure shore ---------- */
+const lc=document.createElement('canvas');lc.width=lc.height=256;{const c=lc.getContext('2d');c.fillStyle='#e8dcc2';c.fillRect(0,0,256,256);for(let i=0;i<256;i+=2){c.fillStyle=`rgba(110,85,50,${.03+Math.random()*.035})`;c.fillRect(0,i,256,1);c.fillStyle=`rgba(255,255,255,${.03+Math.random()*.04})`;c.fillRect(i,0,1,256)}for(let i=0;i<1600;i++){c.fillStyle=`rgba(90,60,40,${Math.random()*.06})`;c.fillRect(Math.random()*256,Math.random()*256,2,1)}}
+const lt=new THREE.CanvasTexture(lc);lt.wrapS=lt.wrapT=THREE.RepeatWrapping;lt.repeat.set(46,46);lt.encoding=THREE.sRGBEncoding;lt.anisotropy=8;
+const ground=add(new THREE.CircleGeometry(122,140),new THREE.MeshStandardMaterial({map:lt,roughness:1}),0,0,0,false);ground.rotation.x=-Math.PI/2;
+{const c=document.createElement('canvas');c.width=2048;c.height=64;const x=c.getContext('2d');x.fillStyle='#e9c35a';x.fillRect(0,0,2048,64);x.fillStyle='#2b1416';x.font='600 26px Arial';x.textAlign='center';
+ for(let i=0;i<=200;i++){const px=i*10.24,h=i%10===0?26:i%5===0?18:11;x.fillRect(px,0,1.5,h);if(i%10===0&&i<200)x.fillText(String(i/10+1),px+51,56)}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=THREE.RepeatWrapping;t.repeat.set(19,1);t.anisotropy=8;
+ const tape=add(new THREE.CylinderGeometry(122.2,122.2,1.5,180,1,true),new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.7}),0,.75,0,false);
+ add(new THREE.CylinderGeometry(122,118,6,140,1,true),M('#cdb88f'),0,-3,0,false)}
 
-/* HERO tunnel */
-const tun=$('#tunnel');
-const TP=[['si',0],['cd',0],['cc',3],['si',9],['pp',3],['cd',4],['si',15],['cc',6],['cd',8],['si',24],['cc',14],['si',33],['cd',5],['cc',20],['si',34],['pp',0],['cd',6],['cc',10],['si',2],['cc',21]];
-const tc=TP.map(([k,i],j)=>{const c=card(k,i,j);tun.appendChild(c);return c});
-let tOff=0,tLast=0,tVis=true;
-function drawTunnel(ts){
- const W=tun.clientWidth,H=tun.clientHeight,N=tc.length;
- if(tLast&&!RM)tOff=(tOff+(ts-tLast)/38000)%1;tLast=ts;
- tc.forEach((c,i)=>{
-  const s=(((i/N+tOff)%1)*2-1);           // -1..1
-  const a=Math.abs(s);
-  const x=W/2+(W/2)*s*(0.32+0.68*s*s);
-  const dx=(0.32+2.04*s*s)*(W/N)*0.95;    // local spacing
-  const w=Math.max(10,dx*0.9),h=H*(0.2+0.8*a*a);
-  c.style.width=w+'px';c.style.height=h+'px';
-  c.style.opacity=a>0.94?Math.max(0,(1-a)/0.06):1;
-  c.style.transform=`translate(${x-w/2}px,${H/2-h/2}px) rotateY(${s*-38}deg)`;
- });
- if(tVis&&!RM)requestAnimationFrame(drawTunnel);
+/* ---------- text textures ---------- */
+function label(text,{w=1024,h=256,size=150,font='500 SIZEpx "Cormorant Garamond"',color='#5e0611',bg=null,pad=0,radius=0}={}){
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ if(bg){x.fillStyle=bg;x.beginPath();x.moveTo(radius,0);x.arcTo(w,0,w,h,radius);x.arcTo(w,h,0,h,radius);x.arcTo(0,h,0,0,radius);x.arcTo(0,0,w,0,radius);x.fill()}
+ x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.font=font.replace('SIZE',size);x.fillText(text,w/2,h/2+pad);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+const flatText=(t,w,h,x,z,ry=0,y=.05)=>{const m=add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),x,y,z,false);m.rotation.set(-Math.PI/2,0,ry);m.receiveShadow=false;return m};
+const softDot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+
+/* ---------- stitched paths from the hub to each district ---------- */
+{const stitchG=new THREE.BoxGeometry(.2,.04,.95),st=[];const pathM=M('#f2ead9',{roughness:1});
+ AREAS.forEach(s=>{const a=s.a,L0=13,L1=RING-6.6,mid=(L0+L1)/2;const p=add(new THREE.PlaneGeometry(5,L1-L0),pathM,Math.sin(a)*mid,.015,Math.cos(a)*mid,false);p.rotation.set(-Math.PI/2,0,a);
+  for(const side of[-2.05,2.05])for(let t=L0+.8;t<L1;t+=1.6)st.push([Math.sin(a)*t+Math.cos(a)*side,Math.cos(a)*t-Math.sin(a)*side,a])});
+ const ring=add(new THREE.RingGeometry(10.5,12.5,96),pathM,0,.016,0,false);ring.rotation.x=-Math.PI/2;
+ for(const r of[10.8,12.2]){const n=Math.round(r*2*Math.PI/1.6);for(let k=0;k<n;k++){const a=k/n*Math.PI*2;st.push([Math.sin(a)*r,Math.cos(a)*r,a+Math.PI/2])}}
+ const im=new THREE.InstancedMesh(stitchG,mat.ox,st.length),dm=new THREE.Object3D();st.forEach(([x,z,a],i)=>{dm.position.set(x,.035,z);dm.rotation.set(0,a,0);dm.updateMatrix();im.setMatrixAt(i,dm.matrix)});im.receiveShadow=true;scene.add(im)}
+
+/* ---------- embroidery-hoop pads (main + chapter) ---------- */
+function hoopTex(big,small,isMain){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#f6f0e2';x.fillRect(0,0,512,512);x.strokeStyle='rgba(94,6,17,.08)';for(let k=0;k<512;k+=8){x.beginPath();x.moveTo(k,0);x.lineTo(k,512);x.stroke();x.beginPath();x.moveTo(0,k);x.lineTo(512,k);x.stroke()}
+ x.fillStyle='#5e0611';x.textAlign='center';x.textBaseline='middle';
+ if(isMain){x.font='italic 500 220px "Cormorant Garamond"';x.globalAlpha=.85;x.fillText(big,256,236);x.globalAlpha=.9;x.font='600 56px "Cormorant Garamond"';x.fillText(small,256,388)}
+ else{x.globalAlpha=.9;const words=small.split(' ');let sz=86,lines=[small];const fit=()=>{x.font=`600 ${sz}px "Cormorant Garamond"`;if(x.measureText(small).width<=420){lines=[small];return true}let best=null;for(let k=1;k<words.length;k++){const L=[words.slice(0,k).join(' '),words.slice(k).join(' ')];const w=Math.max(...L.map(l=>x.measureText(l).width));if(!best||w<best.w)best={w,L}}if(best&&best.w<=420){lines=best.L;return true}return false};while(!fit()&&sz>44)sz-=6;if(lines.length===1)x.fillText(lines[0],256,256);else{x.fillText(lines[0],256,256-sz*.55);x.fillText(lines[1],256,256+sz*.55)}}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+const pads=[];
+function buildHoops(){HOOPS.forEach(h=>{const s=h.area,g=new THREE.Group();g.position.set(h.x,0,h.z);scene.add(g);const sc_=h.r/6;
+ const fab=add(new THREE.CircleGeometry(h.r-.05,64),new THREE.MeshStandardMaterial({map:hoopTex(s.n,h.label,!h.ch),roughness:1}),0,.06,0,false,g);fab.rotation.set(-Math.PI/2,0,s.az);
+ const hm=mat.wood.clone();const h1=add(new THREE.TorusGeometry(h.r,.32*Math.max(.7,sc_),12,64),hm,0,.3*Math.max(.7,sc_),0,true,g);h1.rotation.x=Math.PI/2;const h2=add(new THREE.TorusGeometry(h.r+.45*sc_,.2*Math.max(.7,sc_),10,64),hm,0,.22*Math.max(.7,sc_),0,true,g);h2.rotation.x=Math.PI/2;
+ const cl=add(new THREE.BoxGeometry(.7*Math.max(.7,sc_),.6*Math.max(.7,sc_),1*Math.max(.7,sc_)),mat.steel,-s.ux*(h.r+.6),.35,-s.uz*(h.r+.6),true,g);cl.rotation.y=s.a;
+ pads.push({g,hm,h})})}
+
+/* ---------- framed billboard ---------- */
+function board(t,w,h,x,z,ry=0,y=0,frame='#f3eddf'){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;TGT.add(g);const fm=M(frame,{roughness:.55});
+ add(new THREE.BoxGeometry(w+.7,h+.7,.35),fm,0,h/2+1.6,0,true,g);
+ const pm=new THREE.MeshStandardMaterial({map:t,roughness:.85});add(new THREE.PlaneGeometry(w,h),pm,0,h/2+1.6,.18,false,g);
+ const b=add(new THREE.PlaneGeometry(w,h),pm,0,h/2+1.6,-.18,false,g);b.rotation.y=Math.PI;
+ for(const sx of[-w/2+.5,w/2-.5]){const L=1.8+y;add(new THREE.CylinderGeometry(.13,.16,L,10),mat.black,sx,L/2-y,0,true,g);add(new THREE.CylinderGeometry(.4,.45,.12,16),mat.black,sx,.06-y,0,true,g)}
+ const n=Math.max(1,Math.round(w/2.5));for(let i=0;i<n;i++){const o=((i+.5)/n-.5)*w;sc(x+Math.cos(ry)*o,z-Math.sin(ry)*o,w/n/2+.25)}
+ return g}
+
+/* ---------- district gate: two pillars, a lintel with the project name ---------- */
+let orbit=[],orbitC=null;
+function gate(s,d=8.5,color='#5e0611'){const[gx,gz]=P(s,d);const g=new THREE.Group();g.position.set(gx,0,gz);g.rotation.y=s.az;scene.add(g);const pm=M(color,{roughness:.6});
+ for(const sx of[-6,6]){add(new THREE.BoxGeometry(1.1,9,1.1),pm,sx,4.5,0,true,g);add(new THREE.BoxGeometry(1.6,.5,1.6),mat.gold,sx,.25,0,true,g);add(new THREE.BoxGeometry(1.5,.4,1.5),mat.gold,sx,9.1,0,true,g);const[x,z]=P(s,d,sx);sc(x,z,1)}
+ add(new THREE.BoxGeometry(14,2,1.3),pm,0,10.3,0,true,g);add(new THREE.BoxGeometry(14.4,.25,1.5),mat.gold,0,11.4,0,true,g);
+ const lt=label(`${s.n} · ${s.t}`,{w:1400,h:200,size:118,color:'#f3eddf'});add(new THREE.PlaneGeometry(13,1.86),new THREE.MeshBasicMaterial({map:lt,transparent:true}),0,10.3,.66,false,g);
+ const lb=add(new THREE.PlaneGeometry(13,1.86),new THREE.MeshBasicMaterial({map:lt,transparent:true}),0,10.3,-.66,false,g);lb.rotation.y=Math.PI;
+ if(s.cat){const ct=label(s.cat,{w:1400,h:120,size:64,color:'#5e0611',font:'italic 500 SIZEpx "Cormorant Garamond"',bg:'#f3eddf',radius:60});add(new THREE.PlaneGeometry(9,.78),new THREE.MeshBasicMaterial({map:ct,transparent:true}),0,8.6,.56,false,g)}
+ return g}
+
+/* ---------- About district ---------- */
+function buildAbout(s){const[bx,bz]=P(s,11,-5);board(tex('portrait'),7,6.5,bx,bz,s.az+.25);
+ const[cx,cz]=P(s,10,6);const cg=new THREE.Group();cg.position.set(cx,0,cz);cg.rotation.y=s.az-.5;scene.add(cg);
+ add(new THREE.BoxGeometry(5.4,3,1.9),mat.red,0,2.2,0,true,cg);add(new THREE.BoxGeometry(5.4,.7,1.9),mat.steel,0,4.05,0,true,cg);add(new THREE.BoxGeometry(5.4,.35,1.9),mat.steel,0,.55,0,true,cg);
+ const l=add(new THREE.CylinderGeometry(1.1,1.2,1.5,40),mat.black,.5,2.25,1.6,true,cg);l.rotation.x=Math.PI/2;
+ add(new THREE.TorusGeometry(1.12,.09,8,40),mat.steel,.5,2.25,2.36,true,cg);add(new THREE.CircleGeometry(.85,40),M('#22303f',{metalness:.9,roughness:.08}),.5,2.25,2.37,false,cg);
+ add(new THREE.CylinderGeometry(.35,.35,.4,20),mat.steel,-1.8,4.55,0,true,cg);add(new THREE.CylinderGeometry(.3,.3,.3,20),mat.red,1.9,4.55,0,true,cg);sc(cx,cz,3.2);
+ const[tx,tz]=P(s,8.5);const tg=label('About me',{w:1024,h:200,size:120});flatText(tg,8,1.56,tx,tz,s.az)}
+
+/* ---------- live project district (Lady Macbeth) ---------- */
+function buildMacbeth(s){gate(s);
+ const[gx,gz]=P(s,8.5);const g2=new THREE.Group();g2.position.set(gx,0,gz);g2.rotation.y=s.az;scene.add(g2);
+ add(new THREE.CircleGeometry(2.3,64),new THREE.MeshStandardMaterial({map:tex('dial'),roughness:.5}),0,13.6,.2,false,g2);add(new THREE.TorusGeometry(2.33,.13,10,64),mat.gold,0,13.6,.2,true,g2);add(new THREE.BoxGeometry(5,4.6,.3),mat.ox,0,13.6,0,true,g2);
+ orbitC=new THREE.Vector3(gx,17.5,gz);
+ ['Power','Ambition','Guilt','Control','Repression','Femininity','Decay'].forEach((w,i)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:label(w,{w:512,h:128,size:78,bg:'#f3eddf',radius:64,pad:4}),transparent:true}));sp.scale.set(3.4,.85,1);scene.add(sp);orbit.push({sp,ph:i/7*Math.PI*2})});
+ // mood & materials
+ {const[bx,bz]=P(s,12,-20);board(tex('moodboard'),7.6,5.9,bx,bz,s.az+.35,0,'#1d1416');
+  ['#4a1c12','#9b1424','#29272b'].forEach((c,i)=>{const[x,z]=P(s,7,-21-i*2.8);const sz=2.1;const m=add(new THREE.BoxGeometry(sz,sz,sz),M(c,{roughness:.45}),x,sz/2,z);m.rotation.y=Math.random();dyn.push({x,z,vx:0,vz:0,r:1.35,m:2.5,mesh:m,spin:0})});
+  ['fab-buffalo','fab-tartan','fab-lace','fab-satin','fab-taffeta','fab-fringe'].forEach((f,i)=>{const[x,z]=P(s,10+Math.floor(i/3)*3,-10-(i%3)*3);const fm=new THREE.MeshStandardMaterial({map:tex(f),roughness:/satin|taffeta/.test(f)?.35:.9});const m=add(new THREE.BoxGeometry(2.7,.14,2.7),[mat.cream,mat.cream,fm,mat.cream,mat.cream,mat.cream],x,.07,z,true);m.rotation.y=s.az+(Math.random()-.5)*.35})}
+ // form & ideation
+ {const[fx,fz]=P(s,24,-16);board(tex('form-exploration'),12,3.6,fx,fz,s.az+.3,0,'#5e0611');const[ax,az]=P(s,29,-15);board(tex('ideation-1'),10,1.8,ax,az,s.az+.3,1.6)}
+ // runway + line-up
+ {const g=new THREE.Group();const[rx,rz]=P(s,30);g.position.set(rx,0,rz);g.rotation.y=s.a;scene.add(g);
+  add(new THREE.BoxGeometry(5.2,.3,30),M('#7a0a16',{roughness:.5}),0,.15,0,false,g);for(const sx of[-2.7,2.7])add(new THREE.BoxGeometry(.18,.34,30),mat.gold,sx,.17,0,false,g);
+  const bulb=new THREE.MeshBasicMaterial({color:lin('#ffe6b0')}),bg=new THREE.SphereGeometry(.18,10,8);for(let k=-14;k<=14;k+=2.5)for(const sx of[-3.3,3.3])add(bg,bulb,sx,.25,k,false,g);
+  const ws=[390,342,233,345,304,384,275,393,477];
+  for(let i=0;i<9;i++){const h=5.6,w=h*ws[i]/769,side=i%2?1:-1,zz=-13+i*3.2;const cg=new THREE.Group();cg.position.set(side*4.6,0,zz);cg.rotation.y=side<0?Math.PI/2+.45:-(Math.PI/2+.45);g.add(cg);
+   add(new THREE.BoxGeometry(w+.35,h+.35,.16),i===4?mat.gold:mat.cream,0,h/2+.8,0,true,cg);add(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex('look-'+(i+1)),roughness:.9}),0,h/2+.8,.09,false,cg);add(new THREE.CylinderGeometry(.08,.08,.9,6),mat.gold,0,.45,0,true,cg);
+   const tg=add(new THREE.PlaneGeometry(2.4,.6),new THREE.MeshBasicMaterial({map:label('Look 0'+(i+1)+(i===4?' — made':''),{size:120}),transparent:true,depthWrite:false}),0,.06,1.3,false,cg);tg.rotation.x=-Math.PI/2;
+   const wp=new THREE.Vector3();g.updateMatrixWorld();cg.getWorldPosition(wp);sc(wp.x,wp.z,1.2)}}
+ // tech pack easels
+ [['tp-cover-corset',22,10],['tp-cf-corset',22,16],['tp-cb-corset',22,22],['tp-cover-skirt',27,10],['tp-cf-skirt',27,16],['tp-cb-skirt',27,22]].forEach(([n,d,side],i)=>{const[x,z]=P(s,d,side);board(tex(n),4.8,3.4,x,z,s.az-.25,i>2?2.2:.3,'#ffffff')});
+ // process: dress forms
+ {const pts=[[0,0],[.95,0],[1.1,.55],[.86,1.25],[1.18,2.05],[1.3,2.55],[1.15,2.95],[.62,3.25],[.3,3.45],[.3,3.85],[.42,3.92],[0,3.95]].map(p=>new THREE.Vector2(p[0],p[1]));const lg=new THREE.LatheGeometry(pts,40);const fm=M('#1b1416',{roughness:.75});
+  [[9,11],[11,16],[9,21]].forEach(([d,side],i)=>{const[x,z]=P(s,d,side);const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=s.az;scene.add(g);
+   add(new THREE.CylinderGeometry(.09,.09,2.3,8),mat.gold,0,1.15,0,true,g);for(let k=0;k<3;k++){const leg=add(new THREE.CylinderGeometry(.07,.07,1.5,6),mat.gold,Math.sin(k*2.1)*.55,.2,Math.cos(k*2.1)*.55,true,g);leg.rotation.set(Math.cos(k*2.1)*1.1,0,-Math.sin(k*2.1)*1.1)}
+   const f=add(lg,fm,0,2.15,0,true,g);f.scale.set(1,1,.76);
+   for(const[r,y]of[[1.2,4.35],[.9,3.15]]){const t=add(new THREE.TorusGeometry(r,.045,6,40),mat.red,0,y,0,false,g);t.rotation.x=Math.PI/2;t.scale.set(1,.76,1)}add(new THREE.BoxGeometry(.06,3.1,.06),mat.red,0,3.7,.93,false,g);
+   if(i===1){const dr=add(new THREE.SphereGeometry(1.35,28,12,0,Math.PI*2,0,Math.PI/2.3),mat.red,0,4.7,.05,true,g);dr.scale.set(1,.5,.86);dr.rotation.x=Math.PI}
+   if(i===2){const c=add(new THREE.CylinderGeometry(1.25,1.32,1.3,28,1,true),M('#120c0d',{transparent:true,opacity:.75,side:THREE.DoubleSide}),0,3.9,0,false,g);c.scale.set(1,1,.8)}sc(x,z,1.5)});
+  const[bx,bz]=P(s,15,17);board(tex('pr-bodice'),3.6,5.1,bx,bz,s.az-.3)}
+ // final garment pedestal
+ {const[px,pz]=P(s,37,15);add(new THREE.CylinderGeometry(3.4,3.8,1,56),mat.ox,px,.5,pz);add(new THREE.TorusGeometry(3.45,.12,8,56),mat.gold,px,1,pz).rotation.x=Math.PI/2;sc(px,pz,3.9);
+  board(tex('fg-model'),5.2,7.8,px,pz,s.az-.3,1,'#1d1416');
+  const sp=new THREE.SpotLight(lin('#ffe2c4'),2.2,46,.42,.55,1);const[lx,lz]=P(s,28,10);sp.position.set(lx,18,lz);sp.target.position.set(px,5,pz);scene.add(sp,sp.target);
+  const[ax,az]=P(s,36,22);board(tex('fg-full'),2.5,7.2,ax,az,s.az-.6)}}
+
+/* ---------- 'pages to come' district: gate + covered plinth + a themed object ---------- */
+function buildSoon(s){gate(s,8.5,'#3a2a2c');
+ const[px,pz]=P(s,14);add(new THREE.CylinderGeometry(2.6,2.9,1.1,48),mat.cream,px,.55,pz);add(new THREE.TorusGeometry(2.62,.1,8,48),mat.gold,px,1.1,pz).rotation.x=Math.PI/2;sc(px,pz,3);
+ const pts=[];for(let i=0;i<=24;i++){const t=i/24;pts.push(new THREE.Vector2(t<.12?t/.12*.45:.45+Math.pow((t-.12)/.88,1.4)*1.9,6.2-t*5.1))}pts.push(new THREE.Vector2(0,6.25));pts.reverse();
+ const geo=new THREE.LatheGeometry(pts,64);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x),k=1+.08*Math.sin(a*7)*(1-y/6.2);p.setX(i,x*k);p.setZ(i,z*k)}geo.computeVertexNormals();
+ add(geo,M('#efe7d6',{roughness:.95,side:THREE.DoubleSide}),px,1.05,pz);
+ const[lx,lz]=P(s,9.8);const pl=label('Pages to come',{w:1024,h:160,size:96,font:'italic 500 SIZEpx "Cormorant Garamond"',color:'#6f5653'});flatText(pl,7,1.1,lx,lz,s.az,.06);
+ const[ox,oz]=P(s,13,-8);const og=new THREE.Group();og.position.set(ox,0,oz);og.rotation.y=s.az+.4;scene.add(og);
+ if(s.prop==='bow'){const satin=M('#e7b9bf',{roughness:.3,metalness:.05});for(const sx of[-1,1]){const l=add(new THREE.TorusGeometry(1.3,.45,16,40),satin,sx*1.5,2.6,0,true,og);l.scale.set(1,.7,.6);const t=add(new THREE.BoxGeometry(.7,2.4,.15),satin,sx*.8,1.2,0,true,og);t.rotation.z=sx*.35}add(new THREE.SphereGeometry(.6,20,14),satin,0,2.6,0,true,og);sc(ox,oz,2.6)}
+ if(s.prop==='tote'){const canvasM=M('#e5d8bd',{roughness:1});add(new THREE.BoxGeometry(4,4.4,1.2),canvasM,0,2.2,0,true,og);for(const sx of[-.9,.9]){const h=add(new THREE.TorusGeometry(.8,.12,8,24,Math.PI),M('#2b1416'),sx,4.4,0,true,og)}add(new THREE.PlaneGeometry(2.6,1.2),new THREE.MeshBasicMaterial({map:label('design',{w:512,h:240,size:120,font:'italic 600 SIZEpx "Cormorant Garamond"'}),transparent:true}),0,2.3,.61,false,og);sc(ox,oz,2.3)}
+ if(s.prop==='pencil'){const pg=new THREE.Group();pg.rotation.set(0,0,-.9);pg.position.y=.6;og.add(pg);add(new THREE.CylinderGeometry(.5,.5,6,6),M('#e9c35a',{roughness:.5}),0,3,0,true,pg);add(new THREE.ConeGeometry(.5,1.3,6),M('#e7cfa6'),0,6.65,0,true,pg);add(new THREE.ConeGeometry(.17,.45,6),mat.black,0,7.1,0,false,pg);add(new THREE.CylinderGeometry(.52,.52,.5,6),mat.steel,0,-.2,0,true,pg);add(new THREE.CylinderGeometry(.5,.5,.6,6),M('#e7a0a8'),0,-.7,0,true,pg);
+  const book=add(new THREE.BoxGeometry(4.2,.35,3),mat.cream,2.4,.18,1.4,true,og);add(new THREE.BoxGeometry(4.25,.12,3.05),mat.ox,2.4,.02,1.4,false,og);sc(ox,oz,2.4)}}
+
+/* ---------- generic project district: gate, a centrepiece, one board per chapter ---------- */
+const SWAY=[],SPIN=[];
+function exhibit(key,x,z,ry,maxW=9.5,maxH=5.6,frame='#f3eddf'){const a=ASPECT[key]||1;let h=maxH,w=h*a;if(w>maxW){w=maxW;h=w/a}return board(tex(key),w,h,x,z,ry,0,frame)}
+function buildGeneric(s){gate(s);
+ s.chapters.forEach((c,j)=>{if(j===0||!c.board)return;const g=GEN_SPOTS[j-1]||[36,0];const[x,z]=P(s,g[0]+6,g[1]*1.1);exhibit(c.board,x,z,s.az+(g[1]>0?-.35:.35))});
+ const[cx,cz]=P(s,15);const G=new THREE.Group();G.position.set(cx,0,cz);G.rotation.y=s.az;scene.add(G);
+ const C_=(fn)=>fn(G,cx,cz);
+ if(s.centre==='rail'){ // a clothes rail of white koi shirts + giant Blanco buttons to push
+  for(const sx of[-4.6,4.6]){add(new THREE.CylinderGeometry(.12,.12,5,10),mat.gold,sx,2.5,0,true,G);add(new THREE.CylinderGeometry(.6,.7,.15,16),mat.black,sx,.08,0,true,G);const[x,z]=P(s,15,sx);sc(x,z,.8)}
+  const bar=add(new THREE.CylinderGeometry(.08,.08,9.4,10),mat.gold,0,4.95,0,true,G);bar.rotation.z=Math.PI/2;
+  const white=M('#fbfaf6',{roughness:.7}),navy=M('#22345e',{roughness:.6}),koi=M('#2f5fa8',{roughness:.5});
+  for(let i=0;i<6;i++){const sh=new THREE.Group();sh.position.set(-3.75+i*1.5,4.9,0);G.add(sh);
+   add(new THREE.BoxGeometry(1.15,1.6,.22),white,0,-1.05,0,true,sh);for(const sx of[-1,1]){const sl=add(new THREE.BoxGeometry(.3,1.25,.2),white,sx*.68,-1,0,true,sh);sl.rotation.z=sx*.28}
+   add(new THREE.BoxGeometry(.62,.16,.26),i%2?navy:white,0,-.2,.02,false,sh);add(new THREE.BoxGeometry(.05,1.5,.24),i%3===0?koi:white,0,-1.05,.01,false,sh);
+   if(i%2===0)add(new THREE.CircleGeometry(.18,16),koi,.3,-.8,.12,false,sh);
+   add(new THREE.TorusGeometry(.12,.025,6,12,Math.PI),mat.steel,0,0,0,false,sh);SWAY.push({o:sh,ph:i,amp:.05})}
+  for(let i=0;i<4;i++){const[x,z]=P(s,23+(i>>1)*4,(i%2?1:-1)*4);const b=add(new THREE.CylinderGeometry(1.1,1.1,.35,32),M(i%2?'#8a6a3c':'#1f1b1c',{roughness:.35,metalness:.5}),x,.18,z);for(const hx of[-.28,.28])add(new THREE.CylinderGeometry(.16,.16,.37,10),mat.black,hx,0,.1,false,b);dyn.push({x,z,vx:0,vz:0,r:1.1,m:.6,mesh:b,spin:0,flat:1})}}
+ if(s.centre==='bones'){ // Casa Batlló: bone columns on a trencadís mosaic
+  const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#e9e3d6';x.fillRect(0,0,512,512);const pal=['#3a6db5','#6fa3d6','#9fc7c0','#5d8f5f','#c9a46b','#b87a9e','#7d6fb3','#e2d6b8'];
+  for(let i=0;i<900;i++){x.fillStyle=pal[i%pal.length];x.globalAlpha=.85;x.beginPath();const px=Math.random()*512,py=Math.random()*512,r=4+Math.random()*12;x.moveTo(px+r,py);for(let k=1;k<6;k++){const a=k/6*Math.PI*2;x.lineTo(px+Math.cos(a)*r*(.6+Math.random()*.5),py+Math.sin(a)*r*(.6+Math.random()*.5))}x.fill()}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const disc=add(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({map:t,roughness:.6}),0,.03,0,false,G);disc.rotation.x=-Math.PI/2;
+  const pts=[[0,0],[.75,0],[.7,.3],[.45,.9],[.55,1.6],[.38,2.4],[.5,3.3],[.36,4.2],[.48,5],[.62,5.6],[.95,6],[.8,6.3],[0,6.35]].map(p=>new THREE.Vector2(p[0],p[1]));const bone=new THREE.LatheGeometry(pts,28);const bm=M('#ece5d6',{roughness:.6});
+  [[-4,-2],[4,-2],[-4,3],[4,3]].forEach(([sx,dz])=>{add(bone,bm,sx,0,dz,true,G);const v=new THREE.Vector3(sx,0,dz).applyAxisAngle(new THREE.Vector3(0,1,0),s.az);sc(cx+v.x,cz+v.z,.9)});
+  const arch=add(new THREE.TorusGeometry(4,.5,14,40,Math.PI),M('#3a6db5',{roughness:.4}),0,6.3,.5,true,G);
+  for(let i=0;i<22;i++){const a=i/21*Math.PI,sp=add(new THREE.SphereGeometry(.42,12,8),M(pal[i%pal.length],{roughness:.3}),Math.cos(a)*4,6.3+Math.sin(a)*4.55,.5,true,G);sp.scale.set(1,.7,1)}}
+ if(s.centre==='studio'){ // photo studio: curved backdrop, stained-glass window, softboxes, camera
+  const bd=add(new THREE.CylinderGeometry(6.5,6.5,8,40,1,true,-Math.PI*.35,Math.PI*.7),M('#d9c4a3',{side:THREE.DoubleSide,roughness:1}),0,4,4,true,G);bd.rotation.y=Math.PI;
+  const fl=add(new THREE.CircleGeometry(6.5,40,0,Math.PI),M('#d9c4a3',{roughness:1}),0,.03,4,false,G);fl.rotation.x=-Math.PI/2;
+  const win=new THREE.Group();win.position.set(0,4.2,-2.2);G.add(win);add(new THREE.TorusGeometry(2.4,.16,10,48),mat.gold,0,0,0,true,win);const cols=['#7fb6c9','#b49ad1','#8fc3a5','#d9b46a','#6f8fd0','#e0a6b8'];
+  for(let i=0;i<7;i++){const a=i/6*Math.PI*2,r=i?1.45:0;add(new THREE.CircleGeometry(.66,24),new THREE.MeshStandardMaterial({color:lin(cols[i%6]),emissive:lin(cols[i%6]),emissiveIntensity:.35,transparent:true,opacity:.85,side:THREE.DoubleSide}),Math.cos(a)*r,Math.sin(a)*r,0,false,win)}
+  const[wx,wz]=P(s,12.8);sc(wx,wz,1);
+  for(const sx of[-5,5]){const sb=new THREE.Group();sb.position.set(sx,0,-6.5);sb.rotation.y=sx<0?.6:-.6;G.add(sb);add(new THREE.CylinderGeometry(.07,.07,4.4,8),mat.black,0,2.2,0,true,sb);for(let k=0;k<3;k++){const l=add(new THREE.CylinderGeometry(.05,.05,1.6,6),mat.black,Math.sin(k*2.1)*.5,.25,Math.cos(k*2.1)*.5,true,sb);l.rotation.set(Math.cos(k*2.1)*1,0,-Math.sin(k*2.1)*1)}
+   add(new THREE.BoxGeometry(1.8,1.8,.9),mat.black,0,4.8,0,true,sb);add(new THREE.PlaneGeometry(1.6,1.6),new THREE.MeshStandardMaterial({color:lin('#fffaf0'),emissive:lin('#fff3dc'),emissiveIntensity:1}),0,4.8,.46,false,sb);const[x,z]=P(s,8.5,sx);sc(x,z,.9)}
+  const cam3=new THREE.Group();cam3.position.set(0,0,-7.5);G.add(cam3);for(let k=0;k<3;k++){const l=add(new THREE.CylinderGeometry(.05,.05,2.8,6),mat.black,Math.sin(k*2.1)*.55,1.2,Math.cos(k*2.1)*.55,true,cam3);l.rotation.set(Math.cos(k*2.1)*.35,0,-Math.sin(k*2.1)*.35)}
+  add(new THREE.BoxGeometry(1,.7,.6),mat.black,0,2.8,0,true,cam3);const ln=add(new THREE.CylinderGeometry(.28,.3,.6,20),mat.steel,0,2.8,.55,true,cam3);ln.rotation.x=Math.PI/2;const[kx,kz]=P(s,7.5);sc(kx,kz,.8)}
+ if(s.centre==='drapes'){ // three gallery arches with hanging handloom drapes
+  const cols=[['#e04f8f','#f3a6c3'],['#e8b22c','#f6dc86'],['#5f9a59','#b9d79a']];
+  cols.forEach(([a,b],i)=>{const sx=(i-1)*5;add(new THREE.BoxGeometry(.6,6.5,.6),mat.white,sx-2.1,3.25,0,true,G);add(new THREE.BoxGeometry(.6,6.5,.6),mat.white,sx+2.1,3.25,0,true,G);const ar=add(new THREE.TorusGeometry(2.1,.3,10,32,Math.PI),mat.white,sx,6.5,0,true,G);
+   const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,64,256);x.fillStyle='rgba(255,215,120,.9)';x.fillRect(0,224,64,14);for(let k=0;k<64;k+=8)x.fillRect(k,240,4,16);
+   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const dr=add(new THREE.PlaneGeometry(3.2,6.6,1,8),new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.55}),sx,4.3,0,true,G);SWAY.push({o:dr,ph:i*1.3,amp:.08,axis:'y'});
+   for(const dx of[-2.1,2.1]){const v=new THREE.Vector3(sx+dx,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),s.az);sc(cx+v.x,cz+v.z,.6)}})}
+ if(s.centre==='jewels'){ // the real 3D jewellery models on plinths
+  [['comb',-6],['ring',0],['earring',6]].forEach(([m,sx])=>{const[x,z]=P(s,15,sx);add(new THREE.CylinderGeometry(1.5,1.7,2.2,40),mat.cream,x,1.1,z);add(new THREE.TorusGeometry(1.52,.08,8,40),mat.gold,x,2.2,z).rotation.x=Math.PI/2;sc(x,z,1.8);
+   const holder=new THREE.Group();holder.position.set(x,4.9,z);scene.add(holder);SPIN.push({o:holder,sp:.5});loadJewel(m,holder)})}}
+const b64=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
+function jgeo(j){const q=new Uint16Array(b64(j.pos)),idx=new Uint32Array(b64(j.idx)),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++){const a=i%3;pos[i]=j.min[a]+q[i]*j.scale[a]}
+ let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g=g.toNonIndexed();g.computeVertexNormals();return g}
+const goldM=new THREE.MeshStandardMaterial({color:lin('#d4af6a'),metalness:.75,roughness:.28,emissive:lin('#3a2a10'),emissiveIntensity:.25});
+function loadJewel(m,holder){fetch('models/'+m+'.json').then(r=>r.json()).then(j=>{const grp=new THREE.Group();
+ if(j.parts)j.parts.forEach(p=>{const me=new THREE.Mesh(jgeo(p),p.c?new THREE.MeshStandardMaterial({color:lin(p.c),roughness:.45}):goldM);me.castShadow=true;grp.add(me)});else{const me=new THREE.Mesh(jgeo(j),goldM);me.castShadow=true;grp.add(me)}
+ if(m==='ring')grp.rotation.x=-Math.PI/2;const box=new THREE.Box3().setFromObject(grp),size=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());const k=4.6/Math.max(size.x,size.y,size.z);
+ grp.position.sub(ctr);const wrap=new THREE.Group();wrap.add(grp);wrap.scale.setScalar(k);holder.add(wrap)}).catch(()=>{})}
+function animDecor(t){SWAY.forEach(s=>{if(s.axis==='y')s.o.rotation.y=Math.sin(t*.9+s.ph)*s.amp*3;else s.o.rotation.z=Math.sin(t*1.1+s.ph)*s.amp});SPIN.forEach(s=>s.o.rotation.y=t*s.sp)}
+
+function buildWorld(){AREAS.forEach(s=>s===ABOUT?buildAbout(s):s.k==='macbeth'?buildMacbeth(s):buildGeneric(s));buildHoops();buildSign()}
+
+/* ---------- hub signpost pointing to every district ---------- */
+function buildSign(){const g=new THREE.Group();g.position.set(-9,0,7);scene.add(g);add(new THREE.CylinderGeometry(.22,.26,8.6,12),mat.wood,0,4.3,0,true,g);add(new THREE.SphereGeometry(.35,16,10),mat.gold,0,8.7,0,true,g);sc(-9,7,.8);
+ AREAS.forEach((s,i)=>{const arm=new THREE.Group();arm.position.y=7.6-i*1.05;arm.rotation.y=s.a-Math.PI/2;g.add(arm);
+  const t=label(`${s.n==='VB'?'':s.n+'  '}${s.t}  →`,{w:1024,h:180,size:96,color:'#f3eddf'});const bx=add(new THREE.BoxGeometry(4.8,.8,.14),mat.ox,2.5,0,0,true,arm);
+  const f=add(new THREE.PlaneGeometry(4.6,.8),new THREE.MeshBasicMaterial({map:t,transparent:true}),2.5,0,.08,false,arm);const b=add(new THREE.PlaneGeometry(4.6,.8),new THREE.MeshBasicMaterial({map:t,transparent:true}),2.5,0,-.08,false,arm);b.rotation.y=Math.PI})}
+
+const inDistrict=(x,z,m=0)=>AREAS.some(s=>{const dx=x-s.x,dz=z-s.z,d=dx*s.ux+dz*s.uz,side=dx*s.uz-dz*s.ux;return d>-9-m&&d<s.depth+m&&Math.abs(side)<s.wide+m})||AREAS.some(s=>{const t=x*s.ux+z*s.uz,o=Math.abs(-x*s.uz+z*s.ux);return t>0&&o<4.5})||Math.hypot(x,z)<13;
+/* ---------- decor: giant spools, pincushion, needle & thread, safety pin ---------- */
+function spool(x,z,s,color,dynamic){const g=new THREE.Group();
+ add(new THREE.CylinderGeometry(.75*s,.75*s,1.6*s,28),M(color,{roughness:.9}),0,1.15*s,0,true,g);
+ add(new THREE.CylinderGeometry(1*s,1*s,.25*s,28),mat.wood,0,2.08*s,0,true,g);add(new THREE.CylinderGeometry(1*s,1*s,.25*s,28),mat.wood,0,.22*s,0,true,g);
+ add(new THREE.CylinderGeometry(.2*s,.2*s,.02,12),mat.black,0,2.215*s,0,false,g);
+ g.position.set(x,0,z);g.rotation.y=Math.random()*6;TGT.add(g);if(dynamic)TDY.push({x,z,vx:0,vz:0,r:1*s,m:.8*s,mesh:g,spin:0});else sc(x,z,1*s+.1);return g}
+[[24,14,3,'#9b1424'],[-20,-12,2.6,'#1d1416'],[-24,16,2.2,'#7a7240'],[68,-36,3,'#5e0611'],[-72,30,3.4,'#9b1424'],[24,76,2.6,'#1d1416'],[-44,-62,3,'#7a7240'],[76,40,2.4,'#9b1424'],[-80,-30,2.4,'#1d1416'],[2,-82,2.8,'#9b1424'],[-30,78,2.6,'#5e0611']].filter(a=>!inDistrict(a[0],a[1],4)).forEach(a=>spool(...a,false));
+const cols=['#9b1424','#1d1416','#7a7240','#5e0611','#f3eddf'];
+{let k=0;for(let i=0;i<200&&k<26;i++){const a=Math.random()*Math.PI*2,r=16+Math.random()*98;const x=Math.sin(a)*r,z=Math.cos(a)*r;if(inDistrict(x,z,3))continue;spool(x,z,.7+Math.random()*.25,cols[k%5],true);k++}}
+{const bg=new THREE.CylinderGeometry(1,1,.3,32),hg=new THREE.CylinderGeometry(.12,.12,.34,8);for(let i=0;i<12;i++){const a=i*.53+.2,r=15+i*2.6;const x=Math.sin(a)*r,z=Math.cos(a)*r;if(inDistrict(x,z,1))continue;const m=add(bg,i%3?mat.white:mat.gold,x,.15,z);for(const[hx,hz]of[[.3,.3],[-.3,.3],[.3,-.3],[-.3,-.3]])add(hg,mat.black,hx,0,hz,false,m);dyn.push({x,z,vx:0,vz:0,r:1,m:.5,mesh:m,spin:0,flat:1})}}
+/* tomato pincushion */
+{const g=new THREE.Group();g.position.set(16,0,-6);scene.add(g);const geo=new THREE.SphereGeometry(2.4,48,24);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),ph=Math.atan2(z,x),k=1-.07*Math.pow(Math.abs(Math.cos(ph*4)),.6)*(1-Math.abs(y)/2.4);p.setXYZ(i,x*k,y*.78,z*k)}geo.computeVertexNormals();
+ add(geo,M('#b3121f',{roughness:.85}),0,1.85,0,true,g);const lf=add(new THREE.ConeGeometry(.9,.5,6),M('#3d5a2a'),0,3.75,0,true,g);
+ const heads=['#f3eddf','#1d1416','#c9a45c','#9b1424','#2d4a7a'];for(let i=0;i<14;i++){const a=i*2.4,el=.5+(i%4)*.18;const dir=new THREE.Vector3(Math.cos(a)*Math.cos(el),Math.sin(el),Math.sin(a)*Math.cos(el));const pin=add(new THREE.CylinderGeometry(.03,.03,1.6,6),mat.steel,0,0,0,false,g);pin.position.copy(dir.clone().multiplyScalar(2.5)).add(new THREE.Vector3(0,1.85,0));pin.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);const hd=add(new THREE.SphereGeometry(.17,12,8),M(heads[i%5],{roughness:.3}),0,0,0,true,g);hd.position.copy(dir.clone().multiplyScalar(3.3)).add(new THREE.Vector3(0,1.85,0))}sc(16,-6,2.7)}
+/* needle stuck in the linen, thread trailing to a spool */
+{const g=new THREE.Group();g.position.set(-15,0,5);g.rotation.set(0,.9,-.55);scene.add(g);add(new THREE.CylinderGeometry(.12,.02,7,12),mat.steel,0,3.2,0,true,g);const eye=add(new THREE.TorusGeometry(.25,.07,6,16),mat.steel,0,6.4,0,true,g);
+ const tip=new THREE.Vector3(0,6.4,0);g.updateMatrixWorld();tip.applyMatrix4(g.matrixWorld);
+ const curve=new THREE.CatmullRomCurve3([tip,new THREE.Vector3(-20,2.5,9),new THREE.Vector3(-22,.15,14),new THREE.Vector3(-23,.15,16),new THREE.Vector3(-24,1.5,16)]);
+ add(new THREE.TubeGeometry(curve,80,.07,6),mat.red,0,0,0,true);sc(-15,5,1)}
+/* giant safety pin */
+{const pg=new THREE.Group();pg.position.set(10,0,9);pg.rotation.y=-.5;scene.add(pg);
+ const a=add(new THREE.CylinderGeometry(.16,.16,9,10),mat.steel,0,.4,0,true,pg);a.rotation.z=Math.PI/2;const b=add(new THREE.CylinderGeometry(.16,.16,9,10),mat.steel,0,.4,1.2,true,pg);b.rotation.set(0,.12,Math.PI/2);
+ add(new THREE.TorusGeometry(.62,.16,8,24),mat.steel,-4.5,.62,.6,true,pg).rotation.y=Math.PI/2;add(new THREE.BoxGeometry(1.5,.8,1.9),mat.gold,4.6,.5,.6,true,pg);
+ for(let k=-4;k<=4;k+=2){const v=new THREE.Vector3(k,0,.6).applyAxisAngle(new THREE.Vector3(0,1,0),-.5);sc(10+v.x,9+v.z,1.1)}}
+
+/* ---------- car ---------- */
+const car=new THREE.Group();scene.add(car);const chassis=new THREE.Group();car.add(chassis);const cabinParts=[];const cockpit=new THREE.Group();chassis.add(cockpit);cockpit.visible=false;let wheelMesh;
+{const ext=(pts,w,bev=.14)=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const p=pts[i];p.length===4?sh.quadraticCurveTo(p[0],p[1],p[2],p[3]):sh.lineTo(p[0],p[1])}const g=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:12});g.translate(0,0,-w/2);g.rotateY(-Math.PI/2);return g};
+ const body=add(ext([[-2.05,.42],[-2.1,.9],[-2.1,1.1,-1.6,1.18],[1.75,1.2],[2.15,1.2,2.15,.95],[2.15,.42]],1.86),M('#6e0a16',{roughness:.35,metalness:.15}),0,0,0,true,chassis);
+ const cab=add(ext([[-.75,1.16],[-.3,1.9],[1.05,1.9],[1.4,1.16]],1.56,.12),mat.cream,0,0,0,true,chassis);cabinParts.push(cab);
+ const glass=M('#1f2833',{roughness:.08,metalness:.6});
+ const ws=add(new THREE.PlaneGeometry(1.5,.74),glass,0,1.55,-.67,false,chassis);ws.rotation.set(-.58,Math.PI,0);ws.position.set(0,1.56,-.6);cabinParts.push(ws);
+ const rw=add(new THREE.PlaneGeometry(1.5,.6),glass,0,1.56,1.34,false,chassis);rw.rotation.x=-.4;cabinParts.push(rw);
+ for(const sx of[-.92,.92]){const sw=add(new THREE.PlaneGeometry(1.15,.5),glass,sx,1.56,.35,false,chassis);sw.rotation.y=sx>0?Math.PI/2:-Math.PI/2;cabinParts.push(sw)}
+ add(new THREE.BoxGeometry(2.1,.22,.3),mat.gold,0,.55,-2.2,true,chassis);add(new THREE.BoxGeometry(2.1,.22,.3),mat.gold,0,.55,2.28,true,chassis);
+ add(new THREE.BoxGeometry(.9,.3,.06),mat.gold,0,.85,-2.24,false,chassis);
+ const hlM=new THREE.MeshStandardMaterial({color:lin('#fff8e0'),emissive:lin('#fff1c4'),emissiveIntensity:.8});
+ for(const sx of[-.68,.68]){add(new THREE.SphereGeometry(.2,16,10),hlM,sx,.92,-2.17,false,chassis);add(new THREE.SphereGeometry(.13,12,8),new THREE.MeshStandardMaterial({color:lin('#ff3a3a'),emissive:lin('#b3121f'),emissiveIntensity:.6}),sx,.9,2.25,false,chassis)}
+ add(new THREE.BoxGeometry(.36,.02,4.2),mat.cream,0,1.36,-.4,false,chassis).position.set(0,1.215,-.45);
+ const sp=add(new THREE.CylinderGeometry(.44,.44,.3,20),mat.black,0,1.05,2.5,true,chassis);sp.rotation.x=Math.PI/2;add(new THREE.CylinderGeometry(.2,.2,.32,12),mat.cream,0,1.05,2.5,false,chassis).rotation.x=Math.PI/2;
+ const orn=add(new THREE.CylinderGeometry(.09,.09,.22,12),mat.gold,0,1.33,-1.85,false,chassis);
+ add(new THREE.BoxGeometry(1.75,.3,.4),M('#3a2418',{roughness:.5}),0,1.3,-.66,false,cockpit);add(new THREE.BoxGeometry(1.2,.04,.3),mat.gold,0,1.46,-.62,false,cockpit);
+ const piv=new THREE.Group();piv.position.set(0,1.47,-.55);piv.rotation.x=-1.15;piv.scale.setScalar(.75);cockpit.add(piv);wheelMesh=new THREE.Group();piv.add(wheelMesh);add(new THREE.TorusGeometry(.27,.035,8,32),mat.black,0,0,0,false,wheelMesh);add(new THREE.BoxGeometry(.5,.04,.03),mat.gold,0,0,0,false,wheelMesh);add(new THREE.CylinderGeometry(.06,.06,.06,12),mat.gold,0,0,0,false,wheelMesh).rotation.x=Math.PI/2}
+const wheels=[];{const wg=new THREE.CylinderGeometry(.52,.52,.42,24);wg.rotateZ(Math.PI/2);const hg=new THREE.CylinderGeometry(.24,.24,.44,14).rotateZ(Math.PI/2);const sg=new THREE.CylinderGeometry(.36,.36,.43,20).rotateZ(Math.PI/2);
+ for(const[x,z]of[[-1.03,-1.32],[1.03,-1.32],[-1.03,1.38],[1.03,1.38]]){const p=new THREE.Group();p.position.set(x,.52,z);const w=new THREE.Mesh(wg,mat.black);w.castShadow=true;w.add(new THREE.Mesh(sg,mat.cream));w.add(new THREE.Mesh(hg,mat.gold));p.add(w);car.add(p);wheels.push({p,w,front:z<0})}}
+const C={x:0,z:16,h:0,v:0,y:0,vy:0,roll:0,pitch:0};
+function respawn(x=0,z=16,h=0){Object.assign(C,{x,z,h,v:0,y:0,vy:0})}
+
+/* ---------- dust puffs ---------- */
+const puffs=[];const puffGroup=new THREE.Group();scene.add(puffGroup);{const pm=new THREE.SpriteMaterial({map:softDot,color:lin('#d9c7a2'),transparent:true,depthWrite:false});for(let i=0;i<70;i++){const s=new THREE.Sprite(pm.clone());s.visible=false;puffGroup.add(s);puffs.push({s,life:0,vx:0,vy:0,vz:0})}}
+let pi=0;function puff(x,y,z,n=1,spread=.6,col){for(let k=0;k<n;k++){const p=puffs[pi++%puffs.length];p.s.position.set(x+(Math.random()-.5)*spread,y,z+(Math.random()-.5)*spread);p.life=1;p.vx=(Math.random()-.5)*1.5;p.vz=(Math.random()-.5)*1.5;p.vy=.8+Math.random();p.s.visible=true;p.s.material.color.copy(col||lin('#d9c7a2'))}}
+
+/* ---------- build once fonts are in (canvas lettering needs them) ---------- */
+let built=false;
+Promise.race([Promise.all(['500 40px "Cormorant Garamond"','600 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}).then(()=>{
+ flatText(label('Vaishnavi Bhosale',{w:2048,h:300,size:220}),17,2.5,0,-.8);flatText(label('fashion design portfolio',{w:2048,h:200,size:110,font:'italic 500 SIZEpx "Cormorant Garamond"',color:'#6f5653'}),15,1.46,0,1.4);
+ flatText(label('follow a stitched path to a project',{w:2048,h:160,size:80,font:'italic 500 SIZEpx "Cormorant Garamond"',color:'#6f5653'}),14,1.1,0,24);
+ try{buildWorld();buildMacbethHall(PROJECTS.find(p=>p.k==='macbeth'))}catch(e){console.error(e)}built=true});
+
+/* ---------- audio ---------- */
+let AC=null,soundOn=true,eng=null;
+function initAudio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o2.type='triangle';f.type='lowpass';f.frequency.value=380;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g).connect(AC.destination);o.start();o2.start();eng={o,o2,g}}catch(e){AC=null}}
+function blip(freq,dur,vol=.06,type='sine'){if(!AC||!soundOn)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*.5,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
+function chime(){[660,880,1320].forEach((f,i)=>setTimeout(()=>blip(f,.5,.035,'triangle'),i*90))}
+let lastBump=0;function bump(power){const n=performance.now();if(n-lastBump<110)return;lastBump=n;blip(120+Math.random()*60,.18,Math.min(.12,.02+power*.008),'triangle')}
+
+/* ---------- input ---------- */
+const keys={};let boost=false,touchVec=null,camAz=0,camAzT=0,drag=null,dragOff=0;
+addEventListener('keydown',e=>{if(panelOpen()||mapOpen()){if(e.key==='Escape'){closePanel();closeMap()}return}
+ keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jump()}if(trans&&trans.kind!=='reveal')return;if(e.key==='Escape'&&W!==ISLAND){exitHall();return}if(e.code==='Enter')act();if(e.code==='KeyR')W===ISLAND?respawn():respawn(0,8,0);if(e.code==='KeyV'&&W!==ISLAND)$('#viewBtn').click();if(e.code==='KeyH')honk();if(e.code==='KeyM'&&W===ISLAND)openMap();if(e.key==='+'||e.key==='=')setZoom(zoomT/1.3);if(e.key==='-'||e.key==='_')setZoom(zoomT*1.3);if(e.code==='KeyO')setZoom(zoomT>2.6?1:ZMAX);if(/Arrow/.test(e.code))e.preventDefault();firstMove()});
+addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+const cv=R.domElement,joy=$('#joy'),knob=joy.firstElementChild;
+let zoom=1,zoomT=1;const ZMIN=.45,ZMAX=3.6;const setZoom=z=>{zoomT=Math.max(ZMIN,Math.min(ZMAX,z));$('#zover').setAttribute('aria-pressed',zoomT>2.6)};
+const ptrs=new Map();let pinch=null;
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptrs.size===1)drag={x:e.clientX,a:dragOff};else if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoomT};drag=null}firstMove()});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&ptrs.size>=2){const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d>10)setZoom(pinch.z*pinch.d/d)}else if(drag){dragOff=drag.a-(e.clientX-drag.x)*(e.pointerType==='mouse'?.006:.008)}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===0)drag=null;else if(ptrs.size===1){const[p]=[...ptrs.values()];drag={x:p.x,a:dragOff}}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoomT*Math.exp(e.deltaY*.0012))},{passive:false});
+let joyId=null;
+const joyMove=e=>{const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,m=r.width*.38;let dx=e.clientX-cx,dy=e.clientY-cy;const l=Math.hypot(dx,dy);if(l>m){dx*=m/l;dy*=m/l}touchVec={dx:dx/m,dy:dy/m};knob.style.transform=`translate(${dx}px,${dy}px)`};
+joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;try{joy.setPointerCapture(e.pointerId)}catch(_){}joy.classList.add('on');joyMove(e);firstMove()});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
+const joyUp=e=>{if(e.pointerId!==joyId)return;joyId=null;touchVec=null;knob.style.transform='';joy.classList.remove('on')};joy.addEventListener('pointerup',joyUp);joy.addEventListener('pointercancel',joyUp);
+$('#zin').addEventListener('click',()=>setZoom(zoomT/1.3));$('#zout').addEventListener('click',()=>setZoom(zoomT*1.3));$('#zover').addEventListener('click',()=>setZoom(zoomT>2.6?1:ZMAX));
+const isTouch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;if(isTouch)document.body.classList.add('touch');addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});
+$('#jumpBtn').addEventListener('click',jump);
+const bb=$('#boostBtn');bb.addEventListener('pointerdown',()=>boost=true);['pointerup','pointerleave','pointercancel'].forEach(ev=>bb.addEventListener(ev,()=>boost=false));
+$('#resetBtn').addEventListener('click',()=>W===ISLAND?respawn():respawn(0,8,0));$('#mapBtn').addEventListener('click',openMap);
+$('#soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('#soundBtn').setAttribute('aria-pressed',soundOn);$('#soundBtn').textContent=soundOn?'♪':'×♪';if(AC)soundOn?AC.resume():AC.suspend()});
+$('#helpBtn').addEventListener('click',()=>{$('#keys').classList.toggle('min')});
+let moved=false;function firstMove(){if(moved)return;moved=true;setTimeout(()=>$('#keys').classList.add('min'),9000)}
+function jump(){if(C.y<.05){C.vy=9.5;blip(300,.25,.04,'sine');const[x,z]=[C.x,C.z];puff(x,.3,z,6,2)}}
+function honk(){if(!AC)return toast('Honk!');[392,494].forEach(f=>blip(f,.35,.05,'square'));toast('Honk honk!')}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+
+/* ---------- panels & map ---------- */
+const panel=$('#panel');let near=null,curArea=null;
+const panelOpen=()=>panel.classList.contains('open'),mapOpen=()=>$('#map').classList.contains('open');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function areaHTML(s){
+ if(s===ABOUT)return ABOUT.html;
+ const head=`<p class="lbl" style="margin-top:0">Project ${esc(s.n)} · ${esc(s.cat)}</p><h2>${esc(s.t)}${s.sub?` <span style="font-style:italic;font-size:.6em;color:var(--soft)">${esc(s.sub)}</span>`:''}</h2>`;
+ if(s.status!=='live')return head+`<div class="soon"><p>The pages for this project are being prepared and will appear here soon.</p></div>`;
+ const chips=`<nav class="chips" aria-label="Chapters">${s.chapters.map(c=>`<button data-go="${c.id}">${esc(c.t)}</button>`).join('')}</nav>`;
+ return head+(s.cover?`<img src="${IMG}${s.cover}.webp" alt="${esc(s.t)} — cover image" class="cover">`:'')+chips+s.chapters.map(c=>`<section id="ch-${c.id}"><h3>${esc(c.t)}</h3>${c.html}</section>`).join('');
 }
-const tunIO=new IntersectionObserver(([e])=>{const was=tVis;tVis=e.isIntersecting;if(tVis&&!was){tLast=0;requestAnimationFrame(drawTunnel)}});
-tunIO.observe(tun);requestAnimationFrame(drawTunnel);
-addEventListener('resize',()=>{if(RM)drawTunnel(0)});
+function openArea(s,ch){curArea=s;const order=AREAS,i=order.indexOf(s);
+ $('#pnum').textContent=s===ABOUT?'About':`Project ${s.n} of ${String(PROJECTS.length).padStart(2,'0')}`;
+ const prev=order[(i+order.length-1)%order.length],next=order[(i+1)%order.length];
+ $('#pbody').innerHTML=areaHTML(s)+`<div class="nav"><button id="pp">‹ ${esc(prev.t)}</button><button id="pn">${esc(next.t)} ›</button></div>`;
+ $('#pp').onclick=()=>openArea(prev);$('#pn').onclick=()=>openArea(next);
+ $('#pbody').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goCh(b.dataset.go));
+ panel.classList.add('open');panel.setAttribute('aria-hidden','false');$('#closeBtn').focus();for(const k in keys)keys[k]=false;blip(520,.3,.03,'triangle');
+ requestAnimationFrame(()=>{if(ch)goCh(ch,true);else $('#pbody').scrollTop=0})}
+function goCh(id,instant){const el=$('#ch-'+id);if(!el)return;const top=el.offsetTop-($('#pbody .chips')?.offsetHeight||0)-34;$('#pbody').scrollTo({top,behavior:instant?'auto':'smooth'})}
+function openHoop(h){markVisit(h);openArea(h.area,h.ch)}
+function closePanel(){if(!panelOpen())return;panel.classList.remove('open');panel.setAttribute('aria-hidden','true');cv.focus()}
+$('#closeBtn').addEventListener('click',closePanel);$('#openBtn').addEventListener('click',()=>{if(W!==ISLAND){if(hallZone)openArea(W.area,hallZone)}else if(near)openHoop(near)});
+function markVisit(h){if(visited.has(h.key))return;visited.add(h.key);const pd=pads.find(p=>p.h===h);if(pd)pd.hm.color.copy(lin('#5e0611'));$('#visits').textContent=`${visited.size} / ${HOOPS.length} spots explored`;chime();
+ if(visited.size===HOOPS.length){toast('You’ve explored everything — thank you for visiting!');for(let k=0;k<40;k++)setTimeout(()=>puff(C.x,2,C.z,1,6,lin(['#9b1424','#c9a45c','#f3eddf'][k%3])),k*25)}}
+$('#visits').textContent=`0 / ${HOOPS.length} spots explored`;
+$('#mlist').innerHTML=AREAS.map(s=>{const hs=HOOPS.filter(h=>h.area===s);return `<li><button data-k="${hs[0].key}"><span>${s===ABOUT?'':esc(s.n)+' '}${esc(s.t)}${s.status==='soon'?' <small>· pages to come</small>':''}</span><i></i></button>${hs.length>1?`<ol>${hs.slice(1).map(h=>`<li><button data-k="${h.key}"><span>${esc(h.label)}</span><i></i></button></li>`).join('')}</ol>`:''}</li>`}).join('');
+function openMap(){requestAnimationFrame(()=>drawMap($('#bigmap').getContext('2d'),640,0,0,124,0,true));$('#mlist').querySelectorAll('button').forEach(b=>b.querySelector('i').textContent=visited.has(b.dataset.k)?'visited':'');$('#map').classList.add('open');$('#mlist button').focus()}
+function closeMap(){$('#map').classList.remove('open')}
+$('#mclose').onclick=closeMap;$('#map').addEventListener('click',e=>{if(e.target.id==='map')closeMap()});
+function freeSpot(x,z){return !W.statics.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+CR+.6)&&!W.dyn.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+CR+.4)&&Math.hypot(x,z)<118}
+function goToHoop(h){const s=h.area;const[ax,az]=P(s,((h.x-s.x)*s.ux+(h.z-s.z)*s.uz),0);let bx=ax-h.x,bz=az-h.z,l=Math.hypot(bx,bz);if(l<.5){bx=-s.ux;bz=-s.uz;l=1}
+ const base=Math.atan2(bx/l,bz/l);for(let k=0;k<16;k++){const a=base+(k%2?1:-1)*Math.ceil(k/2)*Math.PI/8;for(const dist of[h.r+4,h.r+7]){const x=h.x+Math.sin(a)*dist,z=h.z+Math.cos(a)*dist;if(freeSpot(x,z)){respawn(x,z,Math.atan2(-(h.x-x),-(h.z-z)));camAz=camAzT=s.az;return}}}respawn(h.x,h.z,s.a+Math.PI)}
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;goToHoop(HOOPS.find(h=>h.key===b.dataset.k));closeMap()});
+$('#mini').addEventListener('click',openMap);
+$('#bigmap').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640-320,y=(e.clientY-r.top)/r.height*640-320,k=(320-6)/124;let best=null,bd=1e9;HOOPS.forEach(h=>{const d=Math.hypot(h.x*k-x,h.z*k-y);if(d<bd){bd=d;best=h}});if(best&&bd<26){goToHoop(best);closeMap()}});$('#mini').addEventListener('keydown',e=>{if(e.key==='Enter')openMap()});
 
-/* generic carousel engine for ring + diagonal */
-/* keyboard: arrow keys move whichever slider is most in view */
-const KB=[];
-function kbTarget(){let best=null,bv=0.45;KB.forEach(o=>{const r=o.el.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/Math.min(r.height,innerHeight);if(vis>bv){bv=vis;best=o}});return best}
-addEventListener('keydown',e=>{
- if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
- if(document.querySelector('.ov.open')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
- const o=kbTarget();if(!o)return;e.preventDefault();(e.key==='ArrowRight'?o.next:o.prev)();
-});
+/* ---------- minimap ---------- */
+const mini=$('#mini'),mx=mini.getContext('2d');const MS=mini.width;
+function drawMap(ctx,S_,cx,cz,VR,rot,big){const c=S_/2,k=(S_/2-6)/VR;ctx.clearRect(0,0,S_,S_);ctx.save();ctx.translate(c,c);ctx.beginPath();ctx.arc(0,0,S_/2-2,0,7);ctx.clip();
+ const ca=Math.cos(rot),sa=Math.sin(rot);const tr=(x,z)=>{x-=cx;z-=cz;return[(x*ca-z*sa)*k,(x*sa+z*ca)*k]};
+ ctx.fillStyle='#d9ccb0';ctx.fillRect(-c,-c,S_,S_);const[ox,oy]=tr(0,0);ctx.fillStyle='#e8dcc2';ctx.beginPath();ctx.arc(ox,oy,122*k,0,7);ctx.fill();ctx.strokeStyle='#e9c35a';ctx.lineWidth=big?5:3;ctx.stroke();
+ ctx.strokeStyle='#5e061155';ctx.lineWidth=big?4:2;AREAS.forEach(s=>{const[a,b]=tr(s.ux*12,s.uz*12),[c2,d]=tr(s.x,s.z);ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c2,d);ctx.stroke()});
+ HOOPS.forEach(h=>{const[x,y]=tr(h.x,h.z);ctx.beginPath();ctx.arc(x,y,(h.ch?2.6:5.5)*(big?1.7:Math.max(1,Math.min(1.8,122/VR*.6))),0,7);ctx.fillStyle=visited.has(h.key)?'#5e0611':'#f3eddf';ctx.fill();ctx.strokeStyle='#5e0611';ctx.lineWidth=1.3;ctx.stroke()});
+ if(big){ctx.fillStyle='#2b1416';ctx.textAlign='center';ctx.font='600 15px "Cormorant Garamond",serif';AREAS.forEach(s=>{const[x,y]=tr(s.x+s.ux*-10,s.z+s.uz*-10);ctx.fillText((s.n==='VB'?'':s.n+' ')+s.t,x,y)})}
+ const[x,y]=tr(C.x,C.z);const fx=-Math.sin(C.h),fz=-Math.cos(C.h);const ang=Math.atan2(fx*sa+fz*ca,fx*ca-fz*sa);
+ ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle='#9b1424';ctx.beginPath();const q=big?1.6:1;ctx.moveTo(7*q,0);ctx.lineTo(-5*q,4.5*q);ctx.lineTo(-3*q,0);ctx.lineTo(-5*q,-4.5*q);ctx.closePath();ctx.fill();ctx.restore()}
+function drawMini(){const VR=zoom>=1.4?122:Math.max(34,122*zoom/1.4);const f=VR>=122?0:1;drawMap(mx,MS,C.x*f,C.z*f,VR,camAz,false)}
 
-/* carousel engine: follows the finger 1:1, glides on release with momentum, eases between slides */
-function carousel(el,k,layout,capEl,dragDiv,bounded){
- const n=D[k].t.length,cards=D[k].t.map((_,i)=>{const c=card(k,i,i);el.appendChild(c);return c});
- const S={act:0,cur:0,anim:0,n,cards};
- const render=()=>layout(S,el.clientWidth,el.clientHeight);
- const lim=(a,soft)=>bounded?Math.max(soft?-0.4:0,Math.min(soft?n-0.6:n-1,a)):a;
- S.idx=()=>((Math.round(S.act)%n)+n)%n;
- const cap=()=>{const i=S.idx();capEl.innerHTML=`<small>${i+1} / ${n}</small><strong>${D[k].t[i]}</strong>`};
- S.set=a=>{cancelAnimationFrame(S.anim);S.act=S.cur=lim(a,true);cap();render()};
- S.go=a=>{a=lim(Math.round(a));S.act=a;cap();cancelAnimationFrame(S.anim);
-  const from=S.cur,dist=Math.abs(a-from);if(RM||dist<0.001){S.cur=a;render();return}
-  const dur=Math.min(950,340+dist*140),t0=performance.now();
-  const stepF=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);S.cur=from+(a-from)*e;render();if(p<1)S.anim=requestAnimationFrame(stepF)};
-  S.anim=requestAnimationFrame(stepF)};
- S.step=d=>S.go(Math.round(S.act)+d);
- let px=null,start=0,moved=false,lx=0,lt=0,v=0;
- el.addEventListener('pointerdown',e=>{px=lx=e.clientX;lt=e.timeStamp;v=0;start=S.cur;moved=false;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'});
- el.addEventListener('pointermove',e=>{if(px===null)return;const dx=e.clientX-px;if(Math.abs(dx)>5)moved=true;if(!moved)return;
-  S.set(start-dx/dragDiv());const dt=e.timeStamp-lt;if(dt>0){const iv=-(e.clientX-lx)/dragDiv()/dt;v=v*0.5+iv*0.5}lx=e.clientX;lt=e.timeStamp});
- const release=(e,tap)=>{el.style.cursor='';if(px===null)return;px=null;
-  if(moved){if(e.timeStamp-lt>90)v=0;const base=Math.round(S.cur);let t=Math.round(S.cur+v*280);t=Math.max(base-4,Math.min(base+4,t));S.go(t);return}
-  if(!tap)return;
-  const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.c');const i=cards.indexOf(c);if(i<0)return;
-  if(i===S.idx())openLB(k,i);else S.go(bounded?i:S.act+wrapI(i-S.act,n))};
- el.addEventListener('pointerup',e=>release(e,true));el.addEventListener('pointercancel',e=>release(e,false));
- /* trackpad two-finger swipe */
- el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();S.set(S.cur+e.deltaX/(dragDiv()*1.4));clearTimeout(S.wt);S.wt=setTimeout(()=>S.go(Math.round(S.cur)),130)},{passive:false});
- new ResizeObserver(render).observe(el);
- KB.push({el,prev:()=>S.step(-1),next:()=>S.step(1)});
- S.go(0);return S;
-}
+/* =====================================================================
+   PROJECT WORLDS — a walk-through (drive-through) hall per live project.
+   Entered from the project's main hoop; seen from the driver's seat.
+   ===================================================================== */
+function wrapCanvas(lines,{w=1024,h=1024,bg='#f3eddf',title=null}={}){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle='#5e0611';x.textBaseline='top';let y=70;
+ if(title){x.font='500 92px "Cormorant Garamond"';x.fillText(title,70,y);y+=130}
+ x.font='38px "EB Garamond"';x.fillStyle='#2b1416';for(const para of lines){const words=para.split(' ');let line='';for(const wd of words){const t=line?line+' '+wd:wd;if(x.measureText(t).width>w-140){x.fillText(line,70,y);y+=54;line=wd}else line=t}x.fillText(line,70,y);y+=80}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+function dressForm(x,z,ry,variant){const pts=[[0,0],[.95,0],[1.1,.55],[.86,1.25],[1.18,2.05],[1.3,2.55],[1.15,2.95],[.62,3.25],[.3,3.45],[.3,3.85],[.42,3.92],[0,3.95]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;TGT.add(g);
+ add(new THREE.CylinderGeometry(.09,.09,2.3,8),mat.gold,0,1.15,0,true,g);for(let k=0;k<3;k++){const leg=add(new THREE.CylinderGeometry(.07,.07,1.5,6),mat.gold,Math.sin(k*2.1)*.55,.2,Math.cos(k*2.1)*.55,true,g);leg.rotation.set(Math.cos(k*2.1)*1.1,0,-Math.sin(k*2.1)*1.1)}
+ const f=add(new THREE.LatheGeometry(pts,40),M('#1b1416',{roughness:.75}),0,2.15,0,true,g);f.scale.set(1,1,.76);
+ for(const[r,y]of[[1.2,4.35],[.9,3.15]]){const t=add(new THREE.TorusGeometry(r,.045,6,40),mat.red,0,y,0,false,g);t.rotation.x=Math.PI/2;t.scale.set(1,.76,1)}add(new THREE.BoxGeometry(.06,3.1,.06),mat.red,0,3.7,.93,false,g);
+ if(variant===1){const dr=add(new THREE.SphereGeometry(1.35,28,12,0,Math.PI*2,0,Math.PI/2.3),mat.red,0,4.7,.05,true,g);dr.scale.set(1,.5,.86);dr.rotation.x=Math.PI}
+ if(variant===2){const c=add(new THREE.CylinderGeometry(1.25,1.32,1.3,28,1,true),M('#120c0d',{transparent:true,opacity:.75,side:THREE.DoubleSide}),0,3.9,0,false,g);c.scale.set(1,1,.8)}
+ sc(x,z,1.5);return g}
 
-/* ring layout (internship) */
-const ringNum=document.createElement('div');ringNum.className='ringnum';$('#ring').appendChild(ringNum);
-function ringLayout(S,W,H){
- /* zoomed semicircle: the current slide sits large at the top of a big arc, neighbours fan down both sides */
- const mob=W<700,n=S.n,step=(mob?22:14)*Math.PI/180;
- const wmax=mob?W*0.8:Math.min(W*0.46,680);
- const R=mob?W*1.05:Math.max(W*0.58,760);
- const cx=W/2,topY=(wmax*9/16)/2+(mob?24:30),cy=topY+R;
- S.cards.forEach((c,i)=>{
-  const d=wrapI(i-S.cur,n),a=Math.abs(d);
-  if(a>6.5){c.style.visibility='hidden';return}
-  c.style.visibility='';
-  const th=-Math.PI/2+d*step;
-  const w=wmax*Math.max(0.42,1-0.13*a),h=w*9/16;
-  const x=cx+R*Math.cos(th),y=cy+R*Math.sin(th);
-  c.style.width=w+'px';c.style.zIndex=100-Math.round(a*10);
-  c.style.opacity=a>5?Math.max(0,6.5-a)/1.5:1;
-  c.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${d*step}rad)`;
- });
- const i=((Math.round(S.cur)%n)+n)%n;
- ringNum.style.display=mob?'none':'block';
- ringNum.style.left='0px';ringNum.style.top='0px';ringNum.style.width='auto';ringNum.style.textAlign='left';
- ringNum.style.fontSize=Math.min(120,W*0.08)+'px';
- ringNum.innerHTML=`${String(i+1).padStart(2,'0')}<span>of ${n} slides</span>`;
-}
-const ring=carousel($('#ring'),'si',ringLayout,$('#ringcap'),()=>innerWidth<700?90:140);
-$('#rp').onclick=()=>ring.step(-1);$('#rn').onclick=()=>ring.step(1);
-$('#ropen').onclick=()=>openLB('si',ring.idx());
-$$('[data-go]').forEach(b=>b.onclick=()=>{const t=+b.dataset.go;ring.go(ring.act+wrapI(t-ring.act,ring.n))});
+const HALLS={};
+function buildMacbethHall(area){
+ const hs=new THREE.Scene();const bg=lin('#170809');hs.background=bg;hs.fog=new THREE.Fog(bg,22,95);
+ const H={k:area.k,area,scene:hs,statics:[],dyn:[],len:290,hw:11.3,flames:[],orbit:[],exitZ:-271.5,
+  bound(x,z,r){let hit=false;const lim=this.hw+1.7-r;if(x>lim){x=lim;hit=true}if(x<-lim){x=-lim;hit=true}if(z>12){z=12;hit=true}if(z<-284+r){z=-284+r;hit=true}return[x,z,hit]},
+  zones:[['concept',12,-34],['mood',-34,-72],['form',-72,-112],['lineup',-112,-158],['tech',-158,-198],['process',-198,-238],['final',-238,-300]]};
+ const pT=TGT,pS=TST,pD=TDY;TGT=hs;TST=H.statics;TDY=H.dyn;
+ hs.add(new THREE.HemisphereLight(lin('#ffdcc4'),lin('#2a0d10'),.55));
+ const hsun=new THREE.DirectionalLight(lin('#ffd6b0'),.75);hsun.castShadow=true;hsun.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);Object.assign(hsun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:90});hsun.shadow.bias=-.0004;hsun.shadow.normalBias=.05;hs.add(hsun,hsun.target);H.sun=hsun;
+ // floor: dark stone tiles
+ {const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');for(let i=0;i<4;i++)for(let j=0;j<4;j++){const v=28+Math.random()*12;x.fillStyle=`rgb(${v+8},${v},${v})`;x.fillRect(i*64,j*64,64,64);x.strokeStyle='#0c0506';x.lineWidth=3;x.strokeRect(i*64,j*64,64,64)}for(let k=0;k<900;k++){x.fillStyle=`rgba(255,240,220,${Math.random()*.04})`;x.fillRect(Math.random()*256,Math.random()*256,2,2)}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,80);t.anisotropy=8;
+  const f=add(new THREE.PlaneGeometry(30,320),new THREE.MeshStandardMaterial({map:t,roughness:.55,metalness:.1}),0,0,-140,false);f.rotation.x=-Math.PI/2}
+ // tartan carpet with gold edging
+ {const t=TL.load(IMG+'fab-tartan.webp');t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,70);t.anisotropy=8;
+  const cp=add(new THREE.PlaneGeometry(7,250),new THREE.MeshStandardMaterial({map:t,roughness:.95}),0,.02,-113,false);cp.rotation.x=-Math.PI/2;
+  for(const sx of[-3.6,3.6])add(new THREE.BoxGeometry(.2,.06,250),mat.gold,sx,.03,-113,false)}
+ // drapes on both walls
+ {const c=document.createElement('canvas');c.width=256;c.height=8;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,256,0);for(let i=0;i<=8;i++){g.addColorStop(i/8,i%2?'#3c0710':'#6e0d1a')}x.fillStyle=g;x.fillRect(0,0,256,8);
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=THREE.RepeatWrapping;t.repeat.set(60,1);
+  for(const sx of[-1,1]){const w=add(new THREE.PlaneGeometry(300,18),new THREE.MeshStandardMaterial({map:t,roughness:.9}),sx*13.5,9,-140,false);w.rotation.y=-sx*Math.PI/2}
+  const end=add(new THREE.PlaneGeometry(27,18),new THREE.MeshStandardMaterial({map:t,roughness:.9}),0,9,-286,false)}
+ // pillars with candles every 20 units
+ const flameT=softDot;
+ for(let z=0;z>-280;z-=20)for(const sx of[-1,1]){const x=sx*11.9;add(new THREE.BoxGeometry(1.4,11,1.4),M('#2a2224',{roughness:.7}),x,5.5,z);add(new THREE.BoxGeometry(1.9,.5,1.9),mat.gold,x,11.1,z);add(new THREE.BoxGeometry(1.9,.4,1.9),mat.gold,x,.2,z);
+  add(new THREE.CylinderGeometry(.16,.16,.9,10),mat.cream,x-sx*.9,5.9,z);const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:flameT,color:lin('#ffb347'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));fl.scale.set(.6,.9,1);fl.position.set(x-sx*.9,6.65,z);hs.add(fl);H.flames.push(fl);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:flameT,color:lin('#ff7a2a'),transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));halo.scale.set(3,3,1);halo.position.copy(fl.position);hs.add(halo);H.flames.push(halo)}
+ const pl=(z,i=1.6,c='#ffc58f')=>{const l=new THREE.PointLight(lin(c),i,34,1.6);l.position.set(0,8,z);hs.add(l)};
+ [-16,-56,-136,-218].forEach(z=>pl(z));
+ /* 1 concept: entrance gate + text + floating themes */
+ {const g=new THREE.Group();g.position.set(0,0,-4);hs.add(g);for(const sx of[-5.5,5.5]){add(new THREE.BoxGeometry(1.2,9,1.2),mat.ox,sx,4.5,0,true,g);add(new THREE.BoxGeometry(1.7,.5,1.7),mat.gold,sx,.25,0,true,g);sc(sx,-4,1)}
+  add(new THREE.BoxGeometry(13,2,1.3),mat.ox,0,10.2,0,true,g);add(new THREE.BoxGeometry(13.4,.25,1.5),mat.gold,0,11.3,0,true,g);
+  add(new THREE.PlaneGeometry(12,1.7),new THREE.MeshBasicMaterial({map:label('01 · Lady Macbeth',{w:1400,h:200,size:118,color:'#f3eddf'}),transparent:true}),0,10.2,.66,false,g);
+  add(new THREE.CircleGeometry(2.2,64),new THREE.MeshStandardMaterial({map:tex('dial'),roughness:.5}),0,13.5,.2,false,g);add(new THREE.TorusGeometry(2.23,.13,10,64),mat.gold,0,13.5,.2,true,g);add(new THREE.BoxGeometry(4.8,4.4,.3),mat.ox,0,13.5,0,true,g);
+  const ch=area.chapters[0];const txt=ch.html.replace(/<p class="lbl">Themes<\/p>.*$/s,'').replace(/<[^>]+>/g,'').split(/\n|\s{2,}/).map(t=>t.trim()).filter(Boolean);
+  board(wrapCanvas(txt,{title:'The concept',h:900}),6.4,5.6,-8,-20,.6);
+  board(tex('look-5'),3.2,7.3,8.2,-20,-.6,0,'#c9a45c');
+  ['Power','Ambition','Guilt','Control','Repression','Femininity','Decay'].forEach((w,i)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:label(w,{w:512,h:128,size:78,bg:'#f3eddf',radius:64,pad:4}),transparent:true}));sp.scale.set(2.8,.7,1);hs.add(sp);H.orbit.push({sp,ph:i/7*Math.PI*2})});
+  H.orbitC=new THREE.Vector3(0,6.2,-24)}
+ /* 2 mood & materials */
+ {board(tex('moodboard'),10,7.8,-8,-50,.55,0,'#1d1416');
+  [['#4a1c12','19-1018 TCX','Ganache'],['#8f1323','19-1554 TCX','Savvy Red'],['#29272b','19-3911 TCX','Black Beauty']].forEach(([c,code,n],i)=>{const x=5.5+i*2.4,z=-46-i*1.8;const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=-.5;hs.add(g);
+   add(new THREE.BoxGeometry(2,5,.5),M(c,{roughness:.4}),0,3.4,0,true,g);add(new THREE.BoxGeometry(2,1.6,.5),mat.white,0,.8,0,true,g);
+   add(new THREE.PlaneGeometry(1.9,1.4),new THREE.MeshBasicMaterial({map:label(`PANTONE ${code} · ${n}`,{w:1024,h:200,size:54,color:'#222',font:'600 SIZEpx Arial'}),transparent:true}),0,.85,.26,false,g);sc(x,z,1.2)});
+  const fabs=['fab-buffalo','fab-tartan','fab-lace','fab-satin','fab-taffeta','fab-fringe'];add(new THREE.BoxGeometry(24,.35,.35),mat.gold,0,12.4,-62);
+  fabs.forEach((f,i)=>{const x=-8.75+i*3.5;const b=add(new THREE.PlaneGeometry(2.9,5.4),new THREE.MeshStandardMaterial({map:tex(f),side:THREE.DoubleSide,roughness:/satin|taffeta/.test(f)?.35:.9}),x,9.6,-62,true);b.userData.sway=i;H.banners=(H.banners||[]).concat(b)})}
+ /* 3 form & ideation */
+ {board(tex('form-exploration'),16,4.8,-8.6,-92,.5,1.2,'#5e0611');board(tex('ideation-1'),12,2.2,8.6,-88,-.5,2.2);board(tex('ideation-2'),12,2.4,8.6,-98,-.5,.4)}
+ /* 4 runway line-up */
+ {const bulb=new THREE.MeshBasicMaterial({color:lin('#ffe6b0')}),bgeo=new THREE.SphereGeometry(.09,10,8);for(let z=-114;z>-158;z-=2.2)for(const sx of[-3.9,3.9])add(bgeo,bulb,sx,.18,z,false);
+  const ws=[390,342,233,345,304,384,275,393,477];
+  for(let i=0;i<9;i++){const h=7.4,w=h*ws[i]/769,side=i%2?1:-1,z=-118-i*4.6;const g=new THREE.Group();g.position.set(side*6.2,0,z);g.rotation.y=side<0?.75:-.75;hs.add(g);
+   add(new THREE.BoxGeometry(w+.35,h+.35,.16),i===4?mat.gold:mat.cream,0,h/2+.9,0,true,g);add(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex('look-'+(i+1)),roughness:.9}),0,h/2+.9,.09,false,g);add(new THREE.CylinderGeometry(.09,.09,1,8),mat.gold,0,.5,0,true,g);
+   add(new THREE.PlaneGeometry(2.6,.65),new THREE.MeshBasicMaterial({map:label('Look 0'+(i+1)+(i===4?' — made':''),{size:120,color:'#f3eddf'}),transparent:true,depthWrite:false}),0,.06,1.4,false,g).rotation.x=-Math.PI/2;sc(side*6.2,z,1.4)}
+  const sp=new THREE.SpotLight(lin('#ffe2c4'),1.6,60,.5,.6,1);sp.position.set(0,16,-118);sp.target.position.set(0,0,-140);hs.add(sp,sp.target)}
+ /* 5 tech pack */
+ {[['tp-cover-corset',-7.5,-170],['tp-cf-corset',-7.5,-180],['tp-cb-corset',-7.5,-190],['tp-cover-skirt',7.5,-170],['tp-cf-skirt',7.5,-180],['tp-cb-skirt',7.5,-190]].forEach(([n,x,z])=>board(tex(n),5.2,3.7,x,z,x<0?.75:-.75,.6,'#ffffff'))}
+ /* 6 process */
+ {dressForm(-7,-208,.6,0);dressForm(-7.5,-216,.6,1);dressForm(-7,-224,.6,2);
+  [['pr-drape-front',-205],['pr-pinning',-213],['pr-tacking',-221],['pr-transparent',-229]].forEach(([n,z])=>board(tex(n),3.6,4.8,8,z,-.75,.3));board(tex('pr-patterns'),4.4,4.8,-8.5,-233,.75,.3)}
+ /* 7 final garment chamber + exit portal */
+ {add(new THREE.CylinderGeometry(4.2,4.6,1,64),mat.ox,0,.5,-258);add(new THREE.TorusGeometry(4.25,.13,8,64),mat.gold,0,1,-258).rotation.x=Math.PI/2;sc(0,-258,4.6);
+  board(tex('fg-model'),5.6,8.4,0,-258.4,0,1,'#1d1416');
+  const sp=new THREE.SpotLight(lin('#ffe2c4'),2.6,40,.42,.5,1);sp.position.set(0,17,-246);sp.target.position.set(0,5,-258);hs.add(sp,sp.target);
+  board(tex('fg-full'),2.6,7.4,-8.5,-248,.7);board(tex('fg-bodice'),4.6,6.5,8.5,-248,-.7);board(tex('fg-corset'),4.2,5.6,-9,-262,.9);board(tex('fg-skirt'),3.6,6.9,9,-262,-.9);
+  const g=new THREE.Group();g.position.set(0,0,-276);hs.add(g);const arch=add(new THREE.TorusGeometry(4.2,.45,16,48,Math.PI),mat.gold,0,5,0,true,g);for(const sx of[-4.2,4.2])add(new THREE.BoxGeometry(.9,5,.9),mat.gold,sx,2.5,0,true,g);
+  const portal=add(new THREE.PlaneGeometry(7.5,9.2),new THREE.MeshBasicMaterial({color:lin('#f3eddf'),transparent:true,opacity:.85}),0,4.6,-.1,false,g);H.portal=portal;
+  add(new THREE.PlaneGeometry(7,1.4),new THREE.MeshBasicMaterial({map:label('Back to the island',{w:1200,h:220,size:110,color:'#5e0611'}),transparent:true}),0,4.2,0,false,g);
+  sc(-4.2,-276,.8);sc(4.2,-276,.8)}
+ /* a few spools to knock over */
+ [[2,-30,'#9b1424'],[-2.5,-74,'#1d1416'],[2.4,-104,'#c9a45c'],[-1.8,-164,'#9b1424'],[2,-200,'#7a7240'],[-2.5,-242,'#f3eddf']].forEach(([x,z,c])=>spool(x,z,.75,c,true));
+ TGT=pT;TST=pS;TDY=pD;HALLS[area.k]=H;return H}
 
-/* diagonal layout (collection cycles) */
-function diagLayout(S,W,H){
- const mob=W<700,wa=mob?W*0.8:Math.min(W*0.46,600);
- S.cards.forEach((c,i)=>{
-  const d=i-S.cur,a=Math.abs(d);
-  if(a>6){c.style.display='none';return}c.style.display='';
-  const sc=Math.max(0.42,1-Math.min(a,1)*0.36-Math.max(0,a-1)*0.06),w=wa*sc,h=w*9/16;
-  const x=W/2+d*(mob?W*0.2:W*0.14),y=H/2+d*H*(mob?0.11:0.15);
-  const rot=-16*Math.min(1,a)*(d<0?1:1);
-  c.style.width=w+'px';c.style.zIndex=100-Math.round(a*10);
-  c.style.opacity=a>5?Math.max(0,6-a):1;
-  c.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${rot}deg)`;
- });
-}
-const diag=carousel($('#diag'),'cc',diagLayout,$('#diagcap'),()=>110,true);
-$('#dp').onclick=()=>diag.step(-1);$('#dn').onclick=()=>diag.step(1);
-$('#dopen').onclick=()=>openLB('cc',diag.idx());
+/* =====================================================================
+   GENERIC PROJECT HALLS — one drive-through world per project, themed.
+   Zones follow the project's chapters; each zone has a chapter arch, a
+   text card, the chapter's images and themed props.
+   ===================================================================== */
+function canvasTex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+function textCard(title,paras,{bg='#f6f1e6',ink='#2b1416',acc='#5e0611'}={}){const W_=1024,pad=70;const c=document.createElement('canvas');const x=c.getContext('2d');
+ const lay=()=>{const out=[];x.font='38px "EB Garamond"';for(const p of paras){const ws=p.split(' ');let line='';for(const w of ws){const t=line?line+' '+w:w;if(x.measureText(t).width>W_-pad*2){out.push(line);line=w}else line=t}out.push(line);out.push('')}return out};
+ const lines=lay();const H_=Math.max(600,pad+130+lines.length*52+pad);c.width=W_;c.height=H_;x.fillStyle=bg;x.fillRect(0,0,W_,H_);x.fillStyle=acc;x.fillRect(pad,pad+112,120,4);
+ x.textBaseline='top';x.font='500 84px "Cormorant Garamond"';x.fillText(title,pad,pad);x.font='38px "EB Garamond"';x.fillStyle=ink;let y=pad+140;for(const l of lines){if(l)x.fillText(l,pad,y);y+=l?52:26}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return{t,a:W_/H_}}
+const THEMES={
+ blanco:{bg:'#efe8dc',fog:[30,110],bright:1,hemi:['#fffaf0','#b8a98c',.95],sun:.9,light:'#ffe9cc',
+  wall:()=>canvasTex(256,256,(x,w,h)=>{x.fillStyle='#f7f4ee';x.fillRect(0,0,w,h);x.strokeStyle='#e3dccf';x.lineWidth=4;x.strokeRect(24,30,w-48,h-90);x.fillStyle='#d9cfbd';x.fillRect(0,h-28,w,28)},[40,1]),
+  floor:()=>canvasTex(256,256,(x,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<16;j++){const v=185+Math.random()*25;x.fillStyle=`rgb(${v},${v*.86|0},${v*.7|0})`;x.save();x.translate(i*32,j*16);x.fillRect(0,0,32,16);x.strokeStyle='rgba(60,35,15,.35)';x.strokeRect(0,0,32,16);x.restore()}},[8,90]),
+  runner:'#22345e',edge:'#c9a45c',pillar:'white'},
+ casa:{bg:'#203556',fog:[28,100],hemi:['#dbe8ff','#2a3550',.7],sun:.6,light:'#cfe2ff',
+  wall:()=>canvasTex(256,512,(x,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<16;j++){const k=j/16;const r=40+k*150,g=80+k*140,b=170+k*70;x.fillStyle=`rgb(${r|0},${g|0},${b|0})`;x.fillRect(i*32+1,j*32+1,30,30);if((i+j)%3===0){x.fillStyle='rgba(20,40,110,.6)';x.beginPath();x.moveTo(i*32+16,j*32+6);x.lineTo(i*32+26,j*32+16);x.lineTo(i*32+16,j*32+26);x.lineTo(i*32+6,j*32+16);x.fill()}}},[30,1]),
+  floor:()=>canvasTex(256,256,(x,w,h)=>{x.fillStyle='#cfd2d6';x.fillRect(0,0,w,h);for(let i=0;i<500;i++){x.fillStyle=`rgba(${120+Math.random()*80|0},${130+Math.random()*80|0},${150+Math.random()*70|0},.35)`;x.fillRect(Math.random()*w,Math.random()*h,3,3)}},[6,60]),
+  runner:'mosaic',edge:'#c9a46b',pillar:'bone'},
+ living:{bg:'#2a1d15',fog:[26,95],hemi:['#ffe3c4','#3a2618',.6],sun:.55,light:'#ffc98a',zoneLights:['#ffc98a','#c9a0ff','#7fd1c7','#6f8fff','#ffb26b'],
+  wall:()=>canvasTex(512,256,(x,w,h)=>{x.fillStyle='#d8c2a0';x.fillRect(0,0,w,h);x.fillStyle='#c7ad86';x.beginPath();x.moveTo(140,h);x.lineTo(140,110);x.quadraticCurveTo(256,10,372,110);x.lineTo(372,h);x.fill();for(let i=0;i<600;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.06})`;x.fillRect(Math.random()*w,Math.random()*h,3,3)}},[18,1]),
+  floor:()=>canvasTex(256,256,(x,w,h)=>{x.fillStyle='#b9a58a';x.fillRect(0,0,w,h);for(let i=0;i<400;i++){x.fillStyle=`rgba(80,60,40,${Math.random()*.08})`;x.fillRect(Math.random()*w,Math.random()*h,4,2)}},[6,60]),
+  runner:null,pillar:'glass'},
+ rawmango:{bg:'#f1ebe1',fog:[30,110],bright:1,hemi:['#fff8ee','#b9a27f',.95],sun:.85,light:'#ffe4c0',
+  wall:()=>canvasTex(512,256,(x,w,h)=>{x.fillStyle='#f6f2ea';x.fillRect(0,0,w,h);x.fillStyle='#ebe3d5';x.beginPath();x.moveTo(110,h);x.lineTo(110,120);x.arc(256,120,146,Math.PI,0);x.lineTo(402,h);x.fill();x.fillStyle='#d8cdb9';x.fillRect(0,h-16,w,16)},[18,1]),
+  floor:()=>canvasTex(128,128,(x,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#1d1a1a':'#ede6d8';x.fillRect(i*32,j*32,32,32)}},[8,80]),
+  runner:null,pillar:'arch'},
+ jewellery:{bg:'#0d0b0d',fog:[24,90],hemi:['#fff0dc','#1a1418',.5],sun:.45,light:'#ffd9a0',
+  wall:()=>canvasTex(256,256,(x,w,h)=>{x.fillStyle='#1c1418';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=16){x.fillStyle=i%32?'#231a1f':'#170f13';x.fillRect(i,0,16,h)}},[40,1]),
+  floor:()=>canvasTex(256,256,(x,w,h)=>{x.fillStyle='#120e10';x.fillRect(0,0,w,h);x.strokeStyle='#2a2024';x.lineWidth=2;for(let i=0;i<=w;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}},[6,60]),
+  runner:'#1f1a1c',edge:'#d4af6a',pillar:'gold'}};
+function hallShirtRail(x,z,ry,n=5){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;TGT.add(g);const L=n*1.5+1;
+ for(const sx of[-L/2,L/2])add(new THREE.CylinderGeometry(.1,.1,5,10),mat.gold,sx,2.5,0,true,g);const bar=add(new THREE.CylinderGeometry(.07,.07,L,10),mat.gold,0,4.95,0,true,g);bar.rotation.z=Math.PI/2;
+ const white=M('#fbfaf6',{roughness:.7}),navy=M('#22345e'),koi=M('#2f5fa8');for(let i=0;i<n;i++){const sh=new THREE.Group();sh.position.set(-L/2+1.25+i*1.5,4.9,0);g.add(sh);add(new THREE.BoxGeometry(1.15,1.6,.22),white,0,-1.05,0,true,sh);for(const sx of[-1,1]){const sl=add(new THREE.BoxGeometry(.3,1.25,.2),white,sx*.68,-1,0,true,sh);sl.rotation.z=sx*.28}add(new THREE.BoxGeometry(.62,.16,.26),i%2?navy:white,0,-.2,.02,false,sh);if(i%2===0)add(new THREE.CircleGeometry(.18,16),koi,.3,-.8,.12,false,sh);SWAY.push({o:sh,ph:i,amp:.05})}
+ const n2=Math.ceil(L/2.4);for(let k=0;k<n2;k++){const o=-L/2+(k+.5)*L/n2;sc(x+Math.cos(ry)*o,z-Math.sin(ry)*o,1)}}
+function boneColumn(x,z,h=9){const pts=[[0,0],[.85,0],[.8,.4],[.5,1.2],[.62,2.2],[.42,3.4],[.56,4.6],[.4,5.8],[.52,7],[.75,8.2],[1.15,h-.3],[1,h],[0,h]].map(p=>new THREE.Vector2(p[0],p[1]));add(new THREE.LatheGeometry(pts,28),M('#ece5d6',{roughness:.6}),x,0,z)}
+function stainedWindow(x,y,z,ry,r=2.2){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;TGT.add(g);add(new THREE.TorusGeometry(r,.15,10,48),mat.gold,0,0,0,true,g);const cols=['#7fb6c9','#b49ad1','#8fc3a5','#d9b46a','#6f8fd0','#e0a6b8'];
+ for(let i=0;i<7;i++){const a=i/6*Math.PI*2,rr=i?r*.6:0;add(new THREE.CircleGeometry(r*.28,24),new THREE.MeshStandardMaterial({color:lin(cols[i%6]),emissive:lin(cols[i%6]),emissiveIntensity:.6,side:THREE.DoubleSide}),Math.cos(a)*rr,Math.sin(a)*rr,0,false,g)}}
+function buildProjectHall(area){
+ const T=THEMES[area.k];const hs=new THREE.Scene();const bg=lin(T.bg);hs.background=bg;hs.fog=new THREE.Fog(bg,T.fog[0],T.fog[1]);
+ const nZ=area.chapters.length,ZL=40,end=-6-nZ*ZL;const total=-end+24;
+ const H={k:area.k,area,scene:hs,statics:[],dyn:[],hw:11.3,flames:[],orbit:[],exitZ:end-3.5,
+  bound(x,z,r){let hit=false;const lim=this.hw+1.7-r;if(x>lim){x=lim;hit=true}if(x<-lim){x=-lim;hit=true}if(z>12){z=12;hit=true}if(z<end-10+r){z=end-10+r;hit=true}return[x,z,hit]},
+  zones:area.chapters.map((c,i)=>[c.id,i===0?12:-6-i*ZL,-6-(i+1)*ZL])};H.zones[H.zones.length-1][2]=-9999;
+ const pT=TGT,pS=TST,pD=TDY;TGT=hs;TST=H.statics;TDY=H.dyn;
+ hs.add(new THREE.HemisphereLight(lin(T.hemi[0]),lin(T.hemi[1]),T.hemi[2]));
+ const hsun=new THREE.DirectionalLight(lin(T.light),T.sun);hsun.castShadow=true;hsun.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);Object.assign(hsun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:90});hsun.shadow.bias=-.0004;hsun.shadow.normalBias=.05;hs.add(hsun,hsun.target);H.sun=hsun;
+ const mid=(12+end-10)/2;
+ {const f=add(new THREE.PlaneGeometry(30,total+10),new THREE.MeshStandardMaterial({map:T.floor(),roughness:T.bright?.75:.5,metalness:T.bright?0:.15}),0,0,mid,false);f.rotation.x=-Math.PI/2;f.material.map.repeat.y=Math.round((total+10)/4)}
+ if(T.runner){let m;if(T.runner==='mosaic'){m=new THREE.MeshStandardMaterial({map:canvasTex(256,256,(x,w,h)=>{x.fillStyle='#e9e3d6';x.fillRect(0,0,w,h);const pal=['#3a6db5','#6fa3d6','#9fc7c0','#5d8f5f','#c9a46b','#b87a9e','#7d6fb3'];for(let i=0;i<500;i++){x.fillStyle=pal[i%7];x.beginPath();const px=Math.random()*w,py=Math.random()*h,r=4+Math.random()*9;x.arc(px,py,r,0,7);x.fill()}},[1,30]),roughness:.6})}else m=M(T.runner,{roughness:.9});
+  const rn=add(new THREE.PlaneGeometry(7,total-6),m,0,.02,mid+3,false);rn.rotation.x=-Math.PI/2;if(T.edge)for(const sx of[-3.6,3.6])add(new THREE.BoxGeometry(.2,.06,total-6),M(T.edge,{metalness:.6,roughness:.35}),sx,.03,mid+3,false)}
+ {const wt=T.wall();wt.repeat.x=Math.round(total/7);for(const sx of[-1,1]){const w=add(new THREE.PlaneGeometry(total+10,18),new THREE.MeshStandardMaterial({map:wt,roughness:.9}),sx*13.5,9,mid,false);w.rotation.y=-sx*Math.PI/2}
+  add(new THREE.PlaneGeometry(27,18),new THREE.MeshStandardMaterial({map:T.wall(),roughness:.9}),0,9,end-12,false);const back=add(new THREE.PlaneGeometry(27,18),new THREE.MeshStandardMaterial({map:T.wall(),roughness:.9}),0,9,14,false);back.rotation.y=Math.PI}
+ // pillars / wall rhythm
+ for(let z=0;z>end-8;z-=20)for(const sx of[-1,1]){const x=sx*11.9;
+  if(T.pillar==='white'){add(new THREE.CylinderGeometry(.6,.7,10,20),mat.white,x,5,z);add(new THREE.BoxGeometry(1.6,.4,1.6),mat.gold,x,10.1,z)}
+  else if(T.pillar==='bone')boneColumn(x,z,10);
+  else if(T.pillar==='gold'){add(new THREE.CylinderGeometry(.12,.12,11,8),mat.gold,x,5.5,z);const sp=new THREE.SpotLight(lin('#ffe2b8'),.9,22,.5,.7,1);sp.position.set(x-sx*.5,10,z);sp.target.position.set(x-sx*6,0,z-4);hs.add(sp,sp.target)}
+  else if(T.pillar==='glass')stainedWindow(sx*13.3,8.5,z-10,sx<0?Math.PI/2:-Math.PI/2,2.4);
+  else if(T.pillar==='arch'){add(new THREE.BoxGeometry(.8,9,.8),mat.white,x,4.5,z)}}
+ // entrance gate with the project name
+ {const g=new THREE.Group();g.position.set(0,0,-4);hs.add(g);const pm=M(T.bright?'#5e0611':'#c9a45c',{roughness:.5,metalness:T.bright?0:.5});for(const sx of[-6,6]){add(new THREE.BoxGeometry(1.1,9,1.1),pm,sx,4.5,0,true,g);sc(sx,-4,1)}
+  add(new THREE.BoxGeometry(14,2.2,1.3),pm,0,10.3,0,true,g);add(new THREE.PlaneGeometry(13,1.9),new THREE.MeshBasicMaterial({map:label(`${area.n} · ${area.t}`,{w:1400,h:200,size:118,color:T.bright?'#f3eddf':'#1d1416'}),transparent:true}),0,10.3,.66,false,g);
+  add(new THREE.PlaneGeometry(9,.8),new THREE.MeshBasicMaterial({map:label(area.cat,{w:1400,h:120,size:64,font:'italic 500 SIZEpx "Cormorant Garamond"',color:'#5e0611',bg:'#f3eddf',radius:60}),transparent:true}),0,8.5,.66,false,g)}
+ // zones
+ const slots=[[-8.2,-10,.6],[8.2,-13,-.6],[-8.2,-22,.6],[8.2,-25,-.6],[-8.2,-33,.6],[8.2,-36,-.6]];
+ area.chapters.forEach((c,i)=>{const z0=-6-i*ZL;
+  if(i>0){const g=new THREE.Group();g.position.set(0,0,z0);hs.add(g);const am=M(T.bright?'#d9c7a4':'#3a2a2c',{roughness:.6});for(const sx of[-9.5,9.5])add(new THREE.BoxGeometry(.5,9.5,.5),am,sx,4.75,0,true,g);add(new THREE.BoxGeometry(19.5,1.6,.4),am,0,9.6,0,true,g);
+   add(new THREE.PlaneGeometry(14,1.4),new THREE.MeshBasicMaterial({map:label(c.t,{w:1600,h:160,size:110,color:T.bright?'#2b1416':'#f3eddf'}),transparent:true}),0,9.6,.22,false,g);sc(-9.5,z0,.5);sc(9.5,z0,.5)}
+  const zl=new THREE.PointLight(lin((T.zoneLights&&T.zoneLights[i%T.zoneLights.length])||T.light),T.bright?.7:1.5,36,1.6);zl.position.set(0,8,z0-20);hs.add(zl);
+  // text card first, then the images
+  const tc=textCard(c.t,c.text||[],T.bright?{}:{bg:'#f3eddf'});const items=[{tex:tc.t,a:tc.a}].concat((c.imgs||[]).slice(0,5).map(([k])=>({key:k,a:ASPECT[k]||1})));
+  items.forEach((it,j)=>{const s_=slots[j];if(!s_)return;let h=5.6,w=h*it.a;if(w>8.5){w=8.5;h=w/it.a}if(h>6.4){h=6.4;w=h*it.a}board(it.tex||tex(it.key),w,h,s_[0],z0+s_[1],s_[2],0,T.bright?'#f3eddf':'#1d1416')});
+  zoneProps(area.k,H,c,i,z0)});
+ // exit portal
+ {const g=new THREE.Group();g.position.set(0,0,end-4);hs.add(g);add(new THREE.TorusGeometry(4.2,.45,16,48,Math.PI),mat.gold,0,5,0,true,g);for(const sx of[-4.2,4.2]){add(new THREE.BoxGeometry(.9,5,.9),mat.gold,sx,2.5,0,true,g);sc(sx,end-4,.8)}
+  H.portal=add(new THREE.PlaneGeometry(7.5,9.2),new THREE.MeshBasicMaterial({color:lin('#f3eddf'),transparent:true,opacity:.85}),0,4.6,-.1,false,g);
+  add(new THREE.PlaneGeometry(7,1.4),new THREE.MeshBasicMaterial({map:label('Back to the island',{w:1200,h:220,size:110,color:'#5e0611'}),transparent:true}),0,4.2,0,false,g)}
+ TGT=pT;TST=pS;TDY=pD;HALLS[area.k]=H;return H}
+function zoneProps(k,H,c,i,z0){const zm=z0-20;
+ if(k==='blanco'){if(c.id==='shirt'||c.id==='koi')hallShirtRail(0,zm-4,0,5);
+  if(c.id==='motif')[[-2.5,zm],[2.5,zm-3],[0,zm-7]].forEach(([x,z],j)=>{const b=add(new THREE.CylinderGeometry(1.1,1.1,.35,32),M(j%2?'#8a6a3c':'#1f1b1c',{roughness:.35,metalness:.5}),x,.18,z);for(const hx of[-.28,.28])add(new THREE.CylinderGeometry(.16,.16,.37,10),mat.black,hx,0,.1,false,b);H.dyn.push({x,z,vx:0,vz:0,r:1.1,m:.6,mesh:b,spin:0,flat:1})});
+  if(c.id==='craft')[[-2,zm-2,'#f2f0ea'],[2,zm-5,'#dfe8f2'],[0,zm-9,'#efe2cf']].forEach(([x,z,col])=>spool(x,z,.9,col,true));
+  if(c.id==='retail'||c.id==='shoot'){dressForm(-3.5,zm-3,0,0);dressForm(3.5,zm-6,0,0)}}
+ if(k==='casa'){if(i>0&&i<5){boneColumn(-4,zm-2,8);boneColumn(4,zm-2,8);H.statics.push({x:-4,z:zm-2,r:.9},{x:4,z:zm-2,r:.9})}
+  if(c.id==='house'||c.id==='final')for(const sx of[-1,1])stainedWindow(sx*13.3,8,zm-8,sx<0?Math.PI/2:-Math.PI/2,2.6);
+  if(c.id==='library')[[-2,zm-6],[2.4,zm-9]].forEach(([x,z])=>{const g=new THREE.Group();g.position.set(x,0,z);TGT.add(g);add(new THREE.CylinderGeometry(.08,.08,3,8),mat.gold,0,1.5,0,true,g);const h=add(new THREE.TorusGeometry(1.1,.12,10,40),mat.wood,0,3.4,0,true,g);add(new THREE.CircleGeometry(1.05,40),M('#2c3f86',{side:THREE.DoubleSide}),0,3.4,0,false,g);for(let q=0;q<7;q++)add(new THREE.SphereGeometry(.14,10,8),M('#f0e6dc',{roughness:.3}),Math.cos(q)*.6,3.4+Math.sin(q)*.6,.08,false,g);H.statics.push({x,z,r:1})});
+  if(c.id==='ideation'){const arch=add(new THREE.TorusGeometry(5,.5,14,40,Math.PI),M('#3a6db5',{roughness:.4}),0,7.5,zm-12);}}
+ if(k==='living'){if(i>0){for(const sx of[-5,5]){const sb=new THREE.Group();sb.position.set(sx,0,zm-10);sb.rotation.y=sx<0?-.5:.5;TGT.add(sb);add(new THREE.CylinderGeometry(.07,.07,4.4,8),mat.black,0,2.2,0,true,sb);add(new THREE.BoxGeometry(1.8,1.8,.9),mat.black,0,4.8,0,true,sb);
+   const col=(THEMES.living.zoneLights[i%5]);add(new THREE.PlaneGeometry(1.6,1.6),new THREE.MeshStandardMaterial({color:lin('#fffaf0'),emissive:lin(col),emissiveIntensity:1}),0,4.8,.46,false,sb);H.statics.push({x:sx,z:zm-10,r:.8})}}
+  if(c.id==='direction'){const cam=new THREE.Group();cam.position.set(0,0,zm-2);TGT.add(cam);for(let q=0;q<3;q++){const l=add(new THREE.CylinderGeometry(.05,.05,2.8,6),mat.black,Math.sin(q*2.1)*.55,1.2,Math.cos(q*2.1)*.55,true,cam);l.rotation.set(Math.cos(q*2.1)*.35,0,-Math.sin(q*2.1)*.35)}add(new THREE.BoxGeometry(1,.7,.6),mat.black,0,2.8,0,true,cam);H.statics.push({x:0,z:zm-2,r:.8})}}
+ if(k==='rawmango'){const cols=[['#e04f8f','#f3a6c3'],['#e8b22c','#f6dc86'],['#5f9a59','#b9d79a'],['#d2462f','#f2a07e'],['#7a4fb0','#c7aee6']];
+  for(let q=0;q<3;q++){const[a,b]=cols[(i+q)%5];const t=canvasTex(64,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,215,120,.9)';x.fillRect(0,h-30,w,12)});
+   const dr=add(new THREE.PlaneGeometry(3.4,7,1,8),new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.55}),(q-1)*5.5,10.5,zm-4-q*4,true);SWAY.push({o:dr,ph:q+i,amp:.06,axis:'y'})}
+  add(new THREE.BoxGeometry(22,.25,.25),mat.gold,0,14.2,zm-8)}
+ if(k==='jewellery'){const map={pin:'comb',ring:'ring',earrings:'earring'};const m=map[c.id];
+  if(m){add(new THREE.CylinderGeometry(1.8,2,2.6,40),M('#1a1416',{roughness:.4}),0,1.3,zm-4);add(new THREE.TorusGeometry(1.82,.08,8,40),mat.gold,0,2.6,zm-4).rotation.x=Math.PI/2;H.statics.push({x:0,z:zm-4,r:2.2});
+   const glass=add(new THREE.BoxGeometry(3.4,3.6,3.4),new THREE.MeshStandardMaterial({color:lin('#ffffff'),transparent:true,opacity:.08,roughness:.05,metalness:.2,depthWrite:false}),0,4.4,zm-4,false);
+   const holder=new THREE.Group();holder.position.set(0,4.4,zm-4);TGT.add(holder);SPIN.push({o:holder,sp:.6});loadJewel(m,holder);holder.scale.setScalar(.7);
+   const sp=new THREE.SpotLight(lin('#fff1d6'),2.4,26,.35,.4,1);sp.position.set(0,14,zm+2);sp.target.position.set(0,4,zm-4);TGT.add(sp,sp.target)}}}
 
+/* ---------- worlds, view modes and the dive-in transition ---------- */
+const ISLAND={scene,statics,dyn,bound(x,z,r){const d=Math.hypot(x,z),lim=120.7-r;if(d>lim){return[x*lim/d,z*lim/d,true]}return[x,z,false]}};
+let W=ISLAND,camMode='top',trans=null,hallZone=null,driverYaw=0;
+const fade=$('#fade');
+function setCabin(driver){cabinParts.forEach(m=>m.visible=!driver);cockpit.visible=driver}
+function canEnter(h){return h&&!h.ch&&h.area.status==='live'}
+function enterHall(area){if(trans)return;closePanel();markVisit(HOOPS.find(h=>h.area===area&&!h.ch));
+ const H=HALLS[area.k]||(area.k==='macbeth'?buildMacbethHall(area):buildProjectHall(area));trans={kind:'in',s:performance.now(),H,from:cam.position.clone(),look:look.clone()};$('#prompt').classList.remove('on');blip(220,.9,.04,'sine')}
+function exitHall(){if(trans||W===ISLAND)return;closePanel();trans={kind:'out',s:performance.now()};blip(330,.6,.035,'sine')}
+function swapTo(w,area){W.scene.remove(car,puffGroup);W=w;W.scene.add(car,puffGroup);
+ if(w===ISLAND){const[x,z]=P(area,-12);respawn(x,z,area.a+Math.PI);camMode='top';camAz=camAzT=area.az;setCabin(false);document.body.classList.remove('inhall');hallZone=null;updHallbar();
+  cam.position.set(C.x+Math.sin(camAz)*24,20,C.z+Math.cos(camAz)*24);look.set(C.x,1.2,C.z)}
+ else{respawn(0,8,0);camMode='driver';driverYaw=0;setCabin(true);document.body.classList.add('inhall');buildHallbar(w);$('#viewBtn').textContent='Outside view';toast(`${w.area.n} · ${w.area.t} — drive through the collection`)}
+ for(const k in keys)keys[k]=false}
+function driverPose(out,tgt){const yw=driverYaw+Math.max(-1.3,Math.min(1.3,dragOff)),fx=-Math.sin(yw),fz=-Math.cos(yw);out.set(C.x-fx*.55,C.y+2.05+chassis.position.y,C.z-fz*.55);tgt.set(out.x+fx*14,out.y-1.7,out.z+fz*14)}
+function chasePose(out,tgt){const yw=driverYaw+dragOff,fx=-Math.sin(yw),fz=-Math.cos(yw),zz=Math.min(2.2,zoom);out.set(C.x-fx*8.5*zz,C.y+3.6*Math.max(.8,zz),C.z-fz*8.5*zz);tgt.set(C.x+fx*6,C.y+1.2,C.z+fz*6)}
+const _p=new THREE.Vector3(),_t=new THREE.Vector3();
+function updTransition(dt){if(!trans)return false;const T=(performance.now()-trans.s)/1000;
+ if(trans.kind==='in'){C.v*=Math.pow(.05,dt);const p=Math.min(1,T/1.4),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;driverYaw=C.h;driverPose(_p,_t);
+  cam.position.lerpVectors(trans.from,_p,e);look.lerpVectors(trans.look,_t,e);cam.lookAt(look);cam.fov=40+(70-40)*e;cam.updateProjectionMatrix();if(p>.55)setCabin(true);
+  fade.style.opacity=Math.max(0,(T-1.05)/.35);if(T>=1.45){swapTo(trans.H);trans={kind:'reveal',s:performance.now()}}return true}
+ if(trans.kind==='reveal'){fade.style.opacity=Math.max(0,1-T/.7);if(T>=.7){fade.style.opacity=0;trans=null}return false}
+ if(trans.kind==='out'){fade.style.opacity=Math.min(1,T/.45);C.v*=Math.pow(.05,dt);if(T>=.5){const area=W.area;swapTo(ISLAND,area);cam.fov=40;cam.updateProjectionMatrix();trans={kind:'reveal',s:performance.now()}}return true}
+ return false}
+function updHallCamera(dt){let d=C.h-driverYaw;d=Math.atan2(Math.sin(d),Math.cos(d));driverYaw+=d*Math.min(1,dt*(camMode==='driver'?12:6));
+ if(camMode==='driver')driverPose(_p,_t);else chasePose(_p,_t);
+ const k=cam.position.distanceTo(_p)>20?1:Math.min(1,dt*(camMode==='driver'?20:6));cam.position.lerp(_p,k);look.lerp(_t,k);cam.lookAt(look);
+ const fv=camMode==='driver'?Math.max(38,Math.min(88,70*Math.pow(zoom,.45))):58;if(Math.abs(cam.fov-fv)>.1){cam.fov+=(fv-cam.fov)*Math.min(1,dt*5);cam.updateProjectionMatrix()}
+ wheelMesh.rotation.z=-(steerVis)*1.6}
+let steerVis=0;
+function updHall(dt){const H=W;animDecor(t0);
+ H.flames.forEach((f,i)=>{if(i%2===0){const s=.85+Math.sin(t0*14+i)*.08+Math.random()*.05;f.scale.set(.6*s,.9*s,1)}});
+ if(H.orbitC)H.orbit.forEach((o,i)=>{const a=t0*.4+o.ph;o.sp.position.set(H.orbitC.x+Math.cos(a)*4.2,H.orbitC.y+Math.sin(a*2+i)*.5,H.orbitC.z+Math.sin(a)*4.2)});
+ if(H.banners)H.banners.forEach(b=>b.rotation.y=Math.sin(t0*.9+b.userData.sway)*.12);
+ if(H.portal)H.portal.material.opacity=.7+Math.sin(t0*3)*.15;
+ snapSun(H.sun,C.x,C.z,10,30,14,30,H.sun.shadow.mapSize.x);
+ const z=H.zones.find(z=>C.z<=z[1]&&C.z>z[2]);const id=z?z[0]:null;
+ if(id!==hallZone){hallZone=id;updHallbar();const ch=H.area.chapters.find(c=>c.id===id);if(ch){$('#ptxt').textContent=ch.t;$('#openBtn').textContent='Look closer';$('#enterBtn').hidden=true;$('#prompt').classList.add('on');const h=HOOPS.find(h=>h.area===H.area&&(h.ch===id||(!h.ch&&id===H.area.chapters[0].id)));if(h)markVisit(h)}else $('#prompt').classList.remove('on')}
+ if(C.z<H.exitZ&&Math.abs(C.x)<4)exitHall()}
+function buildHallbar(H){$('#hallbar').innerHTML=`<b>${esc(H.area.n)} · ${esc(H.area.t)}</b><ol>${H.area.chapters.map(c=>`<li data-id="${c.id}"><button data-id="${c.id}" aria-label="Jump to ${esc(c.t)}">${esc(c.t)}</button></li>`).join('')}</ol>`;
+ $('#hallbar').querySelectorAll('button').forEach(b=>b.onclick=()=>{const z=H.zones.find(z=>z[0]===b.dataset.id);if(z){respawn(0,z[1]-3,0);driverYaw=0}})}
+function updHallbar(){$('#hallbar').querySelectorAll('li').forEach(li=>li.classList.toggle('on',li.dataset.id===hallZone))}
+$('#exitBtn').addEventListener('click',exitHall);
+$('#viewBtn').addEventListener('click',()=>{camMode=camMode==='driver'?'chase':'driver';setCabin(camMode==='driver');$('#viewBtn').textContent=camMode==='driver'?'Outside view':'Driver view'});
+$('#enterBtn').addEventListener('click',()=>{if(canEnter(near))enterHall(near.area)});
+function act(){if(W!==ISLAND){if(hallZone)openArea(W.area,hallZone);return}if(!near)return;if(canEnter(near))enterHall(near.area);else openHoop(near)}
 
-/* slide deck viewers (assortment plan, Living Architecture) */
-function deckViewer(root,k){const store={get:k=>{try{return localStorage.getItem('vb:'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('vb:'+k,v)}catch(e){}}};const q=c=>root.querySelector(c);const n=D[k].t.length,img=q('.pvst img'),th=q('.pvth');let i=+(store.get(k)||0)||0;if(i>=n)i=0;
- D[k].t.forEach((t,j)=>{const b=document.createElement('button');b.setAttribute('aria-label',`Slide ${j+1}: ${t}`);b.innerHTML=`<span class="spr" style="background-image:url(img/${k}-sprite.webp);background-size:${n*100}% 100%;background-position:${n>1?j/(n-1)*100:0}% 0"></span>`;b.onclick=()=>go(j);th.appendChild(b)});
- function go(j,first){j=(j+n)%n;const d=j>i?1:-1;const set=()=>{img.src=src(k,j);img.alt=D[k].t[j];img.classList.remove('out')};
-  if(first||RM){set()}else{img.style.setProperty('--dx',(d*-24)+'px');img.classList.add('out');setTimeout(set,180)}
-  i=j;store.set(k,j);q('.pvn').textContent=`${j+1} / ${n}`;q('.cap').innerHTML=`<b>${D[k].t[j]}</b>`;
-  th.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-current',x===j));const b=th.children[j];th.scrollTo({left:b.offsetLeft-th.clientWidth/2+b.offsetWidth/2,behavior:first||RM?'auto':'smooth'});
-  [1,-1].forEach(s=>{const im=new Image();im.src=src(k,(j+s+n)%n)})}
- q('.pvp').onclick=e=>{e.stopPropagation();go(i-1)};q('.pvx').onclick=e=>{e.stopPropagation();go(i+1)};q('.pvo').onclick=()=>openLB(k,i);
- const st=q('.pvst');let x0=null,moved=false;st.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false});
- st.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){moved=true;go(i+(dx<0?1:-1))}});
- st.addEventListener('click',e=>{if(!moved&&!e.target.closest('button'))openLB(k,i)});
- KB.push({el:st,prev:()=>go(i-1),next:()=>go(i+1)});go(i,true)}
-deckViewer($('#pv'),'sp');deckViewer($('#pvl'),'sl');deckViewer($('#pvr'),'cr');
+function snapSun(L,cx,cz,ox,oy,oz,half,res){const t=half*2/res;L.position.set(cx+ox,oy,cz+oz);L.target.position.set(cx,0,cz);
+ const d=new THREE.Vector3(-ox,-oy,-oz).normalize(),rt=new THREE.Vector3().crossVectors(d,new THREE.Vector3(0,1,0)).normalize(),upv=new THREE.Vector3().crossVectors(rt,d);
+ const pr=L.position.dot(rt),pu=L.position.dot(upv),sh=rt.multiplyScalar(Math.round(pr/t)*t-pr).add(upv.multiplyScalar(Math.round(pu/t)*t-pu));L.position.add(sh);L.target.position.add(sh)}
+/* ---------- physics ---------- */
+const MAXV=20,BOOSTV=32,ACC=30,CR=1.7,WORLD=101;
+function step(dt){
+ let th=0,st=0;
+ if(keys.KeyW||keys.ArrowUp)th+=1;if(keys.KeyS||keys.ArrowDown)th-=1;if(keys.KeyA||keys.ArrowLeft)st+=1;if(keys.KeyD||keys.ArrowRight)st-=1;
+ const bst=boost||keys.ShiftLeft||keys.ShiftRight;
+ if(touchVec&&camMode!=='top'){th=Math.max(-1,Math.min(1,-touchVec.dy*1.3));st=Math.max(-1,Math.min(1,-touchVec.dx*1.2))}else if(touchVec&&Math.hypot(touchVec.dx,touchVec.dy)>.15){const mag=Math.min(1,Math.hypot(touchVec.dx,touchVec.dy));
+  const want=Math.atan2(touchVec.dx,touchVec.dy)+camAz;let d=want-C.h;d=Math.atan2(Math.sin(d),Math.cos(d));
+  if(Math.abs(d)>2.3&&C.v<4){th=-mag;st=-Math.sign(d)}else{th=mag;st=Math.max(-1,Math.min(1,d*2.2))}}
+ const vmax=(bst&&th>0?BOOSTV:MAXV)*(W===ISLAND?1:.72);const v0=C.v;
+ if(th!==0)C.v+=th*ACC*(th<0&&C.v>0?1.8:1)*dt*(bst?1.4:1);else C.v*=1-2.2*dt;
+ C.v=Math.max(-9,Math.min(Math.max(vmax,C.v-40*dt),C.v));
+ const turn=st*2.4*Math.min(1,Math.abs(C.v)/6)*Math.sign(C.v||1);C.h+=turn*dt;
+ C.x+=-Math.sin(C.h)*C.v*dt;C.z+=-Math.cos(C.h)*C.v*dt;
+ C.vy-=26*dt;C.y+=C.vy*dt;if(C.y<0){if(C.vy<-7){puff(C.x,.3,C.z,8,2.4);bump(6)}C.y=0;C.vy=C.vy<-6?-C.vy*.28:0}
+ C.roll+=((-turn*C.v*.012)-C.roll)*Math.min(1,dt*6);if(dt>0){const pt=(C.v-v0)/dt*-.0022;if(isFinite(pt))C.pitch+=(pt-C.pitch)*Math.min(1,dt*8)}
+ for(const o of W.statics){const dx=C.x-o.x,dz=C.z-o.z,d=Math.hypot(dx,dz),m=o.r+CR;if(d<m&&d>0){const nx=dx/d,nz=dz/d;C.x=o.x+nx*m;C.z=o.z+nz*m;const fd=(-Math.sin(C.h)*nx-Math.cos(C.h)*nz)*Math.sign(C.v);if(fd<0){if(Math.abs(C.v)>6&&-fd>.5){bump(Math.abs(C.v));puff(C.x-nx*CR,.6,C.z-nz*CR,3,.6)}C.v*=Math.max(-.3,1+1.3*fd)}}}
+ {const[bx,bz,hit]=W.bound(C.x,C.z,CR);if(hit){C.x=bx;C.z=bz;if(Math.abs(C.v)>4)bump(Math.abs(C.v));C.v*=-.3}}
+ const cvx=-Math.sin(C.h)*C.v,cvz=-Math.cos(C.h)*C.v;
+ for(const b of W.dyn){
+  const dx=b.x-C.x,dz=b.z-C.z,d=Math.hypot(dx,dz),m=b.r+CR;
+  if(d<m&&d>0&&C.y<1.5){const nx=dx/d,nz=dz/d,pen=m-d;b.x+=nx*pen;b.z+=nz*pen;const rel=(cvx-b.vx)*nx+(cvz-b.vz)*nz;if(rel>0){const imp=rel*(1.6/(1+b.m*.25));b.vx+=nx*imp;b.vz+=nz*imp;b.spin+=(nx*cvz-nz*cvx)*.15;C.v*=1-Math.min(.5,b.m*.04);if(rel>3){bump(rel);puff(b.x,.5,b.z,2,1)}}}
+  for(const o of W.statics){const ex=b.x-o.x,ez=b.z-o.z,e=Math.hypot(ex,ez),mm=o.r+b.r;if(e<mm&&e>0){b.x=o.x+ex/e*mm;b.z=o.z+ez/e*mm;const vn=b.vx*ex/e+b.vz*ez/e;if(vn<0){b.vx-=1.6*vn*ex/e;b.vz-=1.6*vn*ez/e}}}
+  {const[bx,bz,hit]=W.bound(b.x,b.z,b.r);if(hit){b.x=bx;b.z=bz;b.vx*=-.5;b.vz*=-.5}}}
+ const D=W.dyn;for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++){const a=D[i],b=D[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),m=a.r+b.r;if(d<m&&d>0){const nx=dx/d,nz=dz/d,p=(m-d)/2;a.x-=nx*p;a.z-=nz*p;b.x+=nx*p;b.z+=nz*p;const rel=(a.vx-b.vx)*nx+(a.vz-b.vz)*nz;if(rel>0){const imp=rel/(a.m+b.m)*1.8;a.vx-=nx*imp*b.m;a.vz-=nz*imp*b.m;b.vx+=nx*imp*a.m;b.vz+=nz*imp*a.m}}}
+ for(const b of W.dyn){b.x+=b.vx*dt;b.z+=b.vz*dt;const f=Math.pow(b.flat?.25:.35,dt);b.vx*=f;b.vz*=f;b.spin*=Math.pow(.3,dt);b.mesh.position.x=b.x;b.mesh.position.z=b.z;b.mesh.rotation.y+=b.spin*dt}
+ // dust from rear wheels
+ const sp=Math.abs(C.v);if(C.y<.1&&(sp>9||(Math.abs(st)>.5&&sp>6))&&Math.random()<dt*(sp>18?40:18)){const bx=C.x+Math.sin(C.h)*1.5,bz=C.z+Math.cos(C.h)*1.5;puff(bx+Math.cos(C.h)*(Math.random()<.5?-1:1),.35,bz-Math.sin(C.h)*(Math.random()<.5?-1:1),1,.3)}
+ if(eng&&soundOn){const t=AC.currentTime;eng.o.frequency.setTargetAtTime(48+sp*4.2,t,.08);eng.o2.frequency.setTargetAtTime(96+sp*8,t,.08);eng.g.gain.setTargetAtTime(started?.018+Math.min(.03,sp*.0015):0,t,.1)}
+ steerVis+=(st-steerVis)*Math.min(1,dt*8);
+ return st}
 
-/* room (styling) */
-let si=0;const sn=D.cd.t.length;
-const th=$('#sthumbs');D.cd.t.forEach((t,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',t);b.innerHTML=`<img src="${src('cd',i,1)}" alt="" loading="lazy">`;b.onclick=()=>setRoom(i);th.appendChild(b)});
-function setRoom(i){si=(i+sn)%sn;
- const f=$('#rfront img');f.style.opacity=0;setTimeout(()=>{f.src=src('cd',si);f.alt=D.cd.t[si];f.onload=()=>{if(!document.body.classList.contains('sketch'))f.style.opacity=''}},RM?0:180);
- $('.lw img').src=src('cd',(si-1+sn)%sn,1);$('.rw img').src=src('cd',(si+1)%sn,1);
- $('#rnum').textContent=String(si+1).padStart(2,'0');$('#rtit').textContent=D.cd.t[si];
- $('#roomcap').innerHTML=`<small>${si+1} / ${sn}</small><strong>${D.cd.t[si]}</strong>`;
- $$('button',th).forEach((b,j)=>b.classList.toggle('on',j===si));
-}
-$$('#room .c').forEach((c,j)=>c.style.setProperty('--p',PAST[(j+1)%6]));
-$('#sp').onclick=()=>setRoom(si-1);$('#sn').onclick=()=>setRoom(si+1);
-$('#sopen').onclick=$('#rfront').onclick=()=>openLB('cd',si);
-$('#rfront').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB('cd',si)}};
-let rx=null;$('#room').addEventListener('pointerdown',e=>rx=e.clientX);$('#room').addEventListener('pointerup',e=>{if(rx!==null&&Math.abs(e.clientX-rx)>40)setRoom(si+(e.clientX<rx?1:-1));rx=null});
-setRoom(0);
-KB.push({el:$('#room'),prev:()=>setRoom(si-1),next:()=>setRoom(si+1)});
+/* ---------- loop ---------- */
+const GOLD=lin('#c9a45c');const clock=new THREE.Clock();let started=false,t0=0;const look=new THREE.Vector3(0,1,16),lookT=new THREE.Vector3();
+function frame(){requestAnimationFrame(frame);const dt=Math.max(1e-4,Math.min(clock.getDelta(),1/30));t0+=dt;let st=0;
+ const tr=!!(trans&&trans.kind!=='reveal');zoom+=(zoomT-zoom)*Math.min(1,dt*6);if(!drag)dragOff*=1-Math.min(1,dt*.8);if(started&&!panelOpen()&&!mapOpen()&&!tr)st=step(dt);else if(eng)eng.g.gain.setTargetAtTime(0,AC.currentTime,.1);
+ car.position.set(C.x,C.y,C.z);car.rotation.y=C.h;chassis.rotation.z=C.roll;chassis.rotation.x=Math.max(-.07,Math.min(.07,C.pitch));chassis.position.y=Math.sin(t0*22)*.012*Math.min(1,Math.abs(C.v)/8);
+ for(const w of wheels){w.w.rotation.x-=C.v*dt/.52;if(w.front)w.p.rotation.y+=((st*.42)-w.p.rotation.y)*Math.min(1,dt*10)}
+ for(const p of puffs){if(p.life<=0)continue;p.life-=dt*1.1;if(p.life<=0){p.s.visible=false;continue}p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;const sz=.6+(1-p.life)*1.8;p.s.scale.set(sz,sz,1);p.s.material.opacity=p.life*.55}
+ if(W===ISLAND){animDecor(t0);
+ // hoops: proximity + lift; district: camera framing
+ let nn=null,area=null,ad=1e9,focusH=null,fd=1e9;
+ for(const pd of pads){const h=pd.h,d=Math.hypot(C.x-h.x,C.z-h.z),inside=d<h.r+.2;
+  pd.g.position.y+=((inside?.25:0)-pd.g.position.y)*Math.min(1,dt*6);pd.hm.emissive.copy(GOLD).multiplyScalar(inside?.25+Math.sin(t0*5)*.12:0);if(inside)nn=h;
+  if(d<h.r+9&&d<fd){fd=d;focusH=h}}
+ for(const s of AREAS){const dx=C.x-s.x,dz=C.z-s.z,d=dx*s.ux+dz*s.uz,side=dx*s.uz-dz*s.ux;if(d>-22&&d<s.depth&&Math.abs(side)<s.wide+2){const sc2=Math.max(0,-d)+Math.abs(side)*.3;if(sc2<ad){ad=sc2;area=s}}}
+ if(nn!==near){near=nn;$('#prompt').classList.toggle('on',!!near);if(near){$('#ptxt').textContent=near.ch?`${near.area.t} · ${near.label}`:near.area.t;const ce=canEnter(near);$('#enterBtn').hidden=!ce;$('#openBtn').textContent=ce?'Read':'Open';markVisit(near)}}
+ if(orbitC)orbit.forEach((o,i)=>{const a=t0*.35+o.ph;o.sp.position.set(orbitC.x+Math.cos(a)*6.5,orbitC.y+Math.sin(a*2+i)*.5,orbitC.z+Math.sin(a)*6.5)});
+ if(!tr){
+ // camera: turn to face the district you're in, plus any drag offset
+ if(area&&started)camAzT=area.az;
+ let da=(camAzT+dragOff)-camAz;da=Math.atan2(Math.sin(da),Math.cos(da));camAz+=da*Math.min(1,dt*(area?1.6:1));
+ const fw=area?Math.max(0,1-ad/22):0;const intro=started?0:1,dist=(24+fw*8)*zoom+intro*30,hgt=(20+fw*6)*zoom+intro*16;scene.fog.far=175+Math.max(0,zoom-1)*90;scene.fog.near=80+Math.max(0,zoom-1)*40;
+ const tx=C.x+Math.sin(camAz)*dist,tz=C.z+Math.cos(camAz)*dist;const k=Math.min(1,dt*4);
+ cam.position.x+=(tx-cam.position.x)*k;cam.position.z+=(tz-cam.position.z)*k;cam.position.y+=(hgt+C.y*.5-cam.position.y)*Math.min(1,dt*3);
+ lookT.set(C.x,1.2,C.z);{let sw=0,sx=0,sz=0;for(const pd of pads){const h=pd.h,d=Math.hypot(C.x-h.x,C.z-h.z),R_=h.r+9;if(d<R_){const w=1-d/R_;sw+=w;sx+=w*(h.f[0]-C.x);sz+=w*(h.f[1]-C.z)}}const f=.7/Math.max(1,sw)*Math.min(1,sw)/(zoom>1.6?zoom:1);lookT.x+=sx*f;lookT.z+=sz*f;lookT.y+=Math.min(1,sw)*2.5*f/.7}
+ look.lerp(lookT,Math.min(1,dt*4));cam.lookAt(look);
+ }
+ }else{updHall(dt);if(!tr)updHallCamera(dt)}
+ if(W===ISLAND){snapSun(sun,C.x,C.z,24,44,14,42,SM);if(started)drawMini()}
+ updTransition(dt);
+ R.render(W.scene,cam)}
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+cam.position.set(0,40,60);
+LM.onProgress=(u,l,t)=>$('#prog').style.width=(l/t*100)+'%';
+const ready=()=>{const g=$('#go');if(!g.disabled)return;g.disabled=false;g.textContent='Start driving';g.classList.add('ready');$('#prog').style.width='100%'};
+LM.onLoad=ready;LM.onError=()=>{};setTimeout(ready,15000);
+fetch('v1.html',{method:'HEAD'}).then(r=>{if(r.ok)$('#v1link').hidden=false}).catch(()=>{});
+$('#go').addEventListener('click',()=>{started=true;initAudio();$('#intro').classList.add('gone');cv.tabIndex=0;cv.focus();toast('Follow a stitched path to a project');document.body.classList.add('playing')});
+frame();
 
-/* promo story row */
-const st=$('#story');D.pp.t.forEach((t,i)=>{const b=document.createElement('button');b.appendChild(card('pp',i,i+2));b.insertAdjacentHTML('beforeend',`<small>${t}</small>`);b.onclick=()=>openLB('pp',i);st.appendChild(b)});
-
-
-/* scatter parallax */
-const scat=$('#scat'),sItems=$$('.s',scat);
-scat.addEventListener('pointermove',e=>{if(RM||innerWidth<=900)return;const r=scat.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;
- sItems.forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate3d(${-mx*d}px,${-my*d}px,0) rotateY(${mx*d*0.25}deg) rotateX(${-my*d*0.2}deg)`})});
-scat.addEventListener('pointerleave',()=>sItems.forEach(s=>s.style.transform=''));
-$$('.c',scat).forEach((c,j)=>c.style.setProperty('--p',PAST[j%6]));
-
-/* 3D jewellery */
-const view=$('#view'),vmsg=$('#vmsg'),vinfo=$('#vinfo');
-const MODELS={comb:{f:'models/comb.json',info:'Ginkgo hair pin · 110 × 68 mm',rx:0},ring:{f:'models/ring.json',info:'Casa Batlló ring · Indian size 9.5 · 15.8 mm inner diameter',rx:-Math.PI/2},ear:{f:'models/earrings.json',info:'Drop earrings, pair · 16 inserts each in six colours · 95 × 25 mm',rx:0,multi:1}};
-const FIN={gold:{color:0xd4af6a,metalness:1,roughness:.26,clearcoat:0},silver:{color:0xdcdce2,metalness:1,roughness:.2,clearcoat:0},resin:{color:0xf1ece2,metalness:0,roughness:.35,clearcoat:1}};
-let R3=null,cur='comb',fin='gold';
-function init3D(){
- if(R3)return R3;
- if(typeof THREE==='undefined'){vmsg.textContent='3D viewer could not load.';return null}
- try{
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  view.prepend(renderer.domElement);
-  const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(renderer);
-  scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
-  const cam=new THREE.PerspectiveCamera(32,1,0.1,5000);
-  const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.autoRotate=!RM;ctl.autoRotateSpeed=1.6;ctl.enablePan=false;
-  const mat=new THREE.MeshPhysicalMaterial(FIN.gold);
-  const group=new THREE.Group();scene.add(group);
-  const cache={};
-  const size=()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
-  new ResizeObserver(size).observe(view);size();
-  let run=false;const loop=()=>{if(!run)return;ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)};
-  new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)loop()}).observe(view);
-  R3={renderer,scene,cam,ctl,mat,group,cache};return R3;
- }catch(err){vmsg.textContent='3D needs WebGL, which this browser has turned off.';return null}
-}
-function show(m){
- cur=m;vinfo.textContent=MODELS[m].info;
- $$('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m)});
- $('.soon',view)?.remove();
- const r=init3D();if(!r)return;
- r.group.clear();
- const place=g=>{if(cur!==m)return;vmsg.textContent='';let mesh;
-  if(MODELS[m].multi){mesh=new THREE.Group();g.forEach(p=>mesh.add(new THREE.Mesh(p.g,p.c?new THREE.MeshStandardMaterial({color:new THREE.Color(p.c).convertSRGBToLinear(),metalness:0,roughness:.5,envMapIntensity:.55}):r.mat)))}
-  else{mesh=new THREE.Mesh(g,r.mat);mesh.rotation.x=MODELS[m].rx}r.group.add(mesh);
-  const box=new THREE.Box3().setFromObject(mesh),sph=box.getBoundingSphere(new THREE.Sphere());mesh.position.sub(sph.center);
-  const dist=sph.radius/Math.sin(THREE.MathUtils.degToRad(r.cam.fov/2))*1.08;
-  r.cam.position.set(0,sph.radius*0.25,dist);r.cam.near=dist/100;r.cam.far=dist*10;r.cam.updateProjectionMatrix();r.ctl.target.set(0,0,0);r.ctl.minDistance=dist*0.35;r.ctl.maxDistance=dist*2.5;r.ctl.update()};
- if(r.cache[m])return place(r.cache[m]);
- vmsg.textContent='Loading model…';
- fetch(MODELS[m].f).then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{
-  const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
-  const geo=j=>{const q=new Uint16Array(b64(j.pos)),idx=new Uint32Array(b64(j.idx)),pos=new Float32Array(q.length);
-  for(let i=0;i<q.length;i++){const a=i%3;pos[i]=j.min[a]+q[i]*j.scale[a]}
-  let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));
-  g=g.toNonIndexed();g.computeVertexNormals();return g};
-  const g=MODELS[m].multi?j.parts.map(p=>({c:p.c,g:geo(p)})):geo(j);r.cache[m]=g;place(g)}).catch(()=>{if(cur===m)vmsg.textContent='The model could not be loaded.'});
-}
-$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.m));
-$$('#fin button').forEach(b=>b.onclick=()=>{fin=b.dataset.f;$$('#fin button').forEach(x=>x.classList.toggle('on',x===b));if(R3){const F=FIN[fin];R3.mat.metalness=F.metalness;R3.mat.roughness=F.roughness;R3.mat.clearcoat=F.clearcoat;R3.mat.color.setHex(F.color);R3.mat.needsUpdate=true}});
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();show('comb')}},{rootMargin:'400px'}).observe(view);
 }
 </script>
 </body>
