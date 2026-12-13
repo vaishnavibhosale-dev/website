@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import GlassItem from "./GlassItem";
+import { place } from "@/lib/place";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -76,64 +77,65 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={root} className="section">
-      <div className="stage">
-        <h2
-          className="cal gradient-text abs reveal"
-          style={{ left: 153, top: 285.05, transform: "translateY(-50%)", fontSize: 57.118, letterSpacing: 2.2847 }}
-        >
+    <section id="contact" ref={root} className="section contact">
+      <div className="stage contact-stage">
+        <h2 className="c-title cal gradient-text lplace reveal" style={place({ x: 153, y: 256.5 })}>
           CONTACT ME
         </h2>
 
-        <button className="contact-link reveal" style={{ left: 157, top: 360 }} onClick={() => setDialog("email")}>
-          {EMAIL}
-        </button>
-        <button className="contact-link reveal" style={{ left: 157, top: 404 }} onClick={() => setDialog("phone")}>
-          {PHONE_DISPLAY}
-        </button>
-        <p className="contact-link reveal" style={{ left: 157, top: 448 }}>
-          Bombay, Delhi, Bangalore, Pune
-        </p>
+        <div className="c-links">
+          <button className="contact-link lplace reveal" style={place({ x: 157, y: 352.5 })} onClick={() => setDialog("email")}>
+            {EMAIL}
+          </button>
+          <button className="contact-link lplace reveal" style={place({ x: 157, y: 396.5 })} onClick={() => setDialog("phone")}>
+            {PHONE_DISPLAY}
+          </button>
+          <p className="contact-link lplace reveal" style={place({ x: 157, y: 440.5 })}>
+            Bombay, Delhi, Bangalore, Pune
+          </p>
+        </div>
 
-        <p className="abs reveal" style={{ ...bigCopy, left: 157, top: 794 }}>
+        <p className="c-copy c-copy-1 lplace reveal" style={place({ x: 157, y: 774 })}>
           From first sketches to final stitches,
           <br />
           let&apos;s connect.
         </p>
-        <p className="abs reveal" style={{ ...bigCopy, left: 157, top: 1016 }}>
-          Some things are hard to forget.
-          <br />I prefer to make things that way
-        </p>
 
-        <form onSubmit={submit} noValidate aria-label="Contact form">
-          <span className="field-label reveal" style={{ left: 857, top: 259 }}>
+        <form className="c-form" onSubmit={submit} noValidate aria-label="Contact form">
+          <span className="field-label f-group lplace reveal" style={place({ x: 857, y: 251.5 })}>
             Name (required)
           </span>
-          <label className="field-label reveal" htmlFor="first" style={{ left: 857, top: 310 }}>
-            First Name
-          </label>
-          <input id="first" className="field reveal" style={{ left: 857, top: 330, width: 352, height: 30 }} value={form.first} onChange={update("first")} autoComplete="given-name" required />
-          <label className="field-label reveal" htmlFor="last" style={{ left: 1316, top: 310 }}>
-            Last Name
-          </label>
-          <input id="last" className="field reveal" style={{ left: 1316, top: 331, width: 352, height: 30 }} value={form.last} onChange={update("last")} autoComplete="family-name" required />
+          <div className="f-row">
+            <div className="f-cell">
+              <label className="field-label lplace reveal" htmlFor="first" style={place({ x: 857, y: 302.5 })}>
+                First Name
+              </label>
+              <input id="first" className="field lplace reveal" style={place({ x: 857, y: 330, w: 352, h: 30 })} value={form.first} onChange={update("first")} autoComplete="given-name" required />
+            </div>
+            <div className="f-cell">
+              <label className="field-label lplace reveal" htmlFor="last" style={place({ x: 1316, y: 302.5 })}>
+                Last Name
+              </label>
+              <input id="last" className="field lplace reveal" style={place({ x: 1316, y: 331, w: 352, h: 30 })} value={form.last} onChange={update("last")} autoComplete="family-name" required />
+            </div>
+          </div>
 
-          <label className="field-label reveal" htmlFor="email" style={{ left: 857, top: 423 }}>
+          <label className="field-label lplace reveal" htmlFor="email" style={place({ x: 857, y: 415.5 })}>
             Email (required)
           </label>
-          <input id="email" type="email" className="field reveal" style={{ left: 857, top: 448, width: 811, height: 31 }} value={form.email} onChange={update("email")} autoComplete="email" required />
+          <input id="email" type="email" inputMode="email" className="field lplace reveal" style={place({ x: 857, y: 448, w: 811, h: 31 })} value={form.email} onChange={update("email")} autoComplete="email" required />
           {form.email.trim() && !emailOk && (
-            <span className="field-label" style={{ left: 857, top: 496, fontSize: 13, color: "#ccc0a5" }}>
+            <span className="field-label field-error lplace" style={place({ x: 857, y: 490 })}>
               Please enter a valid email address
             </span>
           )}
 
-          <label className="field-label reveal" htmlFor="message" style={{ left: 857, top: 533 }}>
+          <label className="field-label lplace reveal" htmlFor="message" style={place({ x: 857, y: 525.5 })}>
             Message (required)
           </label>
-          <textarea id="message" className="field reveal" style={{ left: 857, top: 556, width: 811, height: 105 }} value={form.message} onChange={update("message")} required />
+          <textarea id="message" className="field lplace reveal" style={place({ x: 857, y: 556, w: 811, h: 105 })} value={form.message} onChange={update("message")} required />
 
-          <div className="abs reveal" style={{ left: 851, top: 749 }}>
+          <div className="c-submit lplace reveal" style={place({ x: 851, y: 749 })}>
             <div className="glass">
               <GlassItem wide type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
                 Let’s connect :D
@@ -142,20 +144,21 @@ export default function Contact() {
           </div>
         </form>
 
-        <h2
-          className="cal gradient-text abs reveal"
-          style={{ right: 1795 - 1644.64, top: 975.5, transform: "translateY(-50%)", fontSize: 59.881, letterSpacing: 2.3952, whiteSpace: "nowrap" }}
-        >
-          VAISHNAVI BHOSALE
-        </h2>
-        <p
-          className="abs reveal"
-          style={{ right: 1795 - 1637, top: 1031, transform: "translateY(-50%)", fontWeight: 900, fontSize: 20, letterSpacing: 0.8 }}
-        >
-          FASHION DESIGNER
+        <p className="c-copy c-copy-2 lplace reveal" style={place({ x: 157, y: 996 })}>
+          Some things are hard to forget.
+          <br />I prefer to make things that way
         </p>
 
-        <p className="abs" style={{ left: 0, right: 0, top: 1150, transform: "translateY(-50%)", textAlign: "center", fontSize: 15, letterSpacing: 0.6, color: "var(--cream)" }}>
+        <div className="c-sign">
+          <h2 className="c-sign-name cal gradient-text lplace reveal" style={place({ r: 150.36, y: 945.6 })}>
+            VAISHNAVI BHOSALE
+          </h2>
+          <p className="c-sign-role lplace reveal" style={place({ r: 158, y: 1021 })}>
+            FASHION DESIGNER
+          </p>
+        </div>
+
+        <p className="c-legal lplace" style={place({ x: 0, r: 0, y: 1142.5 })}>
           © 2026 Vaishnavi Bhosale. All rights reserved.
         </p>
       </div>
@@ -199,7 +202,7 @@ export default function Contact() {
 
       {toast && (
         <div className="toast glass" role="status">
-          <span className="glass-item wide" style={{ width: "auto", padding: "0 28px", fontSize: 17, cursor: "default" }}>
+          <span className="glass-item wide toast-text">
             {toast}
           </span>
         </div>
@@ -207,11 +210,3 @@ export default function Contact() {
     </section>
   );
 }
-
-const bigCopy: React.CSSProperties = {
-  fontSize: 20,
-  letterSpacing: 0.8,
-  lineHeight: 0.99935,
-  transform: "translateY(-50%)",
-  color: "#fff",
-};

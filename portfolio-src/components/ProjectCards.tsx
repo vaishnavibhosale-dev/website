@@ -83,23 +83,35 @@ const CARDS: Card[] = [
 /**
  * Five project cards on the laptop screen. About me is open by default; hovering
  * (or focusing) any other card opens it and collapses the rest. Leaving the row
- * returns to About me.
+ * returns to About me. On touch screens the first tap opens a card and a tap on
+ * the open card follows its link. Wide screens show them side by side, tall
+ * screens stack them.
  */
 export default function ProjectCards() {
   const [active, setActive] = useState("about");
 
   return (
-    <div className="cards" onMouseLeave={() => setActive("about")} data-cards>
+    <div
+      className="cards"
+      onPointerLeave={(e) => e.pointerType === "mouse" && setActive("about")}
+      data-cards
+    >
       {CARDS.map((c) => {
         const open = active === c.id;
         return (
           <a
             key={c.id}
             href={c.href}
-            onClick={(e) => c.href === "#" && e.preventDefault()}
+            onClick={(e) => {
+              // a closed card opens first (touch has no hover); an open one follows its link
+              if (!open) {
+                e.preventDefault();
+                setActive(c.id);
+              } else if (c.href === "#") e.preventDefault();
+            }}
             className={`card ${open ? "open" : ""}`}
             style={{ "--slice": c.slice } as React.CSSProperties}
-            onMouseEnter={() => setActive(c.id)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setActive(c.id)}
             onFocus={() => setActive(c.id)}
             aria-label={`${c.title}${c.href === "#" ? " (project page coming soon)" : ""}`}
             data-card

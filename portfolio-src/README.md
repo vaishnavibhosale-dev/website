@@ -5,7 +5,7 @@ An animated one-page portfolio built from the Figma file "Portfolio Website" (pa
 ## Where this lives
 
 This folder is the source for the home page of vaishnavibhosale.com. GitHub Pages serves the repo root, so the built
-site (`index.html`, `_next/`, `figma/`, `video/`) is committed there next to the project pages (`research.html`, etc.).
+site (`index.html`, `_next/`, `figma/`) is committed there next to the project pages (`research.html`, etc.).
 After a change, run `./deploy.sh` here, then commit and push.
 
 ## Run it
@@ -26,31 +26,23 @@ npm run build && npm start   # production
 
 ## How the page is laid out
 
-The Figma frames are 1795 × 1204. Every section draws a `.stage` in those exact units and scales it with the
-CSS variable `--s` (see `components/StageScale.tsx`), so positions match the design at any window size.
+There are two design canvases. Wide screens (laptops, desktops, landscape tablets and phones) use the Figma
+frames, 1795 × 1204. Tall screens (phones and portrait tablets, anything narrower than 11:10) use a 450 × 920
+canvas laid out for them: the name on two lines, the cards stacked in a slim tablet frame. Each section draws a
+`.stage` in canvas units and scales it with the CSS variable `--s` (see `components/StageScale.tsx`).
+`lib/place.ts` gives an element its position on both canvases.
+
+The contact page uses the Figma layout on wide screens and a normal single column on tall screens and short
+landscape phones, so the form stays easy to fill in.
 
 | File | What it does |
 | --- | --- |
-| `components/Experience.tsx` | Landing page and laptop page as one pinned scene. On load: the name enters letter by letter from the centre and the designer card drops on its lanyard. On scroll: the laptop transition, then the cards. |
+| `components/Experience.tsx` | Landing page and laptop page as one pinned scene. On load: the name enters letter by letter from the centre and the designer card drops on its lanyard. On scroll: the name lifts away, the card is pulled up, the camera pushes into her laptop, which swings round to face you; its screen lights up and the cards arrive. Leaving it, the laptop sinks back as the contact page comes up. |
 | `components/IdCard.tsx` | The hanging designer card |
-| `components/ProjectCards.tsx` | The five cards. About me is open by default; hover any card to open it. Add each project's link in its `href`. |
+| `components/ProjectCards.tsx` | The five cards. About me is open by default; hover any card to open it (on touch, the first tap opens it and the second follows its link). Add each project's link in its `href`. |
 | `components/Nav.tsx`, `GlassItem.tsx` | The sticky glass nav (Home, Work, About, Contact) with the hover pop from the Figma hover state |
 | `components/Contact.tsx` | Contact page and footer: Gmail / mail app / copy for the email, a confirm before calling the phone number, and the form |
 | `components/SmoothScroll.tsx` | Lenis setup and `scrollToTarget()` |
-
-## The laptop transition video
-
-Put the Higgsfield clip at `public/video/laptop-transition.mp4`. If it's there, the scroll scrubs through it; if not,
-the page falls back to a GSAP-only version (zoom into her laptop, then the laptop swings round to face you).
-
-For smooth scrubbing, encode it with a keyframe on every frame:
-
-```bash
-ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf 20 -g 1 -pix_fmt yuv420p -movflags +faststart public/video/laptop-transition.mp4
-```
-
-The clip's first and last frames come from the site itself: open `/?frame=start` and `/?frame=end` at 1920 × 1080
-and screenshot them. Use those as the start and end images when generating the clip.
 
 ## The contact form
 

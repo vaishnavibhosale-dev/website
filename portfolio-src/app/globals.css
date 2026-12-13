@@ -1,9 +1,14 @@
-/* Design canvas from Figma is 1795 x 1204. Every section renders a "stage" in
-   those units and scales it with --s (set by StageScale) so the layout matches
-   the design at any viewport size. */
+/* Two design canvases. Wide screens use the Figma canvas, 1795 x 1204; phones
+   and portrait tablets use a tall 450 x 920 canvas laid out for them. Each
+   section renders a "stage" in canvas units and scales it with --s (set by
+   StageScale) so the layout holds at any screen size. Positions come from
+   lib/place.ts through the .place / .lplace classes below. */
 
 :root {
   --s: 0.8;
+  --ns: 0.8;
+  --cw: 1795;
+  --ch: 1204;
   --cream: #fbf5e5f0;
   --cream-solid: #f9f3e5;
   --glass-bg: #39332c8a;
@@ -40,11 +45,19 @@ button {
   cursor: pointer;
 }
 
+@media (max-aspect-ratio: 11/10) {
+  :root {
+    --cw: 450;
+    --ch: 920;
+  }
+}
+
 .section {
   position: relative;
   width: 100%;
   height: 100vh;
-  min-height: calc(1204px * var(--s));
+  height: 100svh;
+  min-height: calc(var(--ch) * 1px * var(--s));
   overflow: hidden;
   background: #000;
 }
@@ -53,10 +66,57 @@ button {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 1795px;
-  height: 1204px;
+  width: calc(var(--cw) * 1px);
+  height: calc(var(--ch) * 1px);
   transform: translate(-50%, -50%) scale(var(--s));
   transform-origin: 50% 50%;
+}
+
+/* Positions on the wide canvas (--x...) and the tall one (--px...). A side that
+   isn't given stays automatic. */
+.place,
+.lplace {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  right: calc(var(--r) * 1px);
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  scale: var(--k, 1);
+  transform-origin: 0 0;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .place {
+    left: calc(var(--px) * 1px);
+    top: calc(var(--py) * 1px);
+    right: calc(var(--pr) * 1px);
+    width: calc(var(--pw) * 1px);
+    height: calc(var(--ph) * 1px);
+    scale: var(--pk, 1);
+  }
+  .only-land {
+    display: none !important;
+  }
+}
+
+@media not all and (max-aspect-ratio: 11/10) {
+  .only-port {
+    display: none !important;
+  }
+}
+
+/* Words that depend on the pointer: "Click" with a mouse, "Tap" on touch */
+.when-touch {
+  display: none;
+}
+@media (hover: none) {
+  .when-touch {
+    display: inline;
+  }
+  .when-hover {
+    display: none;
+  }
 }
 
 .abs {
@@ -123,8 +183,8 @@ button {
 }
 
 /* Hover state = Figma "Glass navigation / Item, State=Hover", plus a small pop */
-.glass-item:hover,
-.glass-item:focus-visible {
+.glass-item:focus-visible,
+.glass-item.is-hover {
   background: #fffcf433;
   border-color: #fffcf43b;
   color: #fbf5e5;
@@ -137,8 +197,25 @@ button {
   outline: none;
 }
 
+@media (hover: hover) {
+  .glass-item:hover {
+    background: #fffcf433;
+    border-color: #fffcf43b;
+    color: #fbf5e5;
+    text-shadow: 0 1px 2px #00000073;
+    box-shadow:
+      0 5px 4.5px #00000094,
+      inset 0 -2px 3px #00000033,
+      inset 0 1px 2px #fffcf46b;
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+/* On touch the pop happens on press */
 .glass-item:active {
-  transform: translateY(0) scale(0.97);
+  background: #fffcf433;
+  border-color: #fffcf43b;
+  transform: translateY(0) scale(0.96);
 }
 
 .glass-item:disabled,
@@ -156,9 +233,15 @@ button {
   position: fixed;
   z-index: 50;
   left: 50%;
-  top: calc(94px * var(--s));
-  transform: translateX(-50%) scale(var(--s));
+  top: max(calc(94px * var(--s)), 10px);
+  transform: translateX(-50%) scale(var(--ns));
   transform-origin: 50% 0;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .nav {
+    top: calc(12px + env(safe-area-inset-top));
+  }
 }
 
 /* ---------- Project cards ---------- */
@@ -269,8 +352,10 @@ button {
   transition: transform 0.4s var(--ease-pop);
 }
 
-.card:hover .card-dot {
-  transform: rotate(90deg);
+@media (hover: hover) {
+  .card:hover .card-dot {
+    transform: rotate(90deg);
+  }
 }
 
 .card-dot img {
@@ -327,7 +412,6 @@ button {
   letter-spacing: 0.6px;
   color: #fff;
   line-height: 0.99935;
-  transform: translateY(-50%);
 }
 
 .field {
@@ -359,7 +443,6 @@ button {
   letter-spacing: 0.6px;
   color: #fff;
   line-height: 0.99935;
-  transform: translateY(-50%);
   text-align: left;
   transition: color 0.25s ease, letter-spacing 0.25s ease;
 }
@@ -441,11 +524,7 @@ button {
   }
 }
 
-/* ---------- Scene (landing + laptop transition) ---------- */
-
-.scene {
-  perspective: 1800px;
-}
+/* ---------- Scene (landing + laptop page) ---------- */
 
 .hero-bg {
   position: absolute;
@@ -465,6 +544,8 @@ button {
 }
 
 .hero-name {
+  font-size: 340px;
+  letter-spacing: 5px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -472,15 +553,105 @@ button {
   pointer-events: none;
 }
 
+.name-break {
+  display: none;
+}
+
 .hero-char {
   display: inline-block;
   will-change: transform, opacity, filter;
 }
 
-.laptop-layer {
-  transform-origin: 50% 55%;
-  transform-style: preserve-3d;
+.laptop-outro {
+  perspective: 1800px;
+  transform-origin: 50% 40%;
   will-change: transform, opacity;
+}
+
+.laptop-layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+  will-change: transform, opacity;
+}
+
+.screen {
+  border-radius: 20.78px;
+  background: linear-gradient(180deg, #f7f3eef0, #ede8dcf0);
+}
+
+.screen-off {
+  border-radius: 20.78px;
+  background: radial-gradient(120% 90% at 30% 20%, #1c1a17 0%, #070707 70%);
+  pointer-events: none;
+}
+
+.idcard-wrap {
+  width: 622px;
+  height: 1105px;
+}
+
+.hero-woman {
+  transform-origin: 71% 48%;
+  will-change: transform, opacity;
+}
+
+.hero-bg {
+  will-change: transform, opacity;
+}
+
+.hero-pill {
+  scale: max(1, calc(0.55 / var(--s)));
+  transform-origin: 0 100%;
+}
+
+.laptop-hint {
+  pointer-events: none;
+}
+
+/* ---------- Tall canvas: landing ---------- */
+
+@media (max-aspect-ratio: 11/10) {
+  .hero-bg {
+    top: 0;
+  }
+  .hero-bg img {
+    object-position: 24% 50%;
+  }
+  .hero-name {
+    display: block;
+    text-align: center;
+    font-size: 150px;
+    letter-spacing: 2px;
+    line-height: 0.93;
+    height: auto;
+  }
+  .name-break {
+    display: block;
+  }
+  .hero-pill {
+    scale: 0.78;
+  }
+  .laptop-outro {
+    perspective: 900px;
+  }
+  .laptop-hint {
+    translate: -50% 0;
+    scale: 0.62;
+    transform-origin: 50% 0;
+  }
+  .device-bezel {
+    border-radius: 46px;
+    background: linear-gradient(160deg, #2a2826, #0b0b0b 40%, #151412);
+    border: 1.5px solid #3a3733;
+    box-shadow:
+      0 30px 60px #000000c0,
+      inset 0 1px 1px #ffffff26;
+  }
+  .screen,
+  .screen-off {
+    border-radius: 34px;
+  }
 }
 
 .card-caption {
@@ -489,42 +660,250 @@ button {
   height: 188px;
 }
 
-/* Clean frames for the Higgsfield start/end images (?frame=start|end) */
-html[data-frame] .nav,
-html[data-frame] .hero-pill,
-html[data-frame] .laptop-hint,
-html[data-frame="start"] .cards,
-html[data-frame="end"] .cards {
-  display: none;
-}
-html[data-frame="start"] .hero-name,
-html[data-frame="start"] .idcard {
-  display: none;
-}
-html[data-frame^="end"] .hero-bg,
-html[data-frame^="end"] .hero-woman,
-html[data-frame^="end"] .hero-name,
-html[data-frame^="end"] .idcard {
-  display: none;
-}
-html[data-frame^="end"] .laptop-layer {
-  opacity: 1 !important;
+/* ---------- Tall canvas: stacked project cards ---------- */
+
+@media (max-aspect-ratio: 11/10) {
+  .cards {
+    left: 44px;
+    top: 128px;
+    width: 362px;
+    height: auto;
+    flex-direction: column;
+    gap: 10px;
+    transform: none;
+  }
+  .card {
+    flex: 0 0 56px;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    transition: flex-basis 0.7s var(--ease-out);
+  }
+  .card.open {
+    flex-basis: 429px;
+  }
+  /* the photo keeps its Figma crop, scaled to the card's width */
+  .card-media {
+    transform-origin: 0 0;
+    transform: translateY(-150px) scale(0.6231);
+  }
+  .card.open .card-media {
+    transform: translateY(0) scale(0.6231);
+  }
+  .card-collapsed {
+    background: linear-gradient(90deg, #130b01d9 0%, #130b0166 70%, #130b0133 100%);
+  }
+  .card-vertical-label {
+    left: 18px;
+    top: 50%;
+    width: auto;
+    height: auto;
+    transform: translateY(-50%);
+    font-size: 15px;
+    letter-spacing: 0.6px;
+  }
+  .card-dot {
+    left: auto;
+    right: 12px;
+    top: 11px;
+  }
+  .card-expanded {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 18px 18px 18px;
+    background: linear-gradient(180deg, #13090000 45%, #130b01e0 78%);
+  }
+  .card-caption {
+    display: none;
+  }
+  .card-title,
+  .card-body {
+    position: static;
+    width: auto;
+    height: auto;
+    white-space: normal;
+  }
+  .card-title {
+    font-size: 16px;
+  }
+  .card-body {
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+    line-height: 1.35;
+  }
 }
 
-.video-wrap {
-  pointer-events: none;
-  will-change: transform, opacity;
+/* ---------- Contact: tall screens and short landscape phones flow normally ---------- */
+
+.c-title {
+  font-size: 57.118px;
+  letter-spacing: 2.2847px;
+  line-height: 1;
 }
-.video-wrap .video-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.c-copy {
+  font-size: 20px;
+  letter-spacing: 0.8px;
+  line-height: 0.99935;
+  color: #fff;
 }
-.video-shade {
-  position: absolute;
-  background: #000;
-  border-radius: 48px;
-  filter: blur(10px);
+.c-sign-name {
+  font-size: 59.881px;
+  letter-spacing: 2.3952px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.c-sign-role {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.8px;
+  line-height: 1;
+}
+.c-legal {
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.6px;
+  color: var(--cream);
+}
+.field-error {
+  font-size: 13px;
+  color: #ccc0a5;
+}
+.f-row,
+.f-cell,
+.c-links,
+.c-sign {
+  display: contents;
+}
+
+@media (max-aspect-ratio: 11/10), (max-height: 560px) {
+  .contact {
+    height: auto;
+    min-height: 100svh;
+  }
+  .contact-stage {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    max-width: 640px;
+    margin: 0 auto;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: calc(96px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+  }
+  .lplace {
+    position: static;
+    width: auto;
+    height: auto;
+    scale: none;
+  }
+  .contact .field-label,
+  .contact .contact-link,
+  .contact .field {
+    position: static;
+    transform: none;
+  }
+  .c-title {
+    order: 1;
+    font-size: clamp(38px, 11vw, 56px);
+  }
+  .c-links {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: -10px;
+  }
+  .contact .contact-link {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .c-copy-1 {
+    order: 3;
+  }
+  .c-form {
+    order: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .c-copy-2 {
+    order: 6;
+  }
+  .c-sign {
+    order: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .c-legal {
+    order: 7;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .c-copy {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .c-sign-name {
+    font-size: clamp(28px, 8.4vw, 56px);
+  }
+  .c-sign-role {
+    font-size: 15px;
+  }
+  .f-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .f-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .contact .field-label {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .f-group {
+    margin-bottom: 2px;
+  }
+  .contact .field {
+    width: 100%;
+    font-size: 16px;
+    padding: 6px 0 8px;
+    margin-bottom: 12px;
+  }
+  .contact textarea.field {
+    height: 110px;
+  }
+  .c-submit {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- Small-screen dialogs and toasts ---------- */
+
+.dialog {
+  min-width: min(340px, 90vw);
+}
+.toast-text {
+  width: auto;
+  height: auto;
+  min-height: 54px;
+  padding: 12px 28px;
+  font-size: 17px;
+  cursor: default;
+  white-space: normal;
+  text-align: center;
+  max-width: 88vw;
 }

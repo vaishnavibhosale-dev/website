@@ -21,7 +21,7 @@ const IdCard = forwardRef<HTMLDivElement>(function IdCard(_, ref) {
     <div
       ref={ref}
       className="abs idcard"
-      style={{ left: 1239, top: 110, width: 622, height: 1105, transformOrigin: "56.5% -12.67%" }}
+      style={{ left: 0, top: 0, width: 622, height: 1105, transformOrigin: "56.5% -12.67%" }}
       aria-label="Designer card: Vaishnavi, fashion design"
     >
       <img src="/figma/id-card.png" alt="" className="abs" style={{ inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cal_Sans, DM_Sans, Inter } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import { SCALE_SCRIPT } from "@/components/StageScale";
 
 const calSans = Cal_Sans({ variable: "--font-cal", weight: "400", subsets: ["latin"] });
 const dmSans = DM_Sans({
@@ -17,9 +18,15 @@ export const metadata: Metadata = {
     "Portfolio of Vaishnavi Bhosale, a fashion designer with a curious mind and an eye for the unexpected.",
 };
 
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${calSans.variable} ${dmSans.variable} ${inter.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${calSans.variable} ${dmSans.variable} ${inter.variable}`}>
+      <head>
+        <meta name="theme-color" content="#000000" />
+        <script dangerouslySetInnerHTML={{ __html: SCALE_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );
