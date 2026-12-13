@@ -493,19 +493,45 @@ button {
 html[data-frame] .nav,
 html[data-frame] .hero-pill,
 html[data-frame] .laptop-hint,
-html[data-frame] .cards {
+html[data-frame="start"] .cards,
+html[data-frame="end"] .cards {
   display: none;
 }
 html[data-frame="start"] .hero-name,
 html[data-frame="start"] .idcard {
   display: none;
 }
-html[data-frame="end"] .hero-bg,
-html[data-frame="end"] .hero-woman,
-html[data-frame="end"] .hero-name,
-html[data-frame="end"] .idcard {
+html[data-frame^="end"] .hero-bg,
+html[data-frame^="end"] .hero-woman,
+html[data-frame^="end"] .hero-name,
+html[data-frame^="end"] .idcard {
   display: none;
 }
-html[data-frame="end"] .laptop-layer {
+html[data-frame^="end"] .laptop-layer {
   opacity: 1 !important;
+}
+
+.video-wrap {
+  pointer-events: none;
+  will-change: transform, opacity;
+  /* Soft edges so the scaled-down first frames melt into the page behind. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.video-wrap .video-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-shade {
+  position: absolute;
+  background: #000;
+  border-radius: 48px;
+  filter: blur(10px);
 }
