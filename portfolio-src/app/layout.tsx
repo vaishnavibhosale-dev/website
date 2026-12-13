@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import { Cal_Sans, DM_Sans, Inter } from "next/font/google";
+import "lenis/dist/lenis.css";
+import "./globals.css";
+
+const calSans = Cal_Sans({ variable: "--font-cal", weight: "400", subsets: ["latin"] });
+const dmSans = DM_Sans({
+  variable: "--font-dm",
+  weight: ["400", "700", "800", "900"],
+  subsets: ["latin"],
+});
+const inter = Inter({ variable: "--font-inter", weight: ["500"], subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Vaishnavi Bhosale | Fashion Designer",
+  description:
+    "Portfolio of Vaishnavi Bhosale, a fashion designer with a curious mind and an eye for the unexpected.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${calSans.variable} ${dmSans.variable} ${inter.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
