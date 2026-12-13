@@ -13,9 +13,8 @@ gsap.registerPlugin(ScrollTrigger, CustomEase);
 
 /** The Higgsfield clip: landing hero (woman + laptop) -> laptop front view. */
 const TRANSITION_VIDEO = "/video/laptop-transition.mp4";
-// Where the clip's first frame lines up with the live hero (stage px; measured
-// from the name's ink in both, 0.862 scale).
-const VIDEO_FIT = { x: 166.8, y: 154.5, k: 0.862 };
+// Seconds into the clip where its own name and card have gone (just after its cut).
+const VIDEO_START = 1.72;
 const NAME = "VAISHNAVI";
 
 /**
@@ -102,28 +101,23 @@ export default function Experience() {
 
         if (useVideo && video.current) {
           const v = video.current;
-          // The clip opens on this same hero (name, card, her) and ends on the
-          // laptop front view, so it takes over straight away and is scrubbed whole.
-          // Frame 0 is framed wider than the page, so it starts scaled to sit
-          // exactly over the page's name and card, then grows to fill the screen.
-          gsap.set(".video-wrap", { x: VIDEO_FIT.x, y: VIDEO_FIT.y, scale: VIDEO_FIT.k });
-          tl.to(".video-wrap", { opacity: 1, duration: 0.03 }, 0)
-            .to([".hero-name", ".idcard", ".hero-pill", ".hero-woman"], { opacity: 0, duration: 0.03 }, 0)
-            .to(".video-wrap", { x: 0, y: 0, scale: 1, duration: 0.34, ease: "power1.inOut" }, 0.03)
-            .to(".hero-bg", { opacity: 0, duration: 0.3 }, 0.05)
-            .to(".video-shade-late", { opacity: 1, duration: 0.06 }, 0.42);
+          // The clip's own opening (name and card) is framed differently from the
+          // page, so it never overlaps the live hero: the page clears its name and
+          // card itself, dips to black, and the clip comes in from VIDEO_START,
+          // where only she and the room remain.
+          tl.to(".hero-char", { y: -90, opacity: 0, filter: "blur(8px)", stagger: { each: 0.006, from: "edges" }, duration: 0.07 }, 0)
+            .to(".idcard", { y: -1250, rotation: 4, duration: 0.1, ease: "power1.in" }, 0)
+            .to(".hero-pill", { opacity: 0, duration: 0.04 }, 0)
+            .to([".hero-woman", ".hero-bg"], { opacity: 0, duration: 0.05, ease: "power1.in" }, 0.1)
+            .fromTo(".video-wrap", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "power1.out" }, 0.15);
           const proxy = { p: 0 };
-          tl.to(
-            proxy,
-            {
-              p: 1,
-              duration: 0.78,
-              onUpdate: () => {
-                if (v.duration) v.currentTime = Math.min(v.duration - 0.04, proxy.p * v.duration);
-              },
-            },
-            0.04,
-          );
+          const seek = () => {
+            if (!v.duration) return;
+            const t = VIDEO_START + proxy.p * (v.duration - VIDEO_START);
+            v.currentTime = Math.min(v.duration - 0.04, t);
+          };
+          seek();
+          tl.to(proxy, { p: 1, duration: 0.67, onUpdate: seek }, 0.15);
           // Its last frame already shows the cards: swap to the live page.
           tl.fromTo(".laptop-layer", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.82)
             .to(".video-wrap", { opacity: 0, duration: 0.04 }, 0.86)
@@ -218,7 +212,7 @@ export default function Experience() {
           <video ref={video} className="video-layer" muted playsInline preload="auto" />
           <div className="video-shade" style={{ left: 790, top: 62, width: 556, height: 94 }} />
           {/* ...and its garbled "scroll for more" note near the end. */}
-          <div className="video-shade video-shade-late" style={{ left: 140, top: 1030, width: 160, height: 160, opacity: 0 }} />
+          <div className="video-shade" style={{ left: 140, top: 1030, width: 160, height: 160 }} />
         </div>
 
         <div id="work" className="laptop-layer abs" style={{ inset: 0, opacity: 0 }}>

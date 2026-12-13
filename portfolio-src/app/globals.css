@@ -514,13 +514,6 @@ html[data-frame^="end"] .laptop-layer {
 .video-wrap {
   pointer-events: none;
   will-change: transform, opacity;
-  /* Soft edges so the scaled-down first frames melt into the page behind. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  mask-composite: intersect;
 }
 .video-wrap .video-layer {
   position: absolute;
