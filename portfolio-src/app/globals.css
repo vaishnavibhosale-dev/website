@@ -2702,8 +2702,15 @@ button.contact-link:focus-visible {
     width: 300%;
   }
 }
+/* "Back to all work": the nav's glass, item and scale */
+.cos-end .glass {
+  padding: 8px 10px;
+  scale: var(--ns);
+}
 .cos-end .glass-item.wide {
-  width: min(306px, calc(100vw - 2 * var(--gut) - 20px));
+  width: auto;
+  padding: 0 26px;
+  font-size: 20px;
 }
 @media (max-aspect-ratio: 11/10) {
   .hero-toc {
