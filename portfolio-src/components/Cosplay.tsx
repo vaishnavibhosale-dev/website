@@ -194,6 +194,7 @@ export default function Cosplay() {
         const track = sec.querySelector<HTMLElement>(".htrack")!;
         const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
         const isForm = sec.id === "c-form";
+        let still: ReturnType<typeof setTimeout> | undefined;
         gsap.to(track, {
           x: () => -dist(),
           ease: "none",
@@ -207,6 +208,10 @@ export default function Cosplay() {
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               sec.style.setProperty("--p", self.progress.toFixed(4));
+              // hover effects rest while the track slides under the pointer
+              sec.setAttribute("data-moving", "");
+              clearTimeout(still);
+              still = setTimeout(() => sec.removeAttribute("data-moving"), 180);
               if (isForm) setStudy(Math.min(32, 1 + Math.floor(self.progress * 32)));
             },
           },
