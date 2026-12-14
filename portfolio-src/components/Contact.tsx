@@ -84,6 +84,11 @@ export default function Contact() {
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (/activat/i.test(String(data.message))) {
+        // FormSubmit holds messages until the owner clicks the link it emailed.
+        setToast("Almost there: the form is waiting to be activated. Please use my email above for now.");
+        return;
+      }
       if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.statusText);
       setToast(`Thanks ${form.first.trim()}, your message is on its way!`);
       setForm(EMPTY);
