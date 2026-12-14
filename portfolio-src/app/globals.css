@@ -601,9 +601,24 @@ button {
   will-change: transform, opacity;
 }
 
-.hero-pill {
-  scale: max(1, calc(0.55 / var(--s)));
-  transform-origin: 0 100%;
+/* Fixed "Scroll for more" pill: at the Figma spot (80, 1060) of whichever canvas
+   is active, never smaller than 55% so it stays easy to tap. */
+.scroll-pill {
+  --px0: 80;
+  --py0: 1060;
+  position: fixed;
+  z-index: 40;
+  left: calc(50vw + (var(--px0) - var(--cw) / 2) * 1px * var(--s));
+  top: calc(50% + (var(--py0) - var(--ch) / 2) * 1px * var(--s));
+  scale: max(var(--s), 0.55);
+  transform-origin: 0 0;
+}
+@media (max-aspect-ratio: 11/10) {
+  .scroll-pill {
+    --px0: 18;
+    --py0: 872;
+    scale: calc(0.62 * var(--s));
+  }
 }
 
 .laptop-hint {
@@ -630,16 +645,12 @@ button {
   .name-break {
     display: block;
   }
-  .hero-pill {
-    scale: 0.78;
-  }
   .laptop-outro {
     perspective: 900px;
   }
   .laptop-hint {
-    translate: -50% 0;
-    scale: 0.62;
-    transform-origin: 50% 0;
+    scale: 0.6;
+    transform-origin: 0 0;
   }
   .device-bezel {
     border-radius: 46px;
@@ -936,72 +947,49 @@ button {
   padding: 8px 10px;
 }
 
-/* ---------- Beige glass button (Let's connect) ---------- */
+/* ---------- Let's connect: bright cream glass pill (from the reference) ---------- */
 
 .glass-item.beige {
   width: auto;
-  height: 46px;
-  padding: 0 30px;
-  font-size: 17px;
-  border-radius: 23px;
-  color: #2a2116;
-  border: 1px solid #fffcf466;
-  background: linear-gradient(180deg, #efe4cbd9, #d9c8a6c7);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  height: 50px;
+  padding: 0 40px;
+  border-radius: 25px;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #0d0d0d;
+  border: 1px solid #fffcf4;
+  background: linear-gradient(180deg, #fffaee 0%, #fbf5e6 55%, #f3ead6 100%);
   box-shadow:
-    0 6px 14px #00000073,
-    inset 0 1px 2px #ffffffa6,
-    inset 0 -2px 4px #6b552f40;
-  text-shadow: 0 1px 0 #ffffff59;
+    0 9px 16px #00000099,
+    0 0 28px #fbf5e526,
+    inset 0 1px 1px #ffffff,
+    inset 0 -2px 3px #c9b99633;
+  text-shadow: none;
 }
 @media (hover: hover) {
   .glass-item.beige:hover {
-    color: #1d160d;
-    background: linear-gradient(180deg, #f6edd8e6, #e2d2b2d9);
-    border-color: #fffcf48c;
-    text-shadow: 0 1px 0 #ffffff73;
+    color: #000;
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8ec 60%, #f5ecd9 100%);
+    border-color: #fff;
+    box-shadow:
+      0 12px 20px #000000a6,
+      0 0 40px #fbf5e540,
+      inset 0 1px 1px #ffffff,
+      inset 0 -2px 3px #c9b99633;
+    text-shadow: none;
     transform: translateY(-2px) scale(1.06);
   }
 }
 .glass-item.beige:active {
-  background: linear-gradient(180deg, #e7dbc0, #d3c19c);
+  background: #f3ead6;
+  transform: scale(0.97);
 }
 .glass-item.beige:disabled {
-  opacity: 0.5;
-  color: #2a2116;
-  border: 1px solid #fffcf440;
-  background: linear-gradient(180deg, #efe4cb99, #d9c8a68c);
-  box-shadow: inset 0 1px 2px #ffffff66;
+  opacity: 0.86;
+  color: #0d0d0d;
+  border: 1px solid #fffcf4b3;
+  background: #fbf5e6;
+  box-shadow: 0 6px 12px #00000080;
   text-shadow: none;
-}
-
-/* ---------- Laptop page: scroll for more ---------- */
-
-.laptop-scroll {
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  color: #fbf5e5;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.4px;
-  line-height: 1.25;
-  text-align: left;
-}
-.laptop-scroll span {
-  margin-bottom: 26px;
-}
-.laptop-scroll-arrow {
-  animation: nudge 2.2s var(--ease-out) infinite;
-}
-@keyframes nudge {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(8px);
-  }
 }

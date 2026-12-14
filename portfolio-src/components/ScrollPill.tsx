@@ -1,0 +1,50 @@
+"use client";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { GlassPill } from "./GlassItem";
+import { scrollToTarget } from "./SmoothScroll";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * The one "Scroll for more ;)" glass pill. It stays fixed in the bottom-left
+ * corner from the landing page through the laptop page, and fades away as the
+ * contact page arrives. Clicking it moves on to the next page.
+ */
+export default function ScrollPill() {
+  const el = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(el.current, { opacity: 0, y: 20, duration: 0.8, delay: 1.4, ease: "power2.out" });
+      // Hide it once the contact page comes up. Measured after the pinned scene
+      // above (refreshPriority), so the pin's extra scroll length is counted.
+      gsap.to(el.current?.firstElementChild ?? null, {
+        autoAlpha: 0,
+        y: 16,
+        duration: 0.35,
+        ease: "power2.in",
+        scrollTrigger: {
+          trigger: document.getElementById("contact"),
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+          refreshPriority: -1,
+        },
+      });
+    });
+    return () => ctx.revert();
+  }, []);
+
+  const next = () => {
+    const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
+    if (window.scrollY < end - 10) scrollToTarget(end, 2.4);
+    else scrollToTarget("#contact", 1.6);
+  };
+
+  return (
+    <div ref={el} className="scroll-pill">
+      <GlassPill onClick={next}>Scroll for more ;)</GlassPill>
+    </div>
+  );
+}

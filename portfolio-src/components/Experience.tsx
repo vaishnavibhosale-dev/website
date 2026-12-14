@@ -7,7 +7,6 @@ import { CustomEase } from "gsap/CustomEase";
 import IdCard from "./IdCard";
 import ProjectCards from "./ProjectCards";
 import { GlassPill } from "./GlassItem";
-import { scrollToTarget } from "./SmoothScroll";
 import { place } from "@/lib/place";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -100,8 +99,6 @@ export default function Experience() {
         .to(".idcard", { rotation: 0.23, duration: seg(0.66, 0.8), ease: inOut })
         .to(".idcard", { rotation: 0, duration: seg(0.8, 0.95), ease: inOut });
       intro.add(drop, 0).add(swing, 0);
-      // (the pill's inner glass animates in; the scroll scene only touches its wrapper)
-      intro.from(".hero-pill > .glass", { opacity: 0, y: 20, duration: 0.8, ease: "power2.out" }, 1.4);
       if (reduce || introPlayed) intro.progress(1);
       introPlayed = true;
 
@@ -124,8 +121,7 @@ export default function Experience() {
       //    simply fades with the room. The card is pulled up on its lanyard (the
       //    wrapper moves, so it never fights the drop animation on the card itself).
       tl.to(".hero-name", { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.08)
-        .to(".idcard-wrap", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0)
-        .fromTo(".hero-pill", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 0);
+        .to(".idcard-wrap", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0);
 
       // 2. Push into the laptop in her hand. The room dims and drifts out of focus.
       tl.to(".hero-woman", { scale: portrait ? 2.1 : 2.5, duration: 0.4, ease: "power2.in" }, 0.06)
@@ -153,7 +149,6 @@ export default function Experience() {
           0.64,
         )
         .fromTo(".laptop-hint", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.06 }, 0.84)
-        .fromTo(".laptop-scroll", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.06 }, 0.86)
         .to({}, { duration: 0.08 }); // a short hold before the page moves on
 
       // ---------- Laptop page -> contact page ----------
@@ -172,13 +167,6 @@ export default function Experience() {
 
     return () => mm.revert();
   }, []);
-
-  const scrollOn = () => {
-    const y = window.scrollY;
-    const end = Number(root.current?.dataset.pinEnd || 0);
-    if (y < end - 10) scrollToTarget(end, 2.4);
-    else scrollToTarget("#contact", 1.6);
-  };
 
   return (
     <section id="home" ref={root} className="section scene">
@@ -219,36 +207,22 @@ export default function Experience() {
             <img src="/figma/laptop.png" alt="" className="abs only-land" style={{ left: 225, top: 210, width: 1345.38, height: 909 }} />
             <img src="/figma/laptop-line.svg" alt="" className="abs only-land" style={{ left: 356.55, top: 227.33, width: 1081.5, height: 1.58 }} />
             {/* Tall screens: the same screen in a slim tablet frame */}
-            <div className="device-bezel place only-port" style={place({}, { x: 16, y: 98, w: 418, h: 792 })} />
+            <div className="device-bezel place only-port" style={place({}, { x: 16, y: 98, w: 418, h: 768 })} />
 
-            <div className="screen place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 768 })} />
+            <div className="screen place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 744 })} />
             <ProjectCards />
-            <div className="screen-off place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 768 })} />
+            <div className="screen-off place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 744 })} />
 
-            <div className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 225, y: 900 })}>
+            <div className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 240, y: 878 })}>
               <GlassPill tabIndex={-1} style={{ cursor: "default" }}>
                 <span className="when-hover">Click to open any project&lt;3</span>
                 <span className="when-touch">Tap to open any project&lt;3</span>
               </GlassPill>
             </div>
 
-            {/* Figma laptop page: "Scroll for more" with a down arrow, bottom left */}
-            <button className="laptop-scroll place only-land" style={place({ x: 56, y: 1040 })} onClick={() => scrollToTarget("#contact", 1.6)}>
-              <svg className="laptop-scroll-arrow" width="16" height="122" viewBox="0 0 16 122" aria-hidden>
-                <path d="M8 1v118M2 112.5 8 119l6-6.5" fill="none" stroke="#fbf5e5" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span>
-                Scroll for
-                <br />
-                more
-              </span>
-            </button>
           </div>
         </div>
 
-        <div className="hero-pill place" style={place({ x: 80, y: 1060 }, { x: 18, y: 858 })}>
-          <GlassPill onClick={scrollOn}>Scroll for more ;)</GlassPill>
-        </div>
       </div>
     </section>
   );
