@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 npm run build
 cd out
-cp -r index.html index.txt __next.__PAGE__.txt __next._tree.txt _next figma favicon.ico ../..
+cp -r index.html index.txt __next.__PAGE__.txt __next._tree.txt about.html about.txt _next figma favicon.ico ../..
+# out/about/ is left out on purpose: a folder named "about" next to about.html
+# could make GitHub Pages answer /about with the empty folder instead of the page.
 cd ..
 echo "Built. Review with git status from the repo root, then commit and push."

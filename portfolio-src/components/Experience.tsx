@@ -7,6 +7,7 @@ import { CustomEase } from "gsap/CustomEase";
 import IdCard from "./IdCard";
 import ProjectCards from "./ProjectCards";
 import { GlassPill } from "./GlassItem";
+import { takeGoto } from "./Nav";
 import { place } from "@/lib/place";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
@@ -172,6 +173,7 @@ export default function Experience() {
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
     document.fonts?.ready.then(refresh);
+    takeGoto(); // arriving from another page's Work or Contact link
 
     return () => {
       window.removeEventListener("load", refresh);

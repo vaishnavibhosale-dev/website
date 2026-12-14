@@ -1093,3 +1093,250 @@ button.contact-link:focus-visible {
   height: 1px;
   opacity: 0;
 }
+
+/* ---------- About me page ---------- */
+
+.about .about-photo {
+  overflow: hidden;
+  /* melt the camera screen's dark edges into the page */
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 62%, transparent 100%);
+  z-index: 10;
+}
+.about .about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about .orbit {
+  z-index: 15;
+  pointer-events: none;
+}
+
+.orbit-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.about-card {
+  width: 358px;
+  border-radius: 29px;
+  border: 1px solid #d6e0ff36;
+  background: #1d1e23e6;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 5px 13px #1f26301f,
+    0 24px 48px -18px #000000b3;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
+  color: #dbdce6;
+  text-align: center;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .about-card:hover {
+    border-color: #d6e0ff66;
+    box-shadow:
+      0 5px 13px #1f26301f,
+      0 30px 60px -16px #000000d9,
+      inset 0 1px 2px #fffcf42e;
+  }
+}
+.about-card h2 {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #f9f9fc;
+  letter-spacing: 0;
+}
+
+.about-card.intro {
+  padding: 22px 12px 32px;
+}
+.about-card.intro p {
+  margin: 8px 7px 14px;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.125px;
+  text-align: left;
+}
+.about-cta {
+  width: 100%;
+  height: 44px;
+  border-radius: 22px;
+  background: #fbf5e5a6;
+  color: #000;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 3px 4px 4px #00000040;
+  transition:
+    transform 0.45s var(--ease-pop),
+    background-color 0.3s ease;
+}
+@media (hover: hover) {
+  .about-cta:hover {
+    background: #fbf5e5e6;
+    transform: translateY(-2px) scale(1.03);
+  }
+}
+.about-cta:focus-visible {
+  outline: 2px solid #fbf5e5;
+  outline-offset: 3px;
+}
+
+.about-card.skills {
+  width: 246px;
+  padding: 14px 9px 9px;
+}
+.about-card.skills ul {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-card.skills li {
+  height: 33px;
+  border-radius: 16.5px;
+  background: #e4ebff1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: #dbdce6;
+  transition: background-color 0.25s ease;
+}
+.about-card.skills li.hot {
+  color: #ff919a;
+}
+@media (hover: hover) {
+  .about-card.skills li:hover {
+    background: #e4ebff33;
+  }
+}
+.about-card.skills h2 {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.about-card.job {
+  height: 191px;
+  padding: 21px 18px;
+}
+.about-card.job p {
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.125px;
+}
+.about-card.job .job-place {
+  margin: 8px 0 19px;
+  color: #f9f9fc;
+}
+
+.about-name {
+  z-index: 20;
+  letter-spacing: 1px;
+  color: #fff;
+}
+.about-name .n1 {
+  font-size: 25px;
+  line-height: 44px;
+}
+.about-name .n2 {
+  font-size: 20px;
+  line-height: 44px;
+  letter-spacing: 0.8px;
+}
+.about-tools {
+  z-index: 20;
+}
+.about-copy {
+  z-index: 20;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.6px;
+  color: var(--cream);
+  opacity: var(--end, 0);
+}
+.about-pill .glass {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.about-pill[data-done] .glass {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .scroll-pill.about-pill {
+    --px0: 240;
+    --py0: 793;
+    scale: calc(0.55 * var(--s));
+  }
+  .about-name .n1 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .about-name .n2 {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .about-copy {
+    font-size: 11px;
+  }
+}
+
+/* Tall screens: narrower cards with slightly smaller type, so two cards and the
+   photo fit and the text stays readable */
+@media (max-aspect-ratio: 11/10) {
+  .about-card {
+    width: 290px;
+    border-radius: 24px;
+  }
+  .about-card.intro {
+    padding: 18px 10px 18px;
+  }
+  .about-card.intro p {
+    font-size: 13px;
+    line-height: 17px;
+    margin: 6px 6px 12px;
+  }
+  .about-cta {
+    height: 40px;
+    font-size: 14px;
+  }
+  .about-card.skills {
+    width: 220px;
+    padding: 12px 8px 8px;
+  }
+  .about-card.skills ul {
+    margin-top: 8px;
+    gap: 4px;
+  }
+  .about-card.skills li {
+    height: 28px;
+    font-size: 11px;
+  }
+  .about-card.job {
+    height: 160px;
+    padding: 18px 14px;
+  }
+  .about-card.job p {
+    font-size: 13px;
+    line-height: 17px;
+  }
+  .about-card.job .job-place {
+    margin: 6px 0 14px;
+  }
+}

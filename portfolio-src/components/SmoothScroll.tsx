@@ -10,9 +10,9 @@ let instance: Lenis | null = null;
 
 /** Smooth-scroll to a y position or a selector; falls back to native scrolling. */
 export function scrollToTarget(target: number | string, duration = 1.8) {
-  if (instance) return instance.scrollTo(target, { duration });
+  if (instance) return instance.scrollTo(target, duration > 0 ? { duration } : { immediate: true, force: true });
   const top = typeof target === "number" ? target : document.querySelector<HTMLElement>(target)?.offsetTop ?? 0;
-  window.scrollTo({ top, behavior: "smooth" });
+  window.scrollTo({ top, behavior: duration > 0 ? "smooth" : "auto" });
 }
 
 /** Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync. */

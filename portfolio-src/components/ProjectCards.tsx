@@ -28,7 +28,7 @@ const CARDS: Card[] = [
     imgStyle: { left: 0, top: "-12.72%", width: "100%", height: "112.79%" },
     slice: 224,
     dot: { circle: "/figma/circle-about.svg", plus: "/figma/plus-about.svg" },
-    href: "#",
+    href: "/about",
   },
   {
     id: "casa",
