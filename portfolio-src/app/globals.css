@@ -246,10 +246,11 @@ button {
 
 /* ---------- Project cards ---------- */
 
+/* centred in the screen: 898.25 - 912.1/2, 596.3 - 530.3/2 */
 .cards {
   position: absolute;
-  left: 422.8px;
-  top: 337.76px;
+  left: 442.2px;
+  top: 331.2px;
   display: flex;
   gap: 19px;
   height: 689px;
@@ -771,6 +772,23 @@ button {
   font-size: 13px;
   color: #ccc0a5;
 }
+/* Wide screens: the Figma layout scaled to the full width (the page grows taller
+   rather than leaving bands at the sides). */
+.contact {
+  height: auto;
+  min-height: 0;
+}
+.contact-stage {
+  top: 0;
+  transform: translateX(-50%) scale(var(--cs, var(--s)));
+  transform-origin: 50% 0;
+}
+.contact::before {
+  content: "";
+  display: block;
+  height: calc(1204px * var(--cs, var(--s)));
+}
+
 .f-row,
 .f-cell,
 .c-links,
@@ -782,6 +800,9 @@ button {
   .contact {
     height: auto;
     min-height: 100svh;
+  }
+  .contact::before {
+    display: none;
   }
   .contact-stage {
     position: relative;

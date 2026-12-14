@@ -14,20 +14,27 @@ gsap.registerPlugin(ScrollTrigger, CustomEase);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const NAME = "VAISHNAVI";
+// The cream screen, centred in the laptop lid (lid: x 336-1460.5, y 227 to the chin at 952).
+const SCREEN = { x: 353.5, y: 254.6, w: 1089.5, h: 683.4 };
 const PORTRAIT = "(max-aspect-ratio: 11/10)";
+// The entrance plays once per page load, not again when the layout switches.
+let introPlayed = false;
 
 /**
  * Per layout numbers for the scroll scene, in canvas px.
  * `drop`: how far above its spot the designer card starts (it must begin off screen).
+ * `pull`: how far the card is pulled up on scroll.
  * `from`: where the laptop page starts, sitting over the laptop in her hand.
  */
 const SCENE = {
   land: {
     drop: -1050,
+    pull: -1300,
     from: { x: 113, y: 195, scale: 0.29, rotationX: 38, rotationY: -42, rotationZ: 7 },
   },
   port: {
     drop: -2900,
+    pull: -800,
     from: { x: 75, y: 150, scale: 0.36, rotationX: 18, rotationY: -26, rotationZ: 6 },
   },
 };
@@ -94,7 +101,8 @@ export default function Experience() {
         .to(".idcard", { rotation: 0, duration: seg(0.8, 0.95), ease: inOut });
       intro.add(drop, 0).add(swing, 0);
       intro.from(".hero-pill", { opacity: 0, y: 20, duration: 0.8, ease: "power2.out" }, 1.4);
-      if (reduce) intro.progress(1);
+      if (reduce || introPlayed) intro.progress(1);
+      introPlayed = true;
 
       // ---------- Scroll: landing -> laptop page ----------
       const tl = gsap.timeline({
@@ -105,17 +113,17 @@ export default function Experience() {
           end: portrait ? "+=260%" : "+=300%",
           pin: true,
           scrub: 0.7,
-          // a reload part way down must not replay the intro over the scene
-          onUpdate: (self) => self.progress > 0.01 && intro.progress(1),
           onRefresh: (self) => {
             if (root.current) root.current.dataset.pinEnd = String(Math.round(self.end));
           },
         },
       });
 
-      // 1. Clear the stage: the name lifts away, the card is pulled up on its lanyard.
-      tl.to(".hero-char", { y: -110, opacity: 0, filter: "blur(10px)", stagger: { each: 0.008, from: "edges" }, duration: 0.09 }, 0)
-        .to(".idcard", { y: cfg.drop * 1.15, rotation: 5, duration: 0.13, ease: "power2.in" }, 0)
+      // 1. Clear the stage. The name only animates on load: here it stays put and
+      //    simply fades with the room. The card is pulled up on its lanyard (the
+      //    wrapper moves, so it never fights the drop animation on the card itself).
+      tl.to(".hero-name", { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.08)
+        .to(".idcard-wrap", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0)
         .to(".hero-pill", { opacity: 0, y: 20, duration: 0.05 }, 0);
 
       // 2. Push into the laptop in her hand. The room dims and drifts out of focus.
@@ -211,11 +219,11 @@ export default function Experience() {
             {/* Tall screens: the same screen in a slim tablet frame */}
             <div className="device-bezel place only-port" style={place({}, { x: 16, y: 98, w: 418, h: 792 })} />
 
-            <div className="screen place" style={place({ x: 353.53, y: 254.64, w: 1036.73, h: 694.23 }, { x: 28, y: 110, w: 394, h: 768 })} />
+            <div className="screen place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 768 })} />
             <ProjectCards />
-            <div className="screen-off place" style={place({ x: 353.53, y: 254.64, w: 1036.73, h: 694.23 }, { x: 28, y: 110, w: 394, h: 768 })} />
+            <div className="screen-off place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 768 })} />
 
-            <div className="laptop-hint place" style={place({ x: 1351, y: 366 }, { x: 225, y: 900 })}>
+            <div className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 225, y: 900 })}>
               <GlassPill tabIndex={-1} style={{ cursor: "default" }}>
                 <span className="when-hover">Click to open any project&lt;3</span>
                 <span className="when-touch">Tap to open any project&lt;3</span>
