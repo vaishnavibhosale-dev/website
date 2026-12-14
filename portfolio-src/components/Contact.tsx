@@ -79,86 +79,86 @@ export default function Contact() {
   return (
     <section id="contact" ref={root} className="section contact">
       <div className="stage contact-stage">
-        <h2 className="c-title cal gradient-text lplace reveal" style={place({ x: 153, y: 256.5 })}>
-          CONTACT ME
-        </h2>
-
-        <div className="c-links">
-          <button className="contact-link lplace reveal" style={place({ x: 157, y: 352.5 })} onClick={() => setDialog("email")}>
-            {EMAIL}
-          </button>
-          <button className="contact-link lplace reveal" style={place({ x: 157, y: 396.5 })} onClick={() => setDialog("phone")}>
-            {PHONE_DISPLAY}
-          </button>
-          <p className="contact-link lplace reveal" style={place({ x: 157, y: 440.5 })}>
-            Bombay, Delhi, Bangalore, Pune
-          </p>
-        </div>
-
-        <p className="c-copy c-copy-1 lplace reveal" style={place({ x: 157, y: 774 })}>
-          From first sketches to final stitches,
-          <br />
-          let&apos;s connect.
-        </p>
-
-        <form className="c-form" onSubmit={submit} noValidate aria-label="Contact form">
-          <span className="field-label f-group lplace reveal" style={place({ x: 857, y: 251.5 })}>
-            Name (required)
-          </span>
-          <div className="f-row">
-            <div className="f-cell">
-              <label className="field-label lplace reveal" htmlFor="first" style={place({ x: 857, y: 302.5 })}>
-                First Name
-              </label>
-              <input id="first" className="field lplace reveal" style={place({ x: 857, y: 330, w: 352, h: 30 })} value={form.first} onChange={update("first")} autoComplete="given-name" required />
-            </div>
-            <div className="f-cell">
-              <label className="field-label lplace reveal" htmlFor="last" style={place({ x: 1316, y: 302.5 })}>
-                Last Name
-              </label>
-              <input id="last" className="field lplace reveal" style={place({ x: 1316, y: 331, w: 352, h: 30 })} value={form.last} onChange={update("last")} autoComplete="family-name" required />
-            </div>
-          </div>
-
-          <label className="field-label lplace reveal" htmlFor="email" style={place({ x: 857, y: 415.5 })}>
-            Email (required)
-          </label>
-          <input id="email" type="email" inputMode="email" className="field lplace reveal" style={place({ x: 857, y: 448, w: 811, h: 31 })} value={form.email} onChange={update("email")} autoComplete="email" required />
-          {form.email.trim() && !emailOk && (
-            <span className="field-label field-error lplace" style={place({ x: 857, y: 490 })}>
-              Please enter a valid email address
-            </span>
-          )}
-
-          <label className="field-label lplace reveal" htmlFor="message" style={place({ x: 857, y: 525.5 })}>
-            Message (required)
-          </label>
-          <textarea id="message" className="field lplace reveal" style={place({ x: 857, y: 556, w: 811, h: 105 })} value={form.message} onChange={update("message")} required />
-
-          <div className="c-submit lplace reveal" style={place({ x: 851, y: 749 })}>
-            <EyeButton type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
-              Let’s connect :D
-            </EyeButton>
-          </div>
-        </form>
-
-        <p className="c-copy c-copy-2 lplace reveal" style={place({ x: 157, y: 996 })}>
-          Some things are hard to forget.
-          <br />I prefer to make things that way
-        </p>
-
-        <div className="c-sign">
-          <h2 className="c-sign-name cal gradient-text lplace reveal" style={place({ r: 150.36, y: 945.6 })}>
-            VAISHNAVI BHOSALE
+        {/* Top: the black band */}
+        <div className="c-top">
+          <h2 className="c-title cal gradient-text lplace reveal" style={place({ x: 153, y: 256.5 })}>
+            CONTACT ME
           </h2>
-          <p className="c-sign-role lplace reveal" style={place({ r: 158, y: 1021 })}>
-            FASHION DESIGNER
+
+          <div className="c-links">
+            <button className="contact-link lplace reveal" style={place({ x: 157, y: 352.5 })} onClick={() => setDialog("email")}>
+              {EMAIL}
+            </button>
+            <button className="contact-link lplace reveal" style={place({ x: 157, y: 396.5 })} onClick={() => setDialog("phone")}>
+              {PHONE_DISPLAY}
+            </button>
+            <p className="contact-link lplace reveal" style={place({ x: 157, y: 440.5 })}>
+              Bombay, Delhi, Bangalore, Pune
+            </p>
+          </div>
+
+          <p className="c-copy lplace reveal" style={place({ r: 93, y: 436 })}>
+            From first sketches to final stitches,
+            <br />
+            let&apos;s connect.
           </p>
         </div>
 
-        <p className="c-legal lplace" style={place({ x: 0, r: 0, y: 1142.5 })}>
-          © 2026 Vaishnavi Bhosale. All rights reserved.
-        </p>
+        {/* Bottom: the cream band */}
+        <div className="c-bottom">
+          <form className="c-form" onSubmit={submit} noValidate aria-label="Contact form">
+            <span className="field-label f-group lplace reveal" style={place({ x: 153, y: 612.5 })}>
+              Name (required)
+            </span>
+            <div className="f-row">
+              <div className="f-cell">
+                <label className="field-label lplace reveal" htmlFor="first" style={place({ x: 153, y: 663.5 })}>
+                  First Name
+                </label>
+                <input id="first" className="field lplace reveal" style={place({ x: 153, y: 689, w: 352, h: 31 })} value={form.first} onChange={update("first")} autoComplete="given-name" required />
+              </div>
+              <div className="f-cell">
+                <label className="field-label lplace reveal" htmlFor="last" style={place({ x: 612, y: 663.5 })}>
+                  Last Name
+                </label>
+                <input id="last" className="field lplace reveal" style={place({ x: 612, y: 690, w: 352, h: 31 })} value={form.last} onChange={update("last")} autoComplete="family-name" required />
+              </div>
+            </div>
+
+            <label className="field-label lplace reveal" htmlFor="email" style={place({ x: 153, y: 776.5 })}>
+              Email (required)
+            </label>
+            <input id="email" type="email" inputMode="email" className="field lplace reveal" style={place({ x: 153, y: 807, w: 811, h: 31 })} value={form.email} onChange={update("email")} autoComplete="email" required />
+            {form.email.trim() && !emailOk && (
+              <span className="field-label field-error lplace" style={place({ x: 153, y: 850 })}>
+                Please enter a valid email address
+              </span>
+            )}
+
+            <label className="field-label lplace reveal" htmlFor="message" style={place({ x: 153, y: 886.5 })}>
+              Message (required)
+            </label>
+            <textarea id="message" className="field lplace reveal" style={place({ x: 153, y: 916, w: 811, h: 104 })} value={form.message} onChange={update("message")} required />
+
+            <div className="c-submit lplace reveal" style={place({ r: 831, y: 1066 })}>
+              <EyeButton type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
+                Let’s connect :D
+              </EyeButton>
+            </div>
+          </form>
+
+          <div className="c-sign">
+            <h2 className="c-sign-name cal lplace reveal" style={place({ r: 86, y: 990 })}>
+              VAISHNAVI BHOSALE
+            </h2>
+            <p className="c-sign-role lplace reveal" style={place({ r: 93, y: 1064 })}>
+              FASHION DESIGNER
+            </p>
+            <p className="c-legal lplace" style={place({ r: 69, y: 1140 })}>
+              © 2026 Vaishnavi Bhosale. All rights reserved.
+            </p>
+          </div>
+        </div>
       </div>
 
       {dialog && (

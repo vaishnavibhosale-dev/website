@@ -748,8 +748,12 @@ button {
   }
 }
 
-/* ---------- Contact: tall screens and short landscape phones flow normally ---------- */
+/* ---------- Contact: black band on top, cream band below ---------- */
 
+.contact {
+  --paper: #ebe5d6;
+  --ink: #0d0d0d;
+}
 .c-title {
   font-size: 57.118px;
   letter-spacing: 2.2847px;
@@ -758,36 +762,53 @@ button {
 .c-copy {
   font-size: 20px;
   letter-spacing: 0.8px;
-  line-height: 0.99935;
+  line-height: 1.3;
   color: #fff;
+  text-align: right;
+  white-space: nowrap;
+}
+.c-bottom .field-label {
+  color: var(--ink);
+}
+.c-bottom .field {
+  color: var(--ink);
+  border-bottom-color: #0d0d0d8c;
+}
+.c-bottom .field:focus {
+  border-bottom-color: var(--ink);
 }
 .c-sign-name {
   font-size: 59.881px;
-  letter-spacing: 2.3952px;
+  letter-spacing: 1.2px;
   line-height: 1;
   white-space: nowrap;
+  color: var(--ink);
 }
 .c-sign-role {
-  font-weight: 900;
+  font-weight: 800;
   font-size: 20px;
   letter-spacing: 0.8px;
   line-height: 1;
+  color: var(--ink);
+  text-align: right;
 }
 .c-legal {
-  text-align: center;
   font-size: 15px;
   letter-spacing: 0.6px;
-  color: var(--cream);
+  color: var(--ink);
+  white-space: nowrap;
 }
 .field-error {
   font-size: 13px;
-  color: #ccc0a5;
+  color: #8a3b1e;
 }
-/* Wide screens: the Figma layout scaled to the full width (the page grows taller
-   rather than leaving bands at the sides). */
+
+/* Wide screens: the Figma layout scaled to the full width; the page grows
+   taller rather than leaving bands at the sides. */
 .contact {
   height: auto;
   min-height: 0;
+  background: linear-gradient(#000 0 calc(528px * var(--cs, var(--s))), var(--paper) 0);
 }
 .contact-stage {
   top: 0;
@@ -800,6 +821,8 @@ button {
   height: calc(1204px * var(--cs, var(--s)));
 }
 
+.c-top,
+.c-bottom,
 .f-row,
 .f-cell,
 .c-links,
@@ -807,10 +830,12 @@ button {
   display: contents;
 }
 
+/* Tall screens and short landscape phones: the same two bands, stacked. */
 @media (max-aspect-ratio: 11/10), (max-height: 560px) {
   .contact {
     height: auto;
     min-height: 100svh;
+    background: var(--paper);
   }
   .contact::before {
     display: none;
@@ -821,13 +846,27 @@ button {
     top: auto;
     width: auto;
     height: auto;
-    max-width: 640px;
-    margin: 0 auto;
+    min-height: 100svh;
     transform: none;
     display: flex;
     flex-direction: column;
+  }
+  .c-top,
+  .c-bottom {
+    display: flex;
+    flex-direction: column;
     gap: 28px;
-    padding: calc(96px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+    padding-inline: max(24px, calc((100% - 640px) / 2));
+  }
+  .c-top {
+    background: #000;
+    padding-top: calc(96px + env(safe-area-inset-top));
+    padding-bottom: 40px;
+  }
+  .c-bottom {
+    flex: 1;
+    padding-top: 40px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
   }
   .lplace {
     position: static;
@@ -842,11 +881,9 @@ button {
     transform: none;
   }
   .c-title {
-    order: 1;
     font-size: clamp(38px, 11vw, 56px);
   }
   .c-links {
-    order: 2;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -857,40 +894,33 @@ button {
     font-size: 16px;
     line-height: 1.3;
   }
-  .c-copy-1 {
-    order: 3;
+  .c-copy {
+    align-self: flex-end;
+    font-size: 17px;
   }
   .c-form {
-    order: 4;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .c-copy-2 {
-    order: 6;
-  }
   .c-sign {
-    order: 5;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 10px;
-    margin-top: 12px;
-  }
-  .c-legal {
-    order: 7;
-    margin-top: 8px;
-    font-size: 13px;
-  }
-  .c-copy {
-    font-size: 18px;
-    line-height: 1.3;
+    margin-top: 24px;
   }
   .c-sign-name {
     font-size: clamp(28px, 8.4vw, 56px);
   }
   .c-sign-role {
     font-size: 15px;
+  }
+  .c-legal {
+    margin-top: 18px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: right;
   }
   .f-row {
     display: grid;
@@ -919,6 +949,7 @@ button {
     height: 110px;
   }
   .c-submit {
+    align-self: flex-end;
     margin-top: 10px;
   }
 }
@@ -947,31 +978,31 @@ button {
   padding: 8px 10px;
 }
 
-/* ---------- Let's connect: the Eye Follow Button, in cream ---------- */
+/* ---------- Let's connect: the Eye Follow Button, black on the cream band ---------- */
 
 .eye-button {
   display: inline-flex;
   align-items: center;
   gap: 20px;
-  padding: 6px 6px 6px 22px;
-  border-radius: 30px;
-  background: linear-gradient(180deg, #fffaee 0%, #fbf5e6 60%, #f3ead6 100%);
-  border: 1px solid #fffcf4;
-  color: #0d0d0d;
+  padding: 6px 6px 6px 26px;
+  border-radius: 34px;
+  background: #0a0a0a;
+  border: 3px solid #000;
+  outline: 1px solid #ffffff14;
+  outline-offset: -6px;
+  color: #fbf5e6;
   font-family: var(--font-dm), sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.01em;
   line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
   box-shadow:
-    0.4px 0.4px 0.56px -0.31px #00000012,
     1.2px 1.2px 1.7px -0.63px #00000014,
     3.2px 3.2px 4.5px -0.94px #0000001a,
-    10px 10px 14px -1.25px #00000030,
-    0 8px 22px #00000080,
-    inset 0 1px 1px #fff;
+    0 12px 22px -4px #00000080,
+    inset 0 1px 0 #ffffff1f;
   transition:
     transform 0.4s var(--ease-pop),
     box-shadow 0.3s ease,
@@ -981,22 +1012,21 @@ button {
   .eye-button:not(:disabled):hover {
     transform: translateY(-2px) scale(1.05);
     box-shadow:
-      10px 10px 14px -1.25px #00000030,
-      0 12px 26px #00000099,
-      0 0 36px #fbf5e533,
-      inset 0 1px 1px #fff;
+      3.2px 3.2px 4.5px -0.94px #0000001a,
+      0 18px 28px -6px #00000099,
+      inset 0 1px 0 #ffffff26;
   }
 }
 .eye-button:not(:disabled):active {
   transform: scale(0.97);
 }
 .eye-button:focus-visible {
-  outline: 2px solid #fbf5e5;
+  outline: 2px solid #0d0d0d;
   outline-offset: 3px;
 }
 .eye-button:disabled {
   cursor: not-allowed;
-  opacity: 0.86;
+  opacity: 0.9;
 }
 .eye-pair {
   display: flex;
@@ -1009,12 +1039,12 @@ button {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #0d0d0d;
+  background: #fbf5e6;
   overflow: hidden;
 }
 .pupil {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #fbf5e6;
+  background: #0d0d0d;
 }
