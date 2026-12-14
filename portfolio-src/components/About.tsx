@@ -71,14 +71,15 @@ export default function About() {
       const s = portrait ? SPOTS.port : SPOTS.land;
       el.style.setProperty("--fit", "1");
       const nav = document.querySelector(".nav")?.getBoundingClientRect();
-      const low = el.querySelector(portrait ? ".about-name" : ".about-tools")?.getBoundingClientRect();
-      const top = (nav?.bottom ?? 0) + 12;
-      const bottom = (low?.top ?? H) - 12;
+      // on phones the name steps aside while cards show, so they may use its space
+      const low = el.querySelector(".about-tools")?.getBoundingClientRect();
+      const top = (nav?.bottom ?? 0) + (portrait ? 18 : 12);
+      const bottom = (low?.top ?? H) - (portrait ? 22 : 12);
       const tall = (side: number) => Math.max(...cards.filter((_, i) => i % 2 === side).map((c) => c.offsetHeight));
       const hA = tall(0);
       const hB = tall(1);
       // only if the cards could not fit, set their type a little smaller (never scaled)
-      const raw = portrait ? (bottom - top - 12) / (hA + hB) : (bottom - top) / Math.max(hA, hB);
+      const raw = portrait ? (bottom - top - 18) / (hA + hB) : (bottom - top) / Math.max(hA, hB);
       const fit = Number.isFinite(raw) && raw > 0 ? Math.min(1, Math.max(0.6, raw)) : 1;
       el.style.setProperty("--fit", fit.toFixed(3));
       const ay = portrait ? top + (hA * fit) / 2 : Math.max(s.ay * H, top + (hA * fit) / 2);

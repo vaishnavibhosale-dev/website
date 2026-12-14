@@ -1453,3 +1453,30 @@ button.contact-link:focus-visible {
     scale: 0.96;
   }
 }
+
+/* Phones: give the bottom room to breathe. The name shows with the photo, then
+   steps aside while the cards are in; the tools bar and the pill keep a clear gap. */
+@media (max-aspect-ratio: 11/10) {
+  .about-name p {
+    transition:
+      opacity 0.45s ease,
+      translate 0.45s ease;
+  }
+  .about[data-cards] .about-name p {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  .about-tools {
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 18px);
+  }
+  .about-name {
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 36px + 72px * var(--ns));
+  }
+  .about-card.job {
+    min-height: 0;
+    padding: 1.2em 1.2em 1.3em;
+  }
+  .about-card.job .job-place {
+    margin: 0.4em 0 0.9em;
+  }
+}
