@@ -4,6 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 npm run build
 cd out
-rm -rf ../../_next && cp -r index.html index.txt __next.__PAGE__.txt __next._tree.txt _next figma favicon.ico ../..
+cp -r index.html index.txt __next.__PAGE__.txt __next._tree.txt _next figma favicon.ico ../..
 cd ..
 echo "Built. Review with git status from the repo root, then commit and push."

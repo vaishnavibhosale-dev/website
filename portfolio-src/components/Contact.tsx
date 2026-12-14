@@ -82,7 +82,7 @@ export default function Contact() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || res.statusText);
-      setToast(`Thanks ${form.first.trim()}, your message is on its way!`);
+      setToast(`Thanks ${form.first.trim()} ${form.last.trim()} ;)`);
       setForm(EMPTY);
     } catch {
       setToast("That didn’t go through. Try again, or tap my email above.");
