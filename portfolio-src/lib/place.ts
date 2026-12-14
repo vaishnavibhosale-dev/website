@@ -8,9 +8,15 @@ export type Box = { x?: number; y?: number; r?: number; w?: number; h?: number; 
  * tall (450 x 920) canvas used on phones and portrait tablets. Goes with the
  * `.place` / `.lplace` classes in globals.css, which read these variables.
  */
+const KEYS = ["x", "y", "r", "w", "h", "k"] as const;
+
 export function place(land: Box, port: Box = {}, extra: CSSProperties = {}): CSSProperties {
-  const v: Record<string, number> = {};
-  for (const [key, val] of Object.entries(land)) if (val !== undefined) v[`--${key}`] = val;
-  for (const [key, val] of Object.entries(port)) if (val !== undefined) v[`--p${key}`] = val;
+  // Custom properties inherit, so every key is set: a side that isn't given is
+  // reset to "initial" (which leaves it automatic) instead of taking the parent's.
+  const v: Record<string, number | string> = {};
+  for (const key of KEYS) {
+    v[`--${key}`] = land[key] ?? "initial";
+    v[`--p${key}`] = port[key] ?? "initial";
+  }
   return { ...(v as CSSProperties), ...extra };
 }

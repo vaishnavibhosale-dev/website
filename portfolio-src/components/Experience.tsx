@@ -100,7 +100,8 @@ export default function Experience() {
         .to(".idcard", { rotation: 0.23, duration: seg(0.66, 0.8), ease: inOut })
         .to(".idcard", { rotation: 0, duration: seg(0.8, 0.95), ease: inOut });
       intro.add(drop, 0).add(swing, 0);
-      intro.from(".hero-pill", { opacity: 0, y: 20, duration: 0.8, ease: "power2.out" }, 1.4);
+      // (the pill's inner glass animates in; the scroll scene only touches its wrapper)
+      intro.from(".hero-pill > .glass", { opacity: 0, y: 20, duration: 0.8, ease: "power2.out" }, 1.4);
       if (reduce || introPlayed) intro.progress(1);
       introPlayed = true;
 
@@ -124,7 +125,7 @@ export default function Experience() {
       //    wrapper moves, so it never fights the drop animation on the card itself).
       tl.to(".hero-name", { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.08)
         .to(".idcard-wrap", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0)
-        .to(".hero-pill", { opacity: 0, y: 20, duration: 0.05 }, 0);
+        .fromTo(".hero-pill", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 0);
 
       // 2. Push into the laptop in her hand. The room dims and drifts out of focus.
       tl.to(".hero-woman", { scale: portrait ? 2.1 : 2.5, duration: 0.4, ease: "power2.in" }, 0.06)
@@ -152,6 +153,7 @@ export default function Experience() {
           0.64,
         )
         .fromTo(".laptop-hint", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.06 }, 0.84)
+        .fromTo(".laptop-scroll", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.06 }, 0.86)
         .to({}, { duration: 0.08 }); // a short hold before the page moves on
 
       // ---------- Laptop page -> contact page ----------
@@ -229,6 +231,18 @@ export default function Experience() {
                 <span className="when-touch">Tap to open any project&lt;3</span>
               </GlassPill>
             </div>
+
+            {/* Figma laptop page: "Scroll for more" with a down arrow, bottom left */}
+            <button className="laptop-scroll place only-land" style={place({ x: 56, y: 1040 })} onClick={() => scrollToTarget("#contact", 1.6)}>
+              <svg className="laptop-scroll-arrow" width="16" height="122" viewBox="0 0 16 122" aria-hidden>
+                <path d="M8 1v118M2 112.5 8 119l6-6.5" fill="none" stroke="#fbf5e5" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>
+                Scroll for
+                <br />
+                more
+              </span>
+            </button>
           </div>
         </div>
 

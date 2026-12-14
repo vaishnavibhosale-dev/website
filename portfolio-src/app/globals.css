@@ -928,3 +928,80 @@ button {
   text-align: center;
   max-width: 88vw;
 }
+
+/* ---------- Nav spacing ---------- */
+
+.nav .glass {
+  gap: 12px;
+  padding: 8px 10px;
+}
+
+/* ---------- Beige glass button (Let's connect) ---------- */
+
+.glass-item.beige {
+  width: auto;
+  height: 46px;
+  padding: 0 30px;
+  font-size: 17px;
+  border-radius: 23px;
+  color: #2a2116;
+  border: 1px solid #fffcf466;
+  background: linear-gradient(180deg, #efe4cbd9, #d9c8a6c7);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 6px 14px #00000073,
+    inset 0 1px 2px #ffffffa6,
+    inset 0 -2px 4px #6b552f40;
+  text-shadow: 0 1px 0 #ffffff59;
+}
+@media (hover: hover) {
+  .glass-item.beige:hover {
+    color: #1d160d;
+    background: linear-gradient(180deg, #f6edd8e6, #e2d2b2d9);
+    border-color: #fffcf48c;
+    text-shadow: 0 1px 0 #ffffff73;
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+.glass-item.beige:active {
+  background: linear-gradient(180deg, #e7dbc0, #d3c19c);
+}
+.glass-item.beige:disabled {
+  opacity: 0.5;
+  color: #2a2116;
+  border: 1px solid #fffcf440;
+  background: linear-gradient(180deg, #efe4cb99, #d9c8a68c);
+  box-shadow: inset 0 1px 2px #ffffff66;
+  text-shadow: none;
+}
+
+/* ---------- Laptop page: scroll for more ---------- */
+
+.laptop-scroll {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  color: #fbf5e5;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 1.25;
+  text-align: left;
+}
+.laptop-scroll span {
+  margin-bottom: 26px;
+}
+.laptop-scroll-arrow {
+  animation: nudge 2.2s var(--ease-out) infinite;
+}
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(8px);
+  }
+}

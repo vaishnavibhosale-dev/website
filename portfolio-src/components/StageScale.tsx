@@ -12,7 +12,7 @@ export const SCALE_SCRIPT = `(function(){
 var d=document.documentElement,w=window.innerWidth,h=window.innerHeight;
 var p=window.matchMedia('(max-aspect-ratio: 11/10)').matches;
 var s=p?Math.min(w/450,h/920):Math.min(w/1795,h/1204);
-var ns=p?Math.min(1,(w-24)/480):Math.min(1,Math.max(s,0.62));
+var ns=p?Math.min(1,(w-24)/506):Math.min(1,Math.max(s,0.62));
 d.style.setProperty('--s',String(s));d.style.setProperty('--cs',String(Math.min(w/1795,1.25)));d.style.setProperty('--ns',String(ns));
 })()`;
 

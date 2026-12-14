@@ -136,11 +136,9 @@ export default function Contact() {
           <textarea id="message" className="field lplace reveal" style={place({ x: 857, y: 556, w: 811, h: 105 })} value={form.message} onChange={update("message")} required />
 
           <div className="c-submit lplace reveal" style={place({ x: 851, y: 749 })}>
-            <div className="glass">
-              <GlassItem wide type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
-                Let’s connect :D
-              </GlassItem>
-            </div>
+            <GlassItem className="beige" type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
+              Let’s connect :D
+            </GlassItem>
           </div>
         </form>
 
