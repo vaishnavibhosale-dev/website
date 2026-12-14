@@ -528,7 +528,7 @@ button.contact-link:focus-visible {
   position: fixed;
   z-index: 90;
   left: 50%;
-  top: calc(max(94px * var(--s, 1), 10px) + 82px * var(--ns, 1));
+  top: calc(max(94px * var(--s, 1), 10px) + 100px * var(--ns, 1));
   transform: translateX(-50%) scale(var(--ns, 1));
   transform-origin: 50% 0;
   width: max-content;
@@ -537,7 +537,7 @@ button.contact-link:focus-visible {
 }
 @media (max-aspect-ratio: 11/10) {
   .toast {
-    top: calc(12px + env(safe-area-inset-top) + 82px * var(--ns, 1));
+    top: calc(12px + env(safe-area-inset-top) + 100px * var(--ns, 1));
   }
 }
 @keyframes toast-in {
