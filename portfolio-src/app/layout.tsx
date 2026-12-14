@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cal_Sans, DM_Sans, Inter } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import { SCALE_SCRIPT } from "@/components/StageScale";
+import { BOOT_SCRIPT, SCALE_SCRIPT } from "@/lib/boot";
 
 const calSans = Cal_Sans({ variable: "--font-cal", weight: "400", subsets: ["latin"] });
 const dmSans = DM_Sans({
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${calSans.variable} ${dmSans.variable} ${inter.variable}`}>
       <head>
         <meta name="theme-color" content="#000000" />
-        <script dangerouslySetInnerHTML={{ __html: SCALE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT + ";" + SCALE_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

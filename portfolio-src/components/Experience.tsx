@@ -63,23 +63,23 @@ export default function Experience() {
       const land = CustomEase.create("land", "0.12,0.58,0.37,1");
       const intro = gsap.timeline({ paused: reduce });
 
-      // Name: per character, centre-out, 120ms stagger, 600ms each, from 58px below, blur 9px
+      // Name: per character, centre-out. Quicker than the Figma timing (it read as
+      // loading) and without the blur filter, which is costly on 340px text.
       intro.fromTo(
         ".hero-char",
-        { y: 58, opacity: 0, filter: "blur(9px)" },
+        { y: 48, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          filter: "blur(0px)",
-          duration: 0.6,
-          ease: CustomEase.create("easeOut", "0,0,0.58,1"),
-          stagger: { each: 0.12, from: "center" },
+          duration: 0.5,
+          ease: "power3.out",
+          stagger: { each: 0.045, from: "center" },
         },
         0,
       );
 
       // Card: drops on its lanyard, overshoots and settles with a small swing (2s)
-      const D = 2;
+      const D = 1.7;
       const seg = (a: number, b: number) => (b - a) * D;
       const drop = gsap
         .timeline()
@@ -101,6 +101,7 @@ export default function Experience() {
       intro.add(drop, 0).add(swing, 0);
       if (reduce || introPlayed) intro.progress(1);
       introPlayed = true;
+      document.documentElement.removeAttribute("data-intro"); // the timeline now owns the start state
 
       // ---------- Scroll: landing -> laptop page ----------
       const tl = gsap.timeline({
@@ -171,7 +172,7 @@ export default function Experience() {
   return (
     <section id="home" ref={root} className="section scene">
       <div className="hero-bg">
-        <img src="/figma/landing-bg.png" alt="" />
+        <img src="/figma/landing-bg.webp" alt="" />
       </div>
 
       <div className="stage">
@@ -196,7 +197,7 @@ export default function Experience() {
 
         <img
           className="hero-woman place"
-          src="/figma/woman.png"
+          src="/figma/woman.webp"
           alt="Vaishnavi on the phone, holding a laptop"
           style={place({ x: 510, y: 387, w: 706, h: 985 }, { x: -46, y: 318, w: 459, h: 640 })}
         />
@@ -204,7 +205,7 @@ export default function Experience() {
         <div className="laptop-outro place" style={place({ x: 0, y: 0, w: 1795, h: 1204 }, { x: 0, y: 0, w: 450, h: 920 })}>
           <div id="work" className="laptop-layer" style={{ opacity: 0 }}>
             {/* Wide screens: the laptop from Figma */}
-            <img src="/figma/laptop.png" alt="" className="abs only-land" style={{ left: 225, top: 210, width: 1345.38, height: 909 }} />
+            <img src="/figma/laptop.webp" alt="" className="abs only-land" style={{ left: 225, top: 210, width: 1345.38, height: 909 }} />
             <img src="/figma/laptop-line.svg" alt="" className="abs only-land" style={{ left: 356.55, top: 227.33, width: 1081.5, height: 1.58 }} />
             {/* Tall screens: the same screen in a slim tablet frame */}
             <div className="device-bezel place only-port" style={place({}, { x: 16, y: 98, w: 418, h: 768 })} />

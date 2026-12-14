@@ -575,7 +575,13 @@ button.contact-link:focus-visible {
 
 .hero-char {
   display: inline-block;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
+}
+/* Until the entry animation starts, keep the name and card out of sight so they
+   don't flash in place and then jump. */
+[data-intro] .hero-char,
+[data-intro] .idcard {
+  opacity: 0;
 }
 
 .laptop-outro {
@@ -616,11 +622,11 @@ button.contact-link:focus-visible {
   will-change: transform, opacity;
 }
 
-/* Fixed "Scroll for more" pill: at the Figma spot (80, 1060) of whichever canvas
+/* Fixed "Scroll for more" pill: near the Figma spot (80, 1060), lowered to 1122 so it clears the laptop base, of whichever canvas
    is active, never smaller than 55% so it stays easy to tap. */
 .scroll-pill {
   --px0: 80;
-  --py0: 1060;
+  --py0: 1122;
   position: fixed;
   z-index: 40;
   left: calc(50vw + (var(--px0) - var(--cw) / 2) * 1px * var(--s));

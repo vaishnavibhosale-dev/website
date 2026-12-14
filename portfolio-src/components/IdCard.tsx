@@ -24,7 +24,7 @@ const IdCard = forwardRef<HTMLDivElement>(function IdCard(_, ref) {
       style={{ left: 0, top: 0, width: 622, height: 1105, transformOrigin: "56.5% -12.67%" }}
       aria-label="Designer card: Vaishnavi, fashion design"
     >
-      <img src="/figma/id-card.png" alt="" className="abs" style={{ inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+      <img src="/figma/id-card.webp" alt="" className="abs" style={{ inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
       <div
         className="cal abs"
         style={{
@@ -66,7 +66,7 @@ const IdCard = forwardRef<HTMLDivElement>(function IdCard(_, ref) {
 
       <div className="abs" style={{ left: 253, top: 667, width: 115, height: 113, overflow: "hidden" }}>
         <img
-          src="/figma/id-photo.png"
+          src="/figma/id-photo.webp"
           alt=""
           className="abs"
           style={{ left: "-191.8%", top: "-89.5%", width: "580.61%", height: "379.36%", maxWidth: "none" }}
