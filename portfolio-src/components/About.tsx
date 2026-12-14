@@ -27,6 +27,16 @@ const JOBS = [
   { place: "Dynamic", role: "Freelance Product Designer", when: "December 2024 - January 2025", span: "1 Month" },
 ];
 
+/** The tools bar: icons from the Figma file, names as real text. */
+const TOOLS = [
+  { id: "photoshop", name: "Photoshop", w: 48, h: 47 },
+  { id: "illustrator", name: "Illustrator", w: 54, h: 54 },
+  { id: "indesign", name: "InDesign", w: 50, h: 50 },
+  { id: "figma", name: "Figma", w: 47, h: 47 },
+  { id: "procreate", name: "Procreate", w: 53, h: 53 },
+  { id: "blender", name: "Blender", w: 51, h: 44 },
+];
+
 /** Pairs of cards, in the order of the Figma frames: about me page, scroll 1, scroll 2. */
 const PAGES = 3;
 
@@ -271,14 +281,19 @@ export default function About() {
           <p className="n2">FASHION DESIGNER</p>
         </div>
 
-        <img
-          className="about-tools about-fade"
-          src="/figma/about-tools.webp"
-          alt="Tools: Photoshop, Illustrator, InDesign, Figma, Procreate, Blender"
-        />
-
-        <p className="about-copy">© 2026 Vaishnavi Bhosale. All rights reserved.</p>
+        <ul className="about-tools about-fade" aria-label="Tools">
+          {TOOLS.map((t) => (
+            <li key={t.id}>
+              <img src={`/figma/tool-${t.id}.svg`} alt="" width={t.w} height={t.h} />
+              <span>{t.name}</span>
+            </li>
+          ))}
+        </ul>
       </section>
+
+      <footer className="about-foot">
+        <p>© 2026 Vaishnavi Bhosale. All rights reserved.</p>
+      </footer>
     </>
   );
 }
