@@ -34,8 +34,16 @@ export function takeGoto() {
 
 const LINKS = ["Home", "Work", "About", "Contact"] as const;
 
-export default function Nav({ page = "home" }: { page?: "home" | "about" }) {
+export default function Nav({ page = "home" }: { page?: "home" | "about" | "project" }) {
   const go = (label: (typeof LINKS)[number]) => {
+    if (page === "project") {
+      if (label === "About") {
+        window.location.href = "/about";
+        return;
+      }
+      if (label === "Home") return goHome();
+      return goHome(label === "Work" ? "work" : "contact");
+    }
     if (page === "about") {
       if (label === "About") return scrollToTarget(0, 1.6);
       if (label === "Home") return goHome();

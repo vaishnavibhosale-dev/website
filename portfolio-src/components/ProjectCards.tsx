@@ -52,7 +52,7 @@ const CARDS: Card[] = [
     imgStyle: { left: "-0.04%", top: 0, width: "99.9%", height: "100%" },
     slice: 246,
     dot: { circle: "/figma/circle-cosplay.svg", plus: "/figma/plus-cosplay.svg" },
-    href: "#",
+    href: "/cosplay",
   },
   {
     id: "showtime",

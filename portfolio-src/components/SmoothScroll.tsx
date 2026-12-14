@@ -15,6 +15,13 @@ export function scrollToTarget(target: number | string, duration = 1.8) {
   window.scrollTo({ top, behavior: duration > 0 ? "smooth" : "auto" });
 }
 
+/** Stops page scrolling while an overlay (like the image viewer) is open. */
+export function lockScroll(on: boolean) {
+  if (on) instance?.stop();
+  else instance?.start();
+  document.documentElement.style.overflow = on ? "hidden" : "";
+}
+
 /** Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync. */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
