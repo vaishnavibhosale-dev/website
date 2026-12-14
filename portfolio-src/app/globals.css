@@ -452,6 +452,21 @@ button {
   color: #ccc0a5;
 }
 
+/* Email and phone are clickable: a thin underline says so. */
+button.contact-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: #fbf5e573;
+  cursor: pointer;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease, text-underline-offset 0.25s ease;
+}
+button.contact-link:hover,
+button.contact-link:focus-visible {
+  text-decoration-color: currentColor;
+  text-underline-offset: 7px;
+}
+
 /* ---------- Popovers / dialogs ---------- */
 
 .popover-backdrop {
