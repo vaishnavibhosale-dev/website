@@ -947,49 +947,74 @@ button {
   padding: 8px 10px;
 }
 
-/* ---------- Let's connect: bright cream glass pill (from the reference) ---------- */
+/* ---------- Let's connect: the Eye Follow Button, in cream ---------- */
 
-.glass-item.beige {
-  width: auto;
-  height: 50px;
-  padding: 0 40px;
-  border-radius: 25px;
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 500;
-  font-size: 18px;
-  color: #0d0d0d;
+.eye-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #fffaee 0%, #fbf5e6 60%, #f3ead6 100%);
   border: 1px solid #fffcf4;
-  background: linear-gradient(180deg, #fffaee 0%, #fbf5e6 55%, #f3ead6 100%);
+  color: #0d0d0d;
+  font-family: var(--font-dm), sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
   box-shadow:
-    0 9px 16px #00000099,
-    0 0 28px #fbf5e526,
-    inset 0 1px 1px #ffffff,
-    inset 0 -2px 3px #c9b99633;
-  text-shadow: none;
+    0.4px 0.4px 0.56px -0.31px #00000012,
+    1.2px 1.2px 1.7px -0.63px #00000014,
+    3.2px 3.2px 4.5px -0.94px #0000001a,
+    10px 10px 14px -1.25px #00000030,
+    0 8px 22px #00000080,
+    inset 0 1px 1px #fff;
+  transition:
+    transform 0.4s var(--ease-pop),
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
 }
 @media (hover: hover) {
-  .glass-item.beige:hover {
-    color: #000;
-    background: linear-gradient(180deg, #ffffff 0%, #fdf8ec 60%, #f5ecd9 100%);
-    border-color: #fff;
+  .eye-button:not(:disabled):hover {
+    transform: translateY(-2px) scale(1.05);
     box-shadow:
-      0 12px 20px #000000a6,
-      0 0 40px #fbf5e540,
-      inset 0 1px 1px #ffffff,
-      inset 0 -2px 3px #c9b99633;
-    text-shadow: none;
-    transform: translateY(-2px) scale(1.06);
+      10px 10px 14px -1.25px #00000030,
+      0 12px 26px #00000099,
+      0 0 36px #fbf5e533,
+      inset 0 1px 1px #fff;
   }
 }
-.glass-item.beige:active {
-  background: #f3ead6;
+.eye-button:not(:disabled):active {
   transform: scale(0.97);
 }
-.glass-item.beige:disabled {
+.eye-button:focus-visible {
+  outline: 2px solid #fbf5e5;
+  outline-offset: 3px;
+}
+.eye-button:disabled {
+  cursor: not-allowed;
   opacity: 0.86;
-  color: #0d0d0d;
-  border: 1px solid #fffcf4b3;
+}
+.eye-pair {
+  display: flex;
+  gap: 4px;
+}
+.eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0d0d0d;
+  overflow: hidden;
+}
+.pupil {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
   background: #fbf5e6;
-  box-shadow: 0 6px 12px #00000080;
-  text-shadow: none;
 }

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import GlassItem from "./GlassItem";
+import EyeButton from "./EyeButton";
 import { place } from "@/lib/place";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -136,9 +136,9 @@ export default function Contact() {
           <textarea id="message" className="field lplace reveal" style={place({ x: 857, y: 556, w: 811, h: 105 })} value={form.message} onChange={update("message")} required />
 
           <div className="c-submit lplace reveal" style={place({ x: 851, y: 749 })}>
-            <GlassItem className="beige" type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
+            <EyeButton type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
               Let’s connect :D
-            </GlassItem>
+            </EyeButton>
           </div>
         </form>
 
