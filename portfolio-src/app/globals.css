@@ -1438,3 +1438,18 @@ button.contact-link:focus-visible {
     padding: 0 0.4em;
   }
 }
+
+/* Phones: the page opens on the photo alone; once the cards come in the photo
+   steps back a little so they read clearly over it. */
+@media (max-aspect-ratio: 11/10) {
+  .about-photo {
+    width: min(94vw, 620px);
+    transition:
+      opacity 0.6s ease,
+      scale 0.8s var(--ease-out);
+  }
+  .about[data-cards] .about-photo {
+    opacity: 0.5;
+    scale: 0.96;
+  }
+}

@@ -38,7 +38,10 @@ const TOOLS = [
 ];
 
 /** Pairs of cards, in the order of the Figma frames: about me page, scroll 1, scroll 2. */
-const PAGES = 3;
+const PAIRS = 3;
+/** Phones open on the photo alone, so her face is clear; the cards come in from the first scroll. */
+const pagesNow = () => (window.matchMedia("(max-aspect-ratio: 11/10)").matches ? PAIRS + 1 : PAIRS);
+const pairAt = (page: number) => page - (pagesNow() - PAIRS);
 
 
 /** Where the two spots are, as fractions of the screen. */
@@ -103,9 +106,10 @@ export default function About() {
       const dir = p > from ? 1 : -1;
       shown = p;
       tl?.progress(1).kill();
-      const out = from >= 0 ? pairOf(from) : [];
-      const inc = pairOf(p);
-      cards.forEach((c, i) => c.toggleAttribute("inert", Math.floor(i / 2) !== p));
+      const out = from >= 0 ? pairOf(pairAt(from)) : [];
+      const inc = pairOf(pairAt(p));
+      el.toggleAttribute("data-cards", pairAt(p) >= 0);
+      cards.forEach((c, i) => c.toggleAttribute("inert", Math.floor(i / 2) !== pairAt(p)));
       if (reduce) {
         gsap.set(cards, { autoAlpha: 0 });
         gsap.set(inc, { autoAlpha: 1 });
@@ -128,7 +132,7 @@ export default function About() {
           ease: "power2.in",
           stagger: 0.06,
         });
-      tl.fromTo(
+      if (inc.length) tl.fromTo(
         inc,
         { autoAlpha: 0, y: dir * 48, clipPath: enter },
         {
@@ -154,15 +158,16 @@ export default function About() {
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top top",
-      end: () => "+=" + window.innerHeight * 1.1 * (PAGES - 1),
+      end: () => "+=" + window.innerHeight * 1.1 * (pagesNow() - 1),
       pin: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        const f = self.progress * (PAGES - 1);
-        const p = Math.min(PAGES - 1, Math.round(f));
+        const pages = pagesNow();
+        const f = self.progress * (pages - 1);
+        const p = Math.min(pages - 1, Math.round(f));
         el.dataset.page = String(p);
-        pill.current?.toggleAttribute("data-done", f > PAGES - 1.3);
+        pill.current?.toggleAttribute("data-done", f > pages - 1.3);
         if (shown >= 0) show(p);
       },
       onRefresh: (self) => {
@@ -175,7 +180,7 @@ export default function About() {
     const intro = gsap.timeline({ delay: 0.1 });
     if (!reduce) {
       intro
-        .from(".about-photo", { opacity: 0, duration: 1.1, ease: "power2.out" }, 0)
+        .from(".about-photo img", { opacity: 0, duration: 1.1, ease: "power2.out" }, 0)
         .from(".about-fade", { opacity: 0, y: 20, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.2)
         .call(() => show(Number(el.dataset.page || 0)), [], 0.35);
     } else show(0);
@@ -215,8 +220,9 @@ export default function About() {
     const start = Number(el.dataset.pinStart || 0);
     const end = Number(el.dataset.pinEnd || 0);
     const page = Number(el.dataset.page || 0);
-    if (page >= PAGES - 1) return;
-    scrollToTarget(start + ((end - start) * (page + 1)) / (PAGES - 1), 1.8);
+    const pages = pagesNow();
+    if (page >= pages - 1) return;
+    scrollToTarget(start + ((end - start) * (page + 1)) / (pages - 1), 1.8);
   };
 
   return (
