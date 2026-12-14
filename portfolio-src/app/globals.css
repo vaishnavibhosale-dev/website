@@ -1303,7 +1303,8 @@ button.contact-link:focus-visible {
   letter-spacing: 0.04em;
 }
 
-/* Tools: icons with their names as real text */
+/* Tools: the same liquid glass as the nav and the same height, long and slim,
+   each tool a small glass chip with its icon and name. */
 .about-tools {
   position: absolute;
   z-index: 40;
@@ -1312,33 +1313,39 @@ button.contact-link:focus-visible {
   translate: -50% 0;
   list-style: none;
   display: flex;
-  align-items: flex-end;
-  gap: clamp(8px, 1.1vw, 22px);
-  padding: 10px clamp(14px, 1.3vw, 26px) 8px;
-  border-radius: 24px;
-  background: #bfbfbf2b;
-  border: 1px solid #bfbfbf82;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  --ti: clamp(34px, 2.5vw, 50px);
+  align-items: center;
+  gap: calc(6px * var(--ns));
+  height: calc(72px * var(--ns));
+  padding: 0 calc(9px * var(--ns));
+  border-radius: calc(36px * var(--ns));
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 8px 11px #0000008c,
+    inset 0 1px 2px #fffcf42e;
 }
 .about-tools li {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 5px;
-  min-width: calc(var(--ti) * 1.45);
+  gap: calc(9px * var(--ns));
+  height: calc(54px * var(--ns));
+  padding: 0 calc(18px * var(--ns)) 0 calc(12px * var(--ns));
+  border-radius: calc(27px * var(--ns));
+  border: 1px solid #fffcf40d;
+  background: #fffcf40a;
 }
 .about-tools img {
   display: block;
-  height: var(--ti);
+  height: calc(28px * var(--ns));
   width: auto;
 }
 .about-tools span {
-  font-size: clamp(11px, 0.72vw, 14px);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  color: #fbf5e5eb;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: max(12px, calc(16px * var(--ns)));
+  color: var(--cream);
   white-space: nowrap;
 }
 
@@ -1380,26 +1387,34 @@ button.contact-link:focus-visible {
     top: 46%;
     width: min(88vw, 600px);
   }
+  /* phones: the six chips can't sit in one row with names beside them, so each
+     name goes under its icon, still at the nav's height */
   .about-tools {
     width: var(--tools-w);
-    height: 72px;
     justify-content: space-between;
-    gap: 0;
-    padding: 9px 10px 7px;
-    border-radius: 20px;
-    --ti: 34px;
+    gap: 2px;
+    padding: 0 6px;
     bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 12px);
   }
   .about-tools li {
-    min-width: 0;
     flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    border-radius: 18px;
+    height: calc(72px * var(--ns) - 12px);
+  }
+  .about-tools img {
+    height: calc(72px * var(--ns) * 0.36);
   }
   .about-tools span {
-    font-size: min(10.5px, 2.65vw);
-    letter-spacing: 0;
+    font-size: min(10px, 2.55vw);
+    font-weight: 500;
   }
   .about-name {
-    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 24px + 72px);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 24px + 72px * var(--ns));
   }
   .about-name .n1 {
     font-size: clamp(17px, 4.6vw, 26px);
