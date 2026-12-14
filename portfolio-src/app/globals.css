@@ -1130,26 +1130,18 @@ button.contact-link:focus-visible {
   object-fit: cover;
 }
 
+/* Placed by About.tsx with whole-pixel left/top; no transform at rest, so the
+   text stays sharp. */
 .orbit-card {
   position: absolute;
+  z-index: 30;
   left: 0;
   top: 0;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-/* darkens a card as it goes round behind the photo */
-.orbit-card::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: #000;
-  opacity: var(--dim, 0);
-  pointer-events: none;
+  visibility: hidden;
 }
 
 .about-card {
-  font-size: var(--cu);
+  font-size: calc(var(--cu) * var(--fit, 1));
   width: 25.6em;
   border-radius: 2.07em;
   border: 1px solid #d6e0ff36;
@@ -1223,14 +1215,14 @@ button.contact-link:focus-visible {
   .eye-button.in-card:hover {
     background: #ffe6b8;
     border-color: #ffe6b8;
-    transform: translateY(-2px) scale(1.02);
+    transform: translateY(-2px);
     box-shadow:
       0 10px 18px -6px #000000b3,
       inset 0 1px 0 #ffffffa0;
   }
 }
 .eye-button.in-card:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
   background: #f5d79c;
 }
 .eye-button.in-card:focus-visible {
@@ -1315,21 +1307,23 @@ button.contact-link:focus-visible {
   position: absolute;
   z-index: 40;
   left: 50%;
-  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  bottom: calc(max(var(--edge), 34px) + env(safe-area-inset-bottom));
   width: clamp(300px, 27vw, 560px);
   height: auto;
   translate: -50% 0;
 }
 
+/* the end of the page: always at the bottom centre */
 .about-copy {
   position: absolute;
   z-index: 40;
-  right: var(--edge);
-  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
-  font-size: clamp(12px, 0.85vw, 15px);
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  white-space: nowrap;
+  font-size: clamp(11px, 0.78vw, 14px);
   letter-spacing: 0.04em;
-  color: var(--cream);
-  opacity: var(--end, 0);
+  color: #fbf5e5b3;
   pointer-events: none;
 }
 
@@ -1357,10 +1351,10 @@ button.contact-link:focus-visible {
   }
   .about-tools {
     width: var(--tools-w);
-    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 12px);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 28px);
   }
   .about-name {
-    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 24px + var(--tools-w) * 0.1422);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 40px + var(--tools-w) * 0.1422);
   }
   .about-name .n1 {
     font-size: clamp(17px, 4.6vw, 26px);
@@ -1371,8 +1365,7 @@ button.contact-link:focus-visible {
     line-height: 1.4;
   }
   .about-copy {
-    right: auto;
-    left: var(--edge);
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom) + var(--pill-h) + 6px);
     font-size: 11px;
   }
   .about-card,
