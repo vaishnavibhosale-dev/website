@@ -1069,3 +1069,12 @@ button.contact-link:focus-visible {
   border-radius: 50%;
   background: #0d0d0d;
 }
+
+/* Spam trap for the contact form: hidden from people, filled in by bots. */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

@@ -10,6 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 const EMAIL = "vaishnavibhosale9826@gmail.com";
 const PHONE_DISPLAY = "+91 8888342999";
 const PHONE_TEL = "+918888342999";
+// Form backend: FormSubmit (formsubmit.co) emails each message to EMAIL as a
+// table. No account; the first message sends an activation link to EMAIL.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
 const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
 
 type Dialog = null | "email" | "phone";
@@ -22,6 +25,8 @@ export default function Contact() {
   const [dialog, setDialog] = useState<Dialog>(null);
   const [form, setForm] = useState<Form>(EMPTY);
   const [toast, setToast] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const honey = useRef<HTMLInputElement>(null);
 
   const filled = Object.values(form).every((v) => v.trim().length > 0);
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
@@ -58,12 +63,35 @@ export default function Contact() {
   const update = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSend) return;
-    // No backend yet: this is where the message will be sent.
-    setForm(EMPTY);
-    setToast(`Thanks ${form.first.trim()}, your message is ready to send.`);
+    if (!canSend || sending) return;
+    if (honey.current?.value) return setForm(EMPTY); // a bot filled the hidden field
+    setSending(true);
+    const name = `${form.first.trim()} ${form.last.trim()}`;
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email: form.email.trim(),
+          message: form.message.trim(),
+          _subject: `Portfolio message from ${name}`,
+          _replyto: form.email.trim(),
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.statusText);
+      setToast(`Thanks ${form.first.trim()}, your message is on its way!`);
+      setForm(EMPTY);
+    } catch {
+      setToast("That didn’t go through. Try again, or tap my email above.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const copyEmail = async () => {
@@ -141,8 +169,9 @@ export default function Contact() {
             <textarea id="message" className="field lplace reveal" style={place({ x: 153, y: 916, w: 811, h: 104 })} value={form.message} onChange={update("message")} required />
 
             <div className="c-submit lplace reveal" style={place({ r: 831, y: 1066 })}>
-              <EyeButton type="submit" disabled={!canSend} title={canSend ? undefined : "Fill in all four fields first"}>
-                Let’s connect :D
+              <input ref={honey} type="text" name="_honey" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden />
+              <EyeButton type="submit" disabled={!canSend || sending} aria-busy={sending} title={canSend ? undefined : "Fill in all four fields first"}>
+                {sending ? "Sending…" : "Let’s connect :D"}
               </EyeButton>
             </div>
           </form>
