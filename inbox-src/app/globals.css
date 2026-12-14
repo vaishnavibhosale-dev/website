@@ -1,0 +1,219 @@
+:root {
+  --ink: #0d0d0d;
+  --paper: #ebe5d6;
+  --cream: #fbf5e6;
+  --line: #0d0d0d26;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+a {
+  color: inherit;
+}
+.muted {
+  color: #0d0d0d99;
+  margin: 4px 0 0;
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 20px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn:hover {
+  opacity: 0.85;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 16px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.filters label:first-child {
+  flex: 1 1 260px;
+}
+input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.table-wrap {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0d0d0d99;
+  background: #f3ecdc;
+  position: sticky;
+  top: 0;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+tbody tr:hover {
+  background: #fffdf7;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.msg {
+  white-space: pre-wrap;
+  min-width: 280px;
+}
+.link-danger {
+  border: 0;
+  background: none;
+  color: #8a3b1e;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+  background: var(--cream);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+.login {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #000;
+}
+.card {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--paper);
+}
+.card .btn {
+  justify-content: center;
+}
+.back {
+  text-decoration: none;
+  margin: 0;
+}
+.error {
+  margin: 0;
+  color: #8a3b1e;
+}
+.okay {
+  margin: 0;
+  color: #2f6b2f;
+}
+
+/* Phones: each message becomes a card. */
+@media (max-width: 700px) {
+  thead {
+    display: none;
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+  tr {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  td {
+    border: 0;
+    padding: 4px 12px;
+  }
+  td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0d0d0d80;
+  }
+  .msg {
+    min-width: 0;
+  }
+}

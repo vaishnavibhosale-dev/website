@@ -10,9 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 const EMAIL = "vaishnavibhosale9826@gmail.com";
 const PHONE_DISPLAY = "+91 8888342999";
 const PHONE_TEL = "+918888342999";
-// Form backend: FormSubmit (formsubmit.co) emails each message to EMAIL as a
-// table. No account; the first message sends an activation link to EMAIL.
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
+// Form backend: the owner's own API (Next.js on Vercel + Neon Postgres). Each
+// message is saved to SQL and shown at inbox.vaishnavibhosale.com.
+const FORM_ENDPOINT = "https://inbox.vaishnavibhosale.com/api/contact";
 const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
 
 type Dialog = null | "email" | "phone";
@@ -68,28 +68,20 @@ export default function Contact() {
     if (!canSend || sending) return;
     if (honey.current?.value) return setForm(EMPTY); // a bot filled the hidden field
     setSending(true);
-    const name = `${form.first.trim()} ${form.last.trim()}`;
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
+          first: form.first.trim(),
+          last: form.last.trim(),
           email: form.email.trim(),
           message: form.message.trim(),
-          _subject: `Portfolio message from ${name}`,
-          _replyto: form.email.trim(),
-          _template: "table",
-          _captcha: "false",
+          website: honey.current?.value ?? "",
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (/activat/i.test(String(data.message))) {
-        // FormSubmit holds messages until the owner clicks the link it emailed.
-        setToast("Almost there: the form is waiting to be activated. Please use my email above for now.");
-        return;
-      }
-      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.statusText);
+      if (!res.ok || !data.ok) throw new Error(data.error || res.statusText);
       setToast(`Thanks ${form.first.trim()}, your message is on its way!`);
       setForm(EMPTY);
     } catch {
@@ -174,7 +166,7 @@ export default function Contact() {
             <textarea id="message" className="field lplace reveal" style={place({ x: 153, y: 916, w: 811, h: 104 })} value={form.message} onChange={update("message")} required />
 
             <div className="c-submit lplace reveal" style={place({ r: 831, y: 1066 })}>
-              <input ref={honey} type="text" name="_honey" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden />
+              <input ref={honey} type="text" name="website" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden />
               <EyeButton type="submit" disabled={!canSend || sending} aria-busy={sending} title={canSend ? undefined : "Fill in all four fields first"}>
                 {sending ? "Sending…" : "Let’s connect :D"}
               </EyeButton>
