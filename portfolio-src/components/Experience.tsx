@@ -102,6 +102,7 @@ export default function Experience() {
       if (reduce || introPlayed) intro.progress(1);
       introPlayed = true;
       document.documentElement.removeAttribute("data-intro"); // the timeline now owns the start state
+      document.documentElement.setAttribute("data-ready", ""); // the head script checks this to recover a stale page
 
       // ---------- Scroll: landing -> laptop page ----------
       const tl = gsap.timeline({
@@ -166,7 +167,16 @@ export default function Experience() {
       );
     });
 
-    return () => mm.revert();
+    // Re-measure once images and fonts have settled, so the pinned scroll
+    // distance and trigger points are right even on slow connections.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    document.fonts?.ready.then(refresh);
+
+    return () => {
+      window.removeEventListener("load", refresh);
+      mm.revert();
+    };
   }, []);
 
   return (

@@ -15,7 +15,11 @@
  */
 export const BOOT_SCRIPT = `(function(){
 var d=document.documentElement;
-try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}catch(e){}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname);window.scrollTo(0,0);}catch(e){}
+window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/')>-1){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());}}catch(x){}}},true);
+window.addEventListener('load',function(){setTimeout(function(){
+if(!d.hasAttribute('data-ready')){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());return;}}catch(x){}}
+setTimeout(function(){try{sessionStorage.removeItem('chunk-reload')}catch(x){}},10000);},4000)});
 d.setAttribute('data-intro','');setTimeout(function(){d.removeAttribute('data-intro')},3000);
 })()`;
 

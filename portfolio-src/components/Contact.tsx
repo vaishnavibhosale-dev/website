@@ -226,7 +226,7 @@ export default function Contact() {
 
       {toast && (
         <div className="toast glass" role="status">
-          <span className="glass-item wide toast-text">
+          <span className="glass-item toast-text">
             {toast}
           </span>
         </div>
