@@ -79,12 +79,34 @@ export default function About() {
     let turnF = 0; // 0..PAGES-1, where the scroll is
     let entry = reduce ? 0 : 1; // 1 = first pair still behind the photo (load)
 
+    // The free band between the nav and the name/tools at the bottom, and how
+    // tall the cards on each side are, so the cards always fit (short phones too).
+    let fitBox = { top: 0, bottom: 0, hA: 0, hB: 0 };
+    const fitMeasure = () => {
+      const nav = document.querySelector(".nav")?.getBoundingClientRect();
+      const portrait = window.matchMedia(PORTRAIT).matches;
+      const low = el.querySelector(portrait ? ".about-name" : ".about-tools")?.getBoundingClientRect();
+      const tall = (side: number) => Math.max(...cards.filter((_, i) => i % 2 === side).map((c) => c.offsetHeight));
+      fitBox = {
+        top: (nav?.bottom ?? 0) + 12,
+        bottom: (low?.top ?? H) - 12,
+        hA: tall(0),
+        hB: tall(1),
+      };
+    };
+
     const render = () => {
-      const s = window.matchMedia(PORTRAIT).matches ? SPOTS.port : SPOTS.land;
+      const portrait = window.matchMedia(PORTRAIT).matches;
+      const s = portrait ? SPOTS.port : SPOTS.land;
+      const { top, bottom, hA, hB } = fitBox;
+      const room = bottom - top;
+      // shrink the cards only when they could not fit otherwise
+      const raw = portrait ? (room - 12) / (hA + hB) : room / Math.max(hA, hB);
+      const fit = Number.isFinite(raw) && raw > 0 ? Math.min(1, Math.max(0.55, raw)) : 1;
       const ax = s.ax * W;
-      const ay = s.ay * H;
       const bx = s.bx * W;
-      const by = s.by * H;
+      const ay = portrait ? top + (hA * fit) / 2 : Math.max(s.ay * H, top + (hA * fit) / 2);
+      const by = portrait ? bottom - (hB * fit) / 2 : Math.min(s.by * H, bottom - (hB * fit) / 2);
       const sin = Math.sin((SLOT * Math.PI) / 180);
       const cx = (ax + bx) / 2;
       const cy = (ay + by) / 2;
@@ -112,7 +134,7 @@ export default function About() {
         gsap.set(c, {
           x: cx + vx * Math.sin(r),
           y: cy + vy * Math.sin(r),
-          scale: 0.6 + 0.4 * k,
+          scale: fit * (0.6 + 0.4 * k),
           rotationY: reduce ? 0 : (deg - side * SLOT) * 0.55,
           opacity: reduce ? (a < 0.5 ? 1 : 0) : smooth(-0.99, -0.55, depth),
           zIndex: behind ? 5 : 30,
@@ -123,6 +145,7 @@ export default function About() {
       });
     };
 
+    fitMeasure(); // before the trigger below first draws the cards
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top top",
@@ -142,6 +165,7 @@ export default function About() {
         el.dataset.pinEnd = String(Math.round(self.end));
       },
     });
+    fitMeasure();
     render();
 
     // On arrival the first pair comes round from behind the photo.
@@ -156,6 +180,7 @@ export default function About() {
 
     const onResize = () => {
       measure();
+      fitMeasure();
       render();
     };
     window.addEventListener("resize", onResize);
@@ -163,7 +188,11 @@ export default function About() {
     document.documentElement.removeAttribute("data-intro");
     document.documentElement.setAttribute("data-ready", "");
 
-    const refresh = () => ScrollTrigger.refresh();
+    const refresh = () => {
+      fitMeasure();
+      ScrollTrigger.refresh();
+      render();
+    };
     window.addEventListener("load", refresh);
     document.fonts?.ready.then(refresh);
     return () => {
