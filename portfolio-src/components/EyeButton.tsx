@@ -10,11 +10,7 @@ import type { ButtonHTMLAttributes } from "react";
  * 12px pupils, 90% range, a critically damped spring (stiffness 100, damping
  * 20; matched here with a short power3 ease), no blinking.
  */
-const EYE = 40;
-const PUPIL = 12;
-const GAP = 4;
 const RANGE = 0.9;
-const MAX = ((EYE - PUPIL) / 2) * RANGE;
 
 export default function EyeButton({ children, className = "", ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
   const eyes = useRef<HTMLSpanElement>(null);
@@ -27,20 +23,21 @@ export default function EyeButton({ children, className = "", ...rest }: ButtonH
       x: gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" }),
       y: gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" }),
     }));
-    const offsets = [-(EYE + GAP) / 2, (EYE + GAP) / 2]; // each eye's centre from the pair's centre
-
+    // Sizes are read from the page, so the same button works at any size.
     const onMove = (e: PointerEvent) => {
-      const box = eyes.current?.getBoundingClientRect();
-      if (!box) return;
-      const mx = e.clientX - (box.left + box.width / 2);
-      const my = e.clientY - (box.top + box.height / 2);
-      pupils.forEach((p, i) => {
-        const dx = mx - offsets[i];
-        const dist = Math.hypot(dx, my);
-        if (dist === 0) return p.x(0), p.y(0);
-        const r = Math.min(dist, MAX);
-        p.x((dx / dist) * r);
-        p.y((my / dist) * r);
+      [left.current, right.current].forEach((pupil, i) => {
+        const eye = pupil?.parentElement;
+        if (!pupil || !eye) return;
+        const box = eye.getBoundingClientRect();
+        if (!box.width) return;
+        const max = ((box.width - pupil.offsetWidth) / 2) * RANGE;
+        const dx = e.clientX - (box.left + box.width / 2);
+        const dy = e.clientY - (box.top + box.height / 2);
+        const dist = Math.hypot(dx, dy);
+        if (dist === 0) return pupils[i].x(0), pupils[i].y(0);
+        const r = Math.min(dist, max);
+        pupils[i].x((dx / dist) * r);
+        pupils[i].y((dy / dist) * r);
       });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
