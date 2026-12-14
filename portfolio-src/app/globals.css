@@ -2215,16 +2215,31 @@ button.contact-link:focus-visible {
   color: var(--ox-2);
   font-size: clamp(14px, 1.1vw, 20px);
 }
+.look img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border-radius: 6px;
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.2s ease,
+    transform 0.45s var(--ease-pop),
+    box-shadow 0.45s ease;
+}
 @media (hover: hover) {
-  .lineup-strip:hover .look {
-    background: #ece6d8b0;
+  .look:hover {
+    z-index: 2;
   }
-  .lineup-strip .look:hover {
-    background: transparent;
+  .look:hover img {
+    opacity: 1;
+    transform: translateY(-2%) scale(1.07);
+    box-shadow: 0 22px 44px #4a141255, 0 4px 12px #4a141233;
   }
   .look:hover span {
     opacity: 1;
-    transform: translate(-50%, -80%);
+    transform: translate(-50%, -175%);
   }
 }
 .look:focus-visible {

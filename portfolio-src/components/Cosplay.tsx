@@ -55,6 +55,8 @@ const LOOK_SPANS = [
   [0.022, 0.117], [0.132, 0.223], [0.234, 0.298], [0.304, 0.399], [0.419, 0.513],
   [0.522, 0.622], [0.637, 0.71], [0.731, 0.833], [0.849, 0.975],
 ];
+/** Each look's own crop reaches this far past its span on either side (30 of 4410 px). */
+const PADX = 30 / 4410;
 const LOOKS: Shot[] = LOOK_SPANS.map((_, i) => ({
   src: `${C}look-${i + 1}.webp`,
   alt: `Final line-up, look ${i + 1}`,
@@ -459,10 +461,11 @@ export default function Cosplay() {
               <button
                 key={i}
                 className={`look ${i === 4 ? "made" : ""}`}
-                style={{ left: `${a * 100}%`, width: `${(b - a) * 100}%` }}
+                style={{ left: `${(a - PADX) * 100}%`, width: `${(b - a + 2 * PADX) * 100}%` }}
                 onClick={() => open(LOOKS, i)}
                 aria-label={`Look ${i + 1}`}
               >
+                <img src={`${C}look-${i + 1}.webp`} {...wh(`${C}look-${i + 1}.webp`)} alt="" loading="lazy" />
                 <span>{pad(i + 1)}</span>
               </button>
             ))}
