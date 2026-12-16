@@ -76,7 +76,7 @@ const CARDS: Card[] = [
     imgStyle: { inset: 0, width: "100%", height: "100%", objectFit: "cover" },
     slice: 104,
     dot: { circle: "/figma/circle-blanco.svg" },
-    href: "#",
+    href: "/internship.html",
   },
 ];
 
