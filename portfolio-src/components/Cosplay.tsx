@@ -244,6 +244,12 @@ export default function Cosplay() {
         start: "top bottom-=40",
         onToggle: (self) => pill.current?.toggleAttribute("data-done", self.isActive),
       });
+      // on phones and tablets the pill would sit over the text, so it rests once the hero is passed
+      ScrollTrigger.create({
+        start: () => window.innerHeight * 0.5,
+        end: "max",
+        onToggle: (self) => pill.current?.toggleAttribute("data-away", self.isActive),
+      });
     }, el);
 
     document.documentElement.removeAttribute("data-intro");

@@ -1635,6 +1635,13 @@ button.contact-link:focus-visible {
   transform: translateY(16px);
   pointer-events: none;
 }
+@media (max-aspect-ratio: 11/10) {
+  .cos-pill[data-away] .glass {
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+  }
+}
 
 /* ---------- hero ---------- */
 .cos-hero {
@@ -2990,7 +2997,7 @@ html[data-restoring] body {
 }
 .bl-hero-photo img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: min(calc(100svh - var(--navb) - 40px), 58vw);
   object-fit: cover;
   object-position: 50% 40%;
 }
@@ -3275,6 +3282,13 @@ html[data-restoring] body {
 .bl-details .shirt .hs {
   translate: -50% -50%;
 }
+/* a bigger, invisible tap area around each small dot */
+.bl-details .shirt .hs::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+}
 .bl-details .shirt .hs[data-on] {
   background: var(--koi-d);
   transform: scale(1.25);
@@ -3394,7 +3408,7 @@ html[data-restoring] body {
   gap: clamp(24px, 4vw, 70px);
   align-items: center;
 }
-.bl-look .stage {
+.bl-look .lstage {
   position: relative;
   display: flex;
   justify-content: center;
@@ -3404,11 +3418,11 @@ html[data-restoring] body {
   overflow: hidden;
   touch-action: pan-y;
 }
-.bl-look .stage {
+.bl-look .lstage {
   width: 100%;
   min-width: 0;
 }
-.bl-look .stage img {
+.bl-look .lstage img {
   width: 100%;
   height: 100%;
   max-width: none;
@@ -3434,10 +3448,10 @@ html[data-restoring] body {
   opacity: 0;
   transition: opacity 0.2s;
 }
-.bl-look .stage[data-zoom] {
+.bl-look .lstage[data-zoom] {
   cursor: zoom-in;
 }
-.bl-look .stage[data-zoom] .lens {
+.bl-look .lstage[data-zoom] .lens {
   opacity: 1;
 }
 .bl-look h3 {
@@ -3982,6 +3996,7 @@ html[data-restoring] body {
     order: -1;
   }
   .bl-hero-photo img {
+    height: auto;
     aspect-ratio: 16 / 11;
   }
   .bl-two,
@@ -3990,7 +4005,7 @@ html[data-restoring] body {
   .bl-look,
   .bl-wall,
   .bl-story {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .bl-research .bl-fig,
   #b-craft .bl-two .bl-fig {
@@ -4024,8 +4039,8 @@ html[data-restoring] body {
   .bl-motif .bl-fig {
     grid-column: 1 / -1 !important;
   }
-  .bl-look .stage {
-    height: min(70vh, 640px);
+  .bl-look .lstage {
+    height: min(62vh, 640px);
   }
   .bl-story .phone {
     justify-self: center;
