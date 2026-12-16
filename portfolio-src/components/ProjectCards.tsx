@@ -64,7 +64,7 @@ const CARDS: Card[] = [
     imgStyle: { left: "-85.57%", top: "-25.24%", width: "308.66%", height: "146.64%" },
     slice: 189,
     dot: { circle: "/figma/circle-showtime.svg", plus: "/figma/plus-showtime.svg" },
-    href: "#",
+    href: "/showtime",
   },
   {
     id: "blanco",
