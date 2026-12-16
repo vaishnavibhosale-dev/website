@@ -9,13 +9,16 @@
  * The same code runs inline in <head> (see layout.tsx) so the first paint is right.
  */
 /**
- * Runs once in <head> before first paint: a reload always starts at the top of
- * the home page (no restored scroll, no #hash jump), and the name and ID card
- * stay hidden until their entry animation takes over (3s fail-safe).
+ * Runs once in <head> before first paint. A new visit starts at the top (no
+ * #hash jump). A reload, or Back/Forward, goes back to the spot the visitor was
+ * at: the browser's own restore is off because the pinned scenes are measured
+ * only after load, so SmoothScroll restores the saved spot itself, and the page
+ * stays hidden (data-restoring, 2.5s fail-safe) until it has jumped there.
+ * The name and ID card stay hidden until their entry animation takes over (3s fail-safe).
  */
 export const BOOT_SCRIPT = `(function(){
 var d=document.documentElement;
-try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname);window.scrollTo(0,0);}catch(e){}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],nt=nv?nv.type:'';var back=nt==='reload'||nt==='back_forward'||/[?&]fresh=/.test(location.search);if(location.hash||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname);window.scrollTo(0,0);var sv=back&&JSON.parse(sessionStorage.getItem('scroll:'+location.pathname)||'null');if(sv&&sv.y>2){window.__restoreScroll=sv;d.setAttribute('data-restoring','');setTimeout(function(){d.removeAttribute('data-restoring')},2500);}}catch(e){}
 window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/')>-1){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());}}catch(x){}}},true);
 window.addEventListener('load',function(){setTimeout(function(){
 if(!d.hasAttribute('data-ready')){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());return;}}catch(x){}}

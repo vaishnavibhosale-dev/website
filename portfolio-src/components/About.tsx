@@ -298,6 +298,10 @@ export default function About() {
         </ul>
       </section>
 
+      <div className="about-end">
+        <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
+      </div>
+
       <footer className="about-foot">
         <p>© 2026 Vaishnavi Bhosale. All rights reserved.</p>
       </footer>

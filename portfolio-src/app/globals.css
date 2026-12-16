@@ -1350,6 +1350,14 @@ button.contact-link:focus-visible {
 }
 
 /* The footer: the © line, only reached at the very end of the scroll */
+/* the end of the About page: back to the work on the laptop */
+.about-end {
+  display: flex;
+  justify-content: center;
+  padding: clamp(48px, 9vh, 110px) 20px clamp(40px, 7vh, 80px);
+  background: #000;
+}
+
 .about-foot {
   display: flex;
   align-items: center;
@@ -2711,11 +2719,13 @@ button.contact-link:focus-visible {
   }
 }
 /* "Back to all work": the nav's glass, item and scale */
-.cos-end .glass {
+.cos-end .glass,
+.about-end .glass {
   padding: 8px 10px;
   scale: var(--ns);
 }
-.cos-end .glass-item.wide {
+.cos-end .glass-item.wide,
+.about-end .glass-item.wide {
   width: auto;
   padding: 0 26px;
   font-size: 20px;
@@ -2729,4 +2739,9 @@ button.contact-link:focus-visible {
     font-size: clamp(15px, 4.2vw, 21px);
     gap: 8px;
   }
+}
+
+/* a reload returning to its scroll spot: hidden until it has jumped there (see lib/boot.ts) */
+html[data-restoring] body {
+  opacity: 0;
 }
