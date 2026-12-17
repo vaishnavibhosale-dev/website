@@ -23,7 +23,7 @@ const CHAPTERS = [
 ];
 
 const BRAND = ["Sensual", "Confident", "Femininity", "Bold"];
-const SHOW = ["Theatrical", "Dramatic", "Playful Allure", "Vintage Circus", "Cabaret"];
+const SHOW = ["Theatrical", "Dramatic", "Playful allure", "Vintage circus", "Cabaret"];
 
 const PALETTE = [
   { code: "19-3911 TCX", name: "Black Beauty", hex: "#2b2b2f" },
@@ -66,7 +66,7 @@ const LOOKS = [
 const front = (i: number) => `${S}look-${i + 1}.webp`;
 const back = (i: number) => `${S}back-${i + 1}.webp`;
 const sheet = (i: number) => `${S}sheet-${i + 1}.webp`;
-const LINEUP: Shot[] = LOOKS.map((l, i) => ({ src: front(i), alt: `Look ${pad(i + 1)}: ${l.t}`, caption: `Act ${pad(i + 1)} · ${l.t}`, paper: true }));
+const LINEUP: Shot[] = LOOKS.map((l, i) => ({ src: front(i), alt: `Look ${pad(i + 1)}: ${l.t}`, caption: `Look ${i + 1}, ${l.t.toLowerCase()}`, paper: true }));
 const BOARDS: Shot[] = [
   { src: `${S}concept-board.webp`, alt: "Concept board: lace, aerial silks, spotlights, harlequin tights and stripes", caption: "Concept board", paper: true },
   { src: `${S}mood-board.webp`, alt: "Mood board: big-top stripes, a carousel canopy, velvet curtains, lace, a checkerboard and the palette", caption: "Mood board", paper: true },
@@ -96,27 +96,6 @@ export default function Showtime() {
           .to(".sh-curtain.r", { xPercent: 100, duration: 1.6, ease: "power3.inOut" }, 0)
           .from(".sh-rise", { opacity: 0, y: 30, duration: 0.9, ease: "power3.out", stagger: 0.1 }, 0.8);
 
-        ScrollTrigger.batch("[data-rv]", {
-          start: "top 88%",
-          once: true,
-          onEnter: (b) =>
-            gsap.fromTo(
-              b,
-              { opacity: 0, y: 40 },
-              { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, clearProps: "transform,opacity" },
-            ),
-        });
-        gsap.set("[data-rv]", { opacity: 0 });
-
-        // the line-up walks on stage one by one
-        gsap.from(".sh-act", {
-          opacity: 0,
-          y: 50,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.09,
-          scrollTrigger: { trigger: ".sh-stage", start: "top 75%", once: true },
-        });
       } else gsap.set(".sh-curtain", { display: "none" });
 
       CHAPTERS.forEach((c, i) => {
@@ -205,28 +184,22 @@ export default function Showtime() {
         <div className="sh-valance" aria-hidden />
         <div className="sh-beam" aria-hidden />
         <div className="sh-hero-in">
-          <p className="sh-eyebrow sh-rise">Lingerie collection · in collaboration with</p>
-          <p className="sh-collab sh-rise">
-            hunkemöller <span>×</span>
-          </p>
+          <p className="sh-collab sh-rise">Hunkemöller presents</p>
           <h1 className="sh-rise">
             Showtime
             <br />
-            <em>Secrets</em>
+            Secrets
           </h1>
           <p className="sh-lede sh-rise">
-            Bold spectacle on stage, intimate layers beneath.
+            A lingerie collection in seven looks. Bold spectacle on stage, intimate layers beneath.
           </p>
-          <ol className="sh-toc sh-rise">
+          <ul className="sh-toc sh-rise">
             {CHAPTERS.slice(1).map((c, i) => (
               <li key={c.id}>
-                <button onClick={() => goChapter(i + 1)}>
-                  <span>Act {pad(i + 1)}</span>
-                  {c.label}
-                </button>
+                <button onClick={() => goChapter(i + 1)}>{c.label}</button>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
         <div className="sh-curtain l" aria-hidden />
         <div className="sh-curtain r" aria-hidden />
@@ -235,24 +208,23 @@ export default function Showtime() {
 
       {/* ---------- 01 concept ---------- */}
       <section id="s-concept" className="sh-sec paper">
-        <header className="sh-chap" data-rv>
-          <span className="num">Act 01</span>
+        <header className="sh-chap">
           <h2>The concept</h2>
         </header>
         <div className="sh-concept">
           <div>
-            <p className="sh-big" data-rv>
+            <p className="sh-big">
               A lingerie collection inspired by the duality of circus performance and private identity, where bold
               spectacle on stage contrasts with intimate, hidden layers beneath.
             </p>
-            <p className="sh-note" data-rv>
+            <p className="sh-note">
               The collection translates circus visual drama, stripes, harnesses, spotlights and movement, into sensual,
               wearable lingerie, balancing visibility with secrecy.
             </p>
           </div>
-          <div className="sh-pair" data-rv>
+          <div className="sh-pair">
             <div className="sh-words">
-              <p className="who">hunkemöller</p>
+              <p className="who">Hunkemöller</p>
               <ul>
                 {BRAND.map((w) => (
                   <li key={w}>{w}</li>
@@ -278,23 +250,22 @@ export default function Showtime() {
 
       {/* ---------- 02 boards ---------- */}
       <section id="s-boards" className="sh-sec">
-        <header className="sh-chap" data-rv>
-          <span className="num">Act 02</span>
+        <header className="sh-chap">
           <h2>Concept &amp; mood</h2>
         </header>
-        <p className="sh-note light" data-rv>
+        <p className="sh-note light">
           Lace in shadow, aerial silks, spotlights on harlequin tights, a striped big top and velvet curtains. Click a
           board to see it up close.
         </p>
         <div className="sh-boards">
           {BOARDS.map((b, i) => (
-            <button key={b.src} className={`sh-board b${i}`} data-rv onClick={() => open(BOARDS, i)}>
+            <button key={b.src} className={`sh-board b${i}`} onClick={() => open(BOARDS, i)}>
               <img src={b.src} {...wh(b.src)} alt={b.alt} loading="lazy" />
               <span className="cap">{b.caption}</span>
             </button>
           ))}
         </div>
-        <div className="sh-palette" data-rv>
+        <div className="sh-palette">
           {PALETTE.map((p) => (
             <button key={p.code} onClick={() => copy(p)} aria-label={`Copy Pantone ${p.code}, ${p.name}`}>
               <span className="chip" style={{ background: p.hex }} />
@@ -307,11 +278,10 @@ export default function Showtime() {
 
       {/* ---------- 03 line-up on stage ---------- */}
       <section id="s-show" className="sh-sec sh-show">
-        <header className="sh-chap" data-rv>
-          <span className="num">Act 03</span>
+        <header className="sh-chap">
           <h2>The line-up</h2>
         </header>
-        <p className="sh-note light" data-rv>
+        <p className="sh-note light">
           Seven looks take the stage. Move the spotlight across them, and pick one to see it from behind.
         </p>
         <div
@@ -348,14 +318,13 @@ export default function Showtime() {
 
       {/* ---------- 04 behind the curtain ---------- */}
       <section id="s-behind" className="sh-sec paper sh-behind">
-        <header className="sh-chap" data-rv>
-          <span className="num">Act 04</span>
+        <header className="sh-chap">
           <h2>Behind the curtain</h2>
         </header>
-        <p className="sh-note" data-rv>
+        <p className="sh-note">
           Every look, front and back, with what it&rsquo;s made of. Turn a look around to see its secret side.
         </p>
-        <div className="sh-picker" role="tablist" aria-label="Looks" data-rv>
+        <div className="sh-picker" role="tablist" aria-label="Looks">
           {LOOKS.map((l, i) => (
             <button key={i} role="tab" aria-selected={look === i} onClick={() => pick(i)} aria-label={`Look ${pad(i + 1)}, ${l.t}`}>
               <img src={front(i)} {...wh(front(i))} alt="" loading="lazy" />
@@ -363,7 +332,7 @@ export default function Showtime() {
             </button>
           ))}
         </div>
-        <div className="sh-look" data-rv>
+        <div className="sh-look">
           <button
             className="sh-card"
             data-turned={turned || undefined}
@@ -378,9 +347,6 @@ export default function Showtime() {
             </span>
           </button>
           <div className="sh-spec">
-            <p className="sh-eyebrow ink">
-              Look {pad(look + 1)} / {pad(LOOKS.length)}
-            </p>
             <h3>{L.t}</h3>
             <ul>
               {L.d.map((d) => (
@@ -393,7 +359,7 @@ export default function Showtime() {
               </button>
               <button
                 className="sh-btn ghost"
-                onClick={() => open([{ src: sheet(look), alt: `Spec sheet for look ${pad(look + 1)}`, caption: `Look ${pad(look + 1)} · spec sheet`, paper: true }], 0)}
+                onClick={() => open([{ src: sheet(look), alt: `Spec sheet for look ${pad(look + 1)}`, caption: `Look ${look + 1}, spec sheet`, paper: true }], 0)}
               >
                 Spec sheet
               </button>
@@ -416,11 +382,8 @@ export default function Showtime() {
       {/* ---------- curtain call ---------- */}
       <section className="sh-sec sh-end">
         <div className="sh-valance" aria-hidden />
-        <p className="sh-eyebrow" data-rv>
-          Curtain call
-        </p>
-        <h2 data-rv>Visibility, balanced with secrecy</h2>
-        <div className="cos-end" data-rv>
+        <h2>Visibility, balanced with secrecy</h2>
+        <div className="cos-end">
           <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
         </div>
       </section>

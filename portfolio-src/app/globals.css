@@ -4116,27 +4116,30 @@ html[data-restoring] body {
 
 /* =====================================================================
    Showtime Secrets (/showtime)
-   A circus after dark: velvet curtains, big-top stripes, a spotlight on
-   the stage, harlequin diamonds. Her Pantones: Black Beauty, Emboldened,
-   Snorkel Blue and Habanero Gold, on old cream paper.
+   Set like a cabaret playbill: velvet-curtain wine, programme paper,
+   Limelight titles, Cormorant text. Her four Pantones appear as real
+   chips; the spotlight on the line-up is the one bright moment.
    ===================================================================== */
 
 .sh {
+  --wine: #2a1016;
+  --wine-2: #3a161e;
   --red: #8b1d2c;
-  --red-2: #b0283b;
+  --red-2: #a8283a;
   --blue: #0f5592;
-  --blue-l: #6f9fd8;
-  --gold: #fdd24b;
-  --paper: #ede6d8;
+  --paper: #efe7d6;
   --ink: #2a1414;
-  --cream-t: #f4ecde;
-  --mut: #f4ecdea8;
+  --ink-2: #2a1414b3;
+  --cream: #f3ead9;
+  --cream-2: #f3ead9b3;
+  --line-d: #f3ead926;
+  --line-l: #2a141426;
   --disp: var(--font-show), "Limelight", Georgia, serif;
   --lind: var(--font-lind), "Cormorant Garamond", Georgia, serif;
   --navb: calc(max(calc(94px * var(--s)), 10px) + 72px * var(--ns) + 20px);
   --gut: clamp(20px, 5vw, 96px);
-  background: #0b0607;
-  color: var(--cream-t);
+  background: var(--wine);
+  color: var(--cream);
   font-family: var(--lind);
   font-weight: 500;
   font-variant-numeric: lining-nums;
@@ -4158,6 +4161,10 @@ html[data-restoring] body {
   padding: 0;
   cursor: pointer;
 }
+.sh button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
 .sh img {
   display: block;
   max-width: 100%;
@@ -4172,58 +4179,26 @@ html[data-restoring] body {
   font-weight: 400;
   margin: 0;
 }
-.sh-eyebrow,
-.sh-chap .num {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--lind);
-  font-size: clamp(15px, 1.1vw, 17px);
-  font-weight: 600;
-  color: var(--gold);
-  margin: 0 0 16px;
-}
-.sh-eyebrow::before,
-.sh-chap .num::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  rotate: 45deg;
-  background: currentColor;
-  flex: none;
-}
-.sh-eyebrow.ink {
-  color: var(--red);
-}
 
-/* ---------- hero ---------- */
+/* ---------- hero: the playbill ---------- */
 .sh-hero {
   position: relative;
   min-height: 100svh;
   display: grid;
   place-items: center;
   overflow: hidden;
-  padding: calc(var(--navb) + 30px) var(--gut) clamp(110px, 15vh, 160px);
-  background:
-    radial-gradient(60% 70% at 50% 45%, #3a0d14 0%, #1a0709 55%, #0b0607 100%);
+  padding: calc(var(--navb) + 32px) var(--gut) clamp(112px, 15vh, 160px);
+  background: radial-gradient(56% 64% at 50% 46%, #4a1a23 0%, var(--wine) 70%);
   text-align: center;
 }
 .sh-beam {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: conic-gradient(from 180deg at 50% -10%, transparent 168deg, #ffe7b51f 176deg, #ffe7b52e 180deg, #ffe7b51f 184deg, transparent 192deg);
+  background: conic-gradient(from 180deg at 50% -10%, transparent 168deg, #ffe7b514 176deg, #ffe7b524 180deg, #ffe7b514 184deg, transparent 192deg);
 }
 .sh-floor {
-  position: absolute;
-  left: 50%;
-  bottom: -18vh;
-  width: 120vw;
-  height: 40vh;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #ffe7b52a, transparent);
-  pointer-events: none;
+  display: none;
 }
 .sh-valance {
   position: absolute;
@@ -4231,47 +4206,32 @@ html[data-restoring] body {
   top: 0;
   left: 0;
   right: 0;
-  height: clamp(34px, 5vw, 64px);
+  height: clamp(32px, 5vw, 64px);
   background: repeating-linear-gradient(90deg, var(--red) 0 clamp(26px, 3vw, 48px), var(--paper) 0 calc(2 * clamp(26px, 3vw, 48px)));
-  -webkit-mask: radial-gradient(circle at 50% 0, #000 70%, transparent 71%) 0 100% / calc(2 * clamp(26px, 3vw, 48px)) 100% repeat-x;
   mask: radial-gradient(clamp(26px, 3vw, 48px) at 50% 0, #000 98%, transparent) 0 0 / clamp(26px, 3vw, 48px) 100% repeat-x;
-  filter: drop-shadow(0 6px 10px #0009);
-  opacity: 0.95;
 }
 .sh-hero-in {
   position: relative;
   z-index: 2;
-  max-width: 900px;
+  max-width: 1100px;
 }
 .sh-collab {
-  font-family: var(--lind);
-  font-size: clamp(22px, 2.4vw, 40px);
-  color: var(--cream-t);
-  margin: 0 0 6px;
-  letter-spacing: 0.01em;
-}
-.sh-collab span {
-  color: var(--red-2);
-  margin-left: 0.3em;
+  font-size: clamp(22px, 2vw, 32px);
+  color: var(--cream-2);
+  margin: 0 0 clamp(16px, 2vw, 28px);
 }
 .sh-hero h1 {
-  font-size: clamp(52px, 9vw, 160px);
-  line-height: 1;
-  color: var(--cream-t);
-  margin-bottom: clamp(18px, 2.4vw, 34px);
-}
-.sh-hero h1 em {
-  font-style: normal;
-  color: var(--red-2);
-  padding-left: 0.4em;
+  font-size: clamp(56px, 10vw, 176px);
+  line-height: 0.95;
+  color: var(--cream);
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 .sh-lede {
-  font-family: var(--lind);
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: clamp(20px, 1.7vw, 26px);
   line-height: 1.45;
-  color: var(--mut);
-  max-width: 36em;
-  margin: 0 auto clamp(26px, 3vw, 44px);
+  color: var(--cream-2);
+  max-width: 28em;
+  margin: 0 auto clamp(32px, 4vw, 48px);
 }
 .sh-toc {
   list-style: none;
@@ -4283,25 +4243,19 @@ html[data-restoring] body {
   gap: 8px 32px;
 }
 .sh-toc button {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 0;
-  font-size: 17px;
-  border-bottom: 1px solid #f4ecde33;
-  transition: border-color 0.25s, color 0.25s;
-}
-.sh-toc span {
-  font-size: 15px;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
+  padding: 4px 0;
+  font-size: 19px;
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--line-d);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
 }
 @media (hover: hover) {
   .sh-toc button:hover {
-    border-color: var(--gold);
+    text-decoration-color: var(--cream);
   }
 }
-/* velvet curtains, drawn open on arrival */
 .sh-curtain {
   position: absolute;
   z-index: 4;
@@ -4312,7 +4266,6 @@ html[data-restoring] body {
   background:
     linear-gradient(180deg, #0006, transparent 30%, transparent 75%, #0008),
     repeating-linear-gradient(90deg, #4a0a12 0, #7d1424 3.2%, #a01d30 4.4%, #7d1424 5.8%, #4a0a12 8%);
-  box-shadow: inset 0 0 80px #000a;
 }
 .sh-curtain.l {
   left: 0;
@@ -4324,222 +4277,188 @@ html[data-restoring] body {
 /* ---------- sections ---------- */
 .sh-sec {
   position: relative;
-  padding: clamp(90px, 12vh, 160px) var(--gut);
+  padding: clamp(96px, 12vh, 160px) var(--gut);
 }
 .sh-sec.paper {
   background: var(--paper);
   color: var(--ink);
 }
 .sh-chap {
-  display: flex;
-  align-items: baseline;
-  gap: 0.8em;
-  margin: 0 0 clamp(18px, 2.4vw, 36px);
-}
-.sh-chap .num {
-  flex: none;
-  margin: 0;
-}
-.sh-sec.paper .sh-chap .num {
-  color: var(--blue);
+  margin: 0 0 clamp(16px, 2vw, 28px);
 }
 .sh-chap h2 {
-  font-size: clamp(34px, 4.6vw, 80px);
-  line-height: 1;
-  color: var(--cream-t);
+  font-size: clamp(36px, 4.6vw, 80px);
+  line-height: 1.05;
+  color: var(--cream);
 }
 .sh-sec.paper .sh-chap h2 {
   color: var(--red);
 }
 .sh-big {
-  font-family: var(--lind);
-  font-size: clamp(21px, 2vw, 34px);
+  font-size: clamp(22px, 2vw, 32px);
   line-height: 1.35;
-  max-width: 30em;
-  margin: 0 0 16px;
-  color: var(--red);
+  max-width: 28em;
+  margin: 0 0 20px;
+  color: var(--ink);
 }
 .sh-note {
-  font-size: clamp(18px, 1.3vw, 22px);
+  font-size: clamp(18px, 1.3vw, 21px);
   line-height: 1.6;
-  max-width: 44em;
-  color: #2a1414b8;
-  margin: 0 0 clamp(22px, 2.6vw, 40px);
+  max-width: 40em;
+  color: var(--ink-2);
+  margin: 0 0 clamp(24px, 3vw, 40px);
 }
 .sh-note.light {
-  color: var(--mut);
+  color: var(--cream-2);
 }
 
-/* concept */
+/* concept: two cast lists, joined by the collaboration */
 .sh-concept {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(30px, 5vw, 100px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 112px);
+  align-items: start;
+  padding-top: 8px;
 }
 .sh-pair {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 16px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  align-items: stretch;
+  border-top: 1px solid var(--line-l);
+  padding-top: 24px;
 }
 .sh-pair .x {
-  font-family: var(--lind);
-  font-size: clamp(44px, 4vw, 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--disp);
+  font-size: clamp(32px, 3vw, 44px);
   line-height: 1;
   color: var(--red);
 }
-.sh-words {
-  padding: clamp(20px, 2vw, 32px);
-  border-radius: 16px;
-  border: 1px solid #0f559240;
-  background: #f6f1e7;
-}
-.sh-words.show {
-  border-color: #8b1d2c40;
+.sh-pair .x::before,
+.sh-pair .x::after {
+  content: "";
+  flex: 1;
+  width: 1px;
+  background: var(--line-l);
 }
 .sh-words .who {
-  font-family: var(--lind);
-  font-size: clamp(20px, 1.8vw, 30px);
+  font-family: var(--disp);
+  font-size: clamp(20px, 1.6vw, 26px);
   color: var(--blue);
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 }
 .sh-words.show .who {
-  font-family: var(--disp);
   color: var(--red);
 }
 .sh-words ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
 }
 .sh-words li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--lind);
-  font-size: 18px;
-  color: var(--blue);
-}
-.sh-words li::before {
-  content: "";
-  width: 4px;
-  height: 4px;
-  rotate: 45deg;
-  background: currentColor;
-  opacity: 0.6;
-}
-.sh-words.show li {
-  color: var(--red);
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.6;
+  color: var(--ink);
 }
 
-/* harlequin divider */
+/* harlequin divider, from her mood board */
 .sh-harlequin {
-  height: clamp(54px, 6vw, 90px);
+  height: clamp(56px, 6vw, 88px);
   background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='72'%3E%3Cpolygon points='24,0 48,36 24,72 0,36' fill='%238b1d2c'/%3E%3Cpolygon points='0,-36 24,0 0,36 -24,0' fill='%232b2b2f'/%3E%3Cpolygon points='48,-36 72,0 48,36 24,0' fill='%232b2b2f'/%3E%3Cpolygon points='0,36 24,72 0,108 -24,72' fill='%232b2b2f'/%3E%3Cpolygon points='48,36 72,72 48,108 24,72' fill='%232b2b2f'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='72'%3E%3Cpolygon points='24,0 48,36 24,72 0,36' fill='%238b1d2c'/%3E%3Cpolygon points='0,-36 24,0 0,36 -24,0' fill='%232a1016'/%3E%3Cpolygon points='48,-36 72,0 48,36 24,0' fill='%232a1016'/%3E%3Cpolygon points='0,36 24,72 0,108 -24,72' fill='%232a1016'/%3E%3Cpolygon points='48,36 72,72 48,108 24,72' fill='%232a1016'/%3E%3C/svg%3E");
   background-size: 48px 72px;
   background-position: center;
 }
 
-/* boards */
+/* boards, pinned like programme pages */
 .sh-boards {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(14px, 2vw, 34px);
-  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  align-items: start;
 }
 .sh-board {
-  position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--paper);
-  box-shadow: 0 30px 70px -40px #000;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.sh-board.b0 {
-  rotate: -1.2deg;
-}
-.sh-board.b1 {
-  rotate: 1deg;
-}
-@media (hover: hover) {
-  .sh-board:hover {
-    transform: translateY(-2px);
-  }
+  display: block;
+  text-align: left;
 }
 .sh-board img {
   width: 100%;
+  border-radius: 2px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sh-board.b0 img {
+  rotate: -1deg;
+}
+.sh-board.b1 img {
+  rotate: 0.8deg;
+}
+@media (hover: hover) {
+  .sh-board:hover img {
+    transform: translateY(-2px);
+  }
 }
 .sh-board .cap {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 4px 12px;
-  border-radius: 8px;
-  background: #0b0607c4;
-  color: #fff;
-  font-size: 14px;
+  display: block;
+  margin-top: 12px;
+  font-size: 18px;
+  color: var(--cream-2);
 }
+
+/* her Pantones, as chips */
 .sh-palette {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: clamp(34px, 5vh, 60px);
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: clamp(48px, 7vh, 80px);
+  max-width: 880px;
 }
 .sh-palette button {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 12px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   text-align: left;
-  padding: 12px;
-  border-radius: 16px;
-  border: 1px solid #f4ecde26;
-  transition: background 0.25s;
+  background: #fbf8f1;
+  color: var(--ink);
+  padding: 8px 8px 12px;
+  border-radius: 2px;
+  transition: transform 0.2s;
 }
-@media (hover: hover) {
-  .sh-palette button:hover {
-    background: #f4ecde10;
-  }
+.sh-palette button:active {
+  transform: scale(0.98);
 }
 .sh-palette .chip {
-  grid-row: span 2;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 1px #ffffff26;
-}
-.sh-palette b {
-  font-weight: 500;
-  font-size: 17px;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  margin-bottom: 12px;
 }
 .sh-palette small {
-  font-size: 14px;
-  color: var(--mut);
+  order: 2;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.sh-palette b {
+  order: 3;
+  font-weight: 600;
+  font-size: 18px;
 }
 
 /* line-up on stage, under a spotlight */
-.sh-show {
-  background: radial-gradient(70% 60% at 50% 100%, #2a0a10, #0b0607 70%);
-}
 .sh-stage {
   position: relative;
-  border-radius: 28px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--paper);
-  padding: clamp(24px, 3vw, 50px) clamp(10px, 2vw, 30px) clamp(16px, 2vw, 26px);
+  padding: clamp(24px, 3vw, 48px) clamp(12px, 2vw, 32px) clamp(16px, 2vw, 24px);
   --x: 50%;
   --y: 40%;
 }
 .sh-acts {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(4px, 1vw, 18px);
+  gap: clamp(4px, 1vw, 16px);
 }
 .sh-act {
   position: relative;
@@ -4549,13 +4468,15 @@ html[data-restoring] body {
 }
 .sh-act img {
   width: 100%;
-  max-width: 170px;
+  max-width: 168px;
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sh-act[data-lit] img {
+  transform: translateY(-4px);
 }
 .sh-act .tag {
   margin-top: 8px;
-  font-family: var(--lind);
-  font-size: clamp(12px, 1vw, 16px);
+  font-size: clamp(14px, 1.1vw, 17px);
   color: var(--ink);
   text-align: center;
   line-height: 1.25;
@@ -4564,21 +4485,17 @@ html[data-restoring] body {
   display: block;
   font-style: normal;
   font-family: var(--disp);
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: clamp(18px, 1.5vw, 24px);
   color: var(--red);
-}
-.sh-act[data-lit] img {
-  transform: translateY(-4px);
 }
 .sh-dark {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 42%, transparent 0 30%, #0b06078c 70%);
-  transition: background 0.3s;
+  background: radial-gradient(circle at 50% 42%, transparent 0 30%, #2a10168c 70%);
 }
 .sh-stage[data-spot] .sh-dark {
-  background: radial-gradient(circle clamp(120px, 12vw, 200px) at var(--x) var(--y), transparent 0 60%, #0b0607d9 100%);
+  background: radial-gradient(circle clamp(120px, 12vw, 200px) at var(--x) var(--y), transparent 0 60%, #2a1016d9 100%);
 }
 
 /* behind the curtain */
@@ -4587,21 +4504,20 @@ html[data-restoring] body {
   gap: 8px;
   overflow-x: auto;
   padding: 4px 2px 12px;
-  margin-bottom: clamp(20px, 3vw, 40px);
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 .sh-picker button {
-  position: relative;
   flex: none;
-  width: 70px;
-  border-radius: 12px;
-  background: #f8f4ec;
-  border: 1px solid #2a141424;
+  width: 72px;
+  border-radius: 4px;
+  background: #f8f3e9;
+  box-shadow: inset 0 0 0 1px var(--line-l);
   padding: 8px 8px 4px;
   opacity: 0.6;
-  transition: opacity 0.25s, border-color 0.25s, background 0.25s;
+  transition: opacity 0.2s, box-shadow 0.2s;
 }
 .sh-picker button img {
-  height: 110px;
+  height: 112px;
   width: auto;
   margin: 0 auto;
   object-fit: contain;
@@ -4610,20 +4526,19 @@ html[data-restoring] body {
   display: block;
   font-family: var(--disp);
   color: var(--red);
-  font-size: 17px;
+  font-size: 16px;
 }
 .sh-picker button[aria-selected="true"],
 .sh-picker button:hover {
   opacity: 1;
 }
 .sh-picker button[aria-selected="true"] {
-  border-color: var(--red);
-  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--red);
 }
 .sh-look {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(24px, 5vw, 90px);
+  gap: clamp(24px, 5vw, 96px);
   align-items: center;
 }
 .sh-card {
@@ -4639,9 +4554,9 @@ html[data-restoring] body {
   inset: 0;
   display: grid;
   place-items: center;
-  border-radius: 22px;
-  background: #f8f4ec;
-  box-shadow: 0 30px 60px -36px #2a1414aa;
+  border-radius: 4px;
+  background: #f8f3e9;
+  box-shadow: inset 0 0 0 1px var(--line-l);
   backface-visibility: hidden;
   transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
 }
@@ -4660,35 +4575,22 @@ html[data-restoring] body {
   transform: rotateY(0deg);
 }
 .sh-spec h3 {
-  font-size: clamp(28px, 3vw, 52px);
+  font-size: clamp(28px, 3vw, 48px);
   line-height: 1.1;
   color: var(--red);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 .sh-spec ul {
   list-style: none;
   padding: 0;
-  margin: 0 0 26px;
-  display: grid;
-  gap: 0;
+  margin: 0 0 28px;
   max-width: 520px;
+  border-top: 1px solid var(--line-l);
 }
 .sh-spec li {
-  font-family: var(--lind);
-  font-size: clamp(17px, 1.3vw, 21px);
+  font-size: clamp(18px, 1.4vw, 22px);
   padding: 8px 0;
-  border-bottom: 1px solid #2a14141f;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.sh-spec li::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  rotate: 45deg;
-  background: var(--red);
-  flex: none;
+  border-bottom: 1px solid var(--line-l);
 }
 .sh-actions {
   display: flex;
@@ -4698,21 +4600,20 @@ html[data-restoring] body {
 }
 .sh .sh-btn {
   padding: 12px 20px;
-  border-radius: 99px;
-  background: var(--red) !important;
-  color: #fff !important;
-  font-weight: 500;
-  font-size: 17px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font-size: 18px;
   font-weight: 600;
-  transition: transform 0.2s, background 0.25s;
+  transition: transform 0.2s, background-color 0.2s;
 }
 .sh .sh-btn span {
   display: inline-block;
-  margin-left: 6px;
+  margin-left: 4px;
 }
 .sh .sh-btn.ghost {
-  background: transparent !important;
-  color: var(--red) !important;
+  background: transparent;
+  color: var(--red);
   box-shadow: inset 0 0 0 1px #8b1d2c66;
 }
 .sh .sh-btn:active {
@@ -4720,10 +4621,10 @@ html[data-restoring] body {
 }
 @media (hover: hover) {
   .sh .sh-btn:not(.ghost):hover {
-    background: var(--red-2) !important;
+    background: var(--red-2);
   }
   .sh .sh-btn.ghost:hover {
-    background: #8b1d2c12 !important;
+    background: #8b1d2c12;
   }
 }
 .sh-steps {
@@ -4731,12 +4632,12 @@ html[data-restoring] body {
   gap: 8px;
 }
 .sh-steps button {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #2a141440;
-  font-size: 19px;
-  transition: background 0.25s, color 0.25s;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line-l);
+  font-size: 20px;
+  transition: background-color 0.2s, color 0.2s;
 }
 @media (hover: hover) {
   .sh-steps button:hover {
@@ -4748,14 +4649,13 @@ html[data-restoring] body {
 /* curtain call */
 .sh-end {
   text-align: center;
-  padding-top: clamp(130px, 18vh, 200px);
-  background: radial-gradient(60% 80% at 50% 0%, #3a0d14, #0b0607 70%);
+  padding-top: clamp(128px, 18vh, 200px);
 }
 .sh-end h2 {
-  font-size: clamp(30px, 4.2vw, 72px);
+  font-size: clamp(32px, 4.2vw, 72px);
   line-height: 1.1;
   max-width: 14ch;
-  margin: 0 auto 10px;
+  margin: 0 auto 16px;
 }
 
 /* tall screens */
@@ -4765,20 +4665,13 @@ html[data-restoring] body {
   .sh-look {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sh-pair {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-  }
-  .sh-pair .sh-words {
-    width: 100%;
-  }
   .sh-palette {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .sh-stage {
     overflow-x: auto;
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
   .sh-acts {
     grid-template-columns: repeat(7, 120px);
@@ -4790,8 +4683,8 @@ html[data-restoring] body {
   .sh-card {
     width: min(70vw, 260px);
   }
-  .sh-board.b0,
-  .sh-board.b1 {
+  .sh-board.b0 img,
+  .sh-board.b1 img {
     rotate: 0deg;
   }
 }
