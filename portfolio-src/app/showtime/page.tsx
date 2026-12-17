@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Eagle_Lake, Linden_Hill } from "next/font/google";
+import { Limelight, Cormorant_Garamond } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import StageScale from "@/components/StageScale";
 import Nav from "@/components/Nav";
 import Showtime from "@/components/Showtime";
 
-const display = Eagle_Lake({ variable: "--font-show", weight: "400", subsets: ["latin"] });
-const serif = Linden_Hill({ variable: "--font-lind", weight: "400", style: ["normal", "italic"], subsets: ["latin"] });
+const display = Limelight({ variable: "--font-show", weight: "400", subsets: ["latin"] });
+const serif = Cormorant_Garamond({ variable: "--font-lind", weight: ["400", "500", "600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Showtime Secrets | Lingerie Collection | Vaishnavi Bhosale",
