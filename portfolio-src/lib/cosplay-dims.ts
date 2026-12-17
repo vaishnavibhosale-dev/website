@@ -213,7 +213,7 @@ export const DIMS: Record<string, [number, number]> = {
 136
 ],
 "/lady-macbeth/proc-patterns.webp": [
-960,
+928,
 1043
 ],
 "/lady-macbeth/proc-pin-1.webp": [

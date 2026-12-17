@@ -8,34 +8,23 @@ import { goHome } from "./Nav";
 import Lightbox, { type Shot } from "./Lightbox";
 import { DIMS } from "@/lib/cosplay-dims";
 
-/** width/height attributes for a page image, so its box is known before it loads */
-const wh = (src: string) => ({ width: DIMS[src]?.[0], height: DIMS[src]?.[1] });
-
 gsap.registerPlugin(ScrollTrigger);
 
 const C = "/lady-macbeth/";
+/** width/height attributes, so each image's box is known before it loads */
+const wh = (src: string) => ({ width: DIMS[src]?.[0], height: DIMS[src]?.[1] });
 
-const CHAPTERS = [
-  { id: "c-hero", label: "Lady Macbeth" },
-  { id: "c-concept", label: "Concept" },
-  { id: "c-mood", label: "Mood & material" },
-  { id: "c-form", label: "Form exploration" },
-  { id: "c-ideation", label: "Ideation" },
-  { id: "c-lineup", label: "Final line-up" },
-  { id: "c-tech", label: "Tech pack" },
-  { id: "c-process", label: "Process" },
-  { id: "c-final", label: "Final garment" },
+/** The five acts. The Latin headings follow the 1623 Folio's "Actus Primus. Scoena Prima." */
+const ACTS = [
+  { id: "act-1", n: "I", latin: "Actus Primus. Scena Quinta.", title: "Ambition", cue: 4 },
+  { id: "act-2", n: "II", latin: "Actus Secundus. Scena Secunda.", title: "The deed", cue: 9 },
+  { id: "act-3", n: "III", latin: "Actus Tertius. Scena Secunda.", title: "Rehearsal", cue: 15 },
+  { id: "act-4", n: "IV", latin: "Actus Quartus. Scena Prima.", title: "The crown", cue: 21 },
+  { id: "act-5", n: "V", latin: "Actus Quintus. Scena Prima.", title: "The sleepwalk", cue: 28 },
 ];
 
-const KEYWORDS = [
-  { w: "Power", x: 50, y: 8 },
-  { w: "Ambition", x: 22, y: 17 },
-  { w: "Guilt", x: 78, y: 17 },
-  { w: "Control", x: 9, y: 52 },
-  { w: "Decay", x: 92, y: 62 },
-  { w: "Repression", x: 17, y: 86 },
-  { w: "Femininity", x: 63, y: 95 },
-];
+/** Her seven keywords, set in the order of the arc she describes: dominance down to decay. */
+const HUMOURS = ["Ambition", "Power", "Control", "Femininity", "Repression", "Guilt", "Decay"];
 
 const SWATCHES = [
   { code: "19-1018 TCX", name: "Ganache", hex: "#451b0d" },
@@ -46,7 +35,7 @@ const SWATCHES = [
 const DRAPES: Shot[] = Array.from({ length: 32 }, (_, i) => ({
   src: `${C}drape-${String(i + 1).padStart(2, "0")}.webp`,
   alt: `Draping study ${i + 1} of 32`,
-  caption: `Form exploration · Study ${String(i + 1).padStart(2, "0")} / 32`,
+  caption: `Form exploration · study ${i + 1} of 32`,
   dark: true,
 }));
 
@@ -60,184 +49,143 @@ const PADX = 30 / 4410;
 const LOOKS: Shot[] = LOOK_SPANS.map((_, i) => ({
   src: `${C}look-${i + 1}.webp`,
   alt: `Final line-up, look ${i + 1}`,
-  caption: `Final line-up · Look ${String(i + 1).padStart(2, "0")} / 09${i === 4 ? " · taken to tech pack and made" : ""}`,
+  caption: `Final line-up · look ${i + 1} of 9${i === 4 ? " · the look that was made" : ""}`,
   paper: true,
 }));
 
 const TECH: Shot[] = [
-  { src: `${C}tech-1.webp`, alt: "Tech pack, corset top cover sheet", caption: "Corset top · Cover sheet", sheet: true },
-  { src: `${C}tech-2.webp`, alt: "Tech pack, corset top centre front", caption: "Corset top · Centre front", sheet: true },
-  { src: `${C}tech-3.webp`, alt: "Tech pack, corset top centre back", caption: "Corset top · Centre back", sheet: true },
-  { src: `${C}tech-4.webp`, alt: "Tech pack, skirt cover sheet", caption: "Skirt · Cover sheet", sheet: true },
-  { src: `${C}tech-5.webp`, alt: "Tech pack, skirt centre front", caption: "Skirt · Centre front", sheet: true },
-  { src: `${C}tech-6.webp`, alt: "Tech pack, skirt centre back", caption: "Skirt · Centre back", sheet: true },
+  { src: `${C}tech-1.webp`, alt: "Tech pack, corset top cover sheet", caption: "Corset top · cover sheet", sheet: true },
+  { src: `${C}tech-2.webp`, alt: "Tech pack, corset top centre front", caption: "Corset top · centre front", sheet: true },
+  { src: `${C}tech-3.webp`, alt: "Tech pack, corset top centre back", caption: "Corset top · centre back", sheet: true },
+  { src: `${C}tech-4.webp`, alt: "Tech pack, skirt cover sheet", caption: "Skirt · cover sheet", sheet: true },
+  { src: `${C}tech-5.webp`, alt: "Tech pack, skirt centre front", caption: "Skirt · centre front", sheet: true },
+  { src: `${C}tech-6.webp`, alt: "Tech pack, skirt centre back", caption: "Skirt · centre back", sheet: true },
 ];
 
-const STEPS = [
+/** The making, written as stage directions. */
+const STEPS: { dir: string; shots: { src: string; alt: string; black?: boolean }[] }[] = [
   {
-    n: "01",
-    title: "Style lines",
-    text: "The lines of the bodice taped straight onto the dress form, front, side and back.",
+    dir: "She marks the style lines in tape, front, side and back.",
     shots: [
-      { src: `${C}proc-tape-3.webp`, alt: "Dress form with style lines taped, front", cls: "cut" },
-      { src: `${C}proc-tape-2.webp`, alt: "Dress form with style lines taped, side", cls: "cut" },
-      { src: `${C}proc-tape-1.webp`, alt: "Dress form with style lines taped, back", cls: "cut" },
+      { src: `${C}proc-tape-3.webp`, alt: "Dress form with style lines taped, front" },
+      { src: `${C}proc-tape-2.webp`, alt: "Dress form with style lines taped, side" },
+      { src: `${C}proc-tape-1.webp`, alt: "Dress form with style lines taped, back" },
     ],
   },
+  { dir: "She lifts the shapes off the form and trues them into patterns.", shots: [{ src: `${C}proc-patterns.webp`, alt: "Calico pattern pieces laid out", black: true }] },
   {
-    n: "02",
-    title: "Patterns",
-    text: "The draped shapes lifted off the form and trued into pattern pieces.",
-    shots: [{ src: `${C}proc-patterns.webp`, alt: "Calico pattern pieces laid out", cls: "cut wide" }],
-  },
-  {
-    n: "03",
-    title: "Pinning",
-    text: "Red fabric gathered and pinned over the bust, pleat by pleat.",
+    dir: "She gathers the red and pins it, pleat by pleat.",
     shots: [
-      { src: `${C}proc-pin-1.webp`, alt: "Pinned red pleats over the bust", cls: "" },
-      { src: `${C}proc-pin-2.webp`, alt: "Pinned red pleats from the side", cls: "" },
+      { src: `${C}proc-pin-1.webp`, alt: "Pinned red pleats over the bust" },
+      { src: `${C}proc-pin-2.webp`, alt: "Pinned red pleats from the side" },
     ],
   },
-  {
-    n: "04",
-    title: "Hand-tacking",
-    text: "The pleats tacked by hand so they hold their shape before the final stitch.",
-    shots: [{ src: `${C}proc-tack.webp`, alt: "Hand-tacked red drape on the form", cls: "cut" }],
-  },
-  {
-    n: "05",
-    title: "Transparent",
-    text: "A sheer corset, its panels and boning left to show through.",
-    shots: [{ src: `${C}proc-transparent.webp`, alt: "Sheer black corset with beaded waist", cls: "" }],
-  },
-  {
-    n: "06",
-    title: "The bodice",
-    text: "Everything brought together: the draped bust, the corset and the beading.",
-    shots: [{ src: `${C}final-bodice.webp`, alt: "Finished bodice on the dress form", cls: "cut" }],
-  },
+  { dir: "She tacks the pleats by hand, so they hold.", shots: [{ src: `${C}proc-tack.webp`, alt: "Hand-tacked red drape on the form" }] },
+  { dir: "She leaves the corset sheer, its panels and boning showing.", shots: [{ src: `${C}proc-transparent.webp`, alt: "Sheer black corset with beaded waist" }] },
 ];
 
 const FINAL: Shot[] = [
-  { src: `${C}final-photo.webp`, alt: "The final garment worn by the model in a dark room", caption: "Final garment · The shoot" },
-  { src: `${C}final-form.webp`, alt: "The final garment on the dress form", caption: "Final garment · On the form", paper: true },
-  { src: `${C}final-bodice.webp`, alt: "The bodice, close up", caption: "Final garment · Bodice", paper: true },
-  { src: `${C}final-corset.webp`, alt: "The corset, close up", caption: "Final garment · Corset" },
-  { src: `${C}final-skirt.webp`, alt: "The tiered tartan skirt", caption: "Final garment · Skirt", paper: true },
+  { src: `${C}final-photo.webp`, alt: "The final garment worn by the model in a dark room", caption: "Final garment · the shoot" },
+  { src: `${C}final-form.webp`, alt: "The final garment on the dress form", caption: "Final garment · on the form", paper: true },
+  { src: `${C}final-bodice.webp`, alt: "The bodice, close up", caption: "Final garment · bodice", paper: true },
+  { src: `${C}final-corset.webp`, alt: "The corset, close up", caption: "Final garment · corset" },
+  { src: `${C}final-skirt.webp`, alt: "The tiered tartan skirt", caption: "Final garment · skirt", paper: true },
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/** A pool of lamplight that follows the pointer over an element (touch keeps its resting place). */
+function useLamp<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--lx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        el.style.setProperty("--ly", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+      });
+    };
+    const leave = () => {
+      el.style.removeProperty("--lx");
+      el.style.removeProperty("--ly");
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+  return ref;
+}
+
+function ActHead({ i, line, from }: { i: number; line: string; from: string }) {
+  const a = ACTS[i];
+  return (
+    <header className="act-head">
+      <p className="cue" aria-hidden>
+        <span className="lx">LX {a.cue}</span> <span className="sb">standby</span>
+        <span className="go">go</span>
+        <span className="scene">{a.latin}</span>
+      </p>
+      <h2>
+        <span className="act-n">{a.n}</span>
+        {a.title}
+      </h2>
+      <blockquote>
+        <p>{line}</p>
+        <cite>{from}</cite>
+      </blockquote>
+    </header>
+  );
+}
 
 export default function Cosplay() {
   const root = useRef<HTMLDivElement>(null);
   const pill = useRef<HTMLDivElement>(null);
+  const heroLamp = useLamp<HTMLButtonElement>();
+  const wallLamp = useLamp<HTMLButtonElement>();
+  const finalLamp = useLamp<HTMLButtonElement>();
   const [box, setBox] = useState<{ set: Shot[]; i: number } | null>(null);
-  const [chapter, setChapter] = useState(0);
-  const [study, setStudy] = useState(1);
+  const [act, setAct] = useState(-1);
   const [copied, setCopied] = useState<string | null>(null);
   const open = useCallback((set: Shot[], i: number) => setBox({ set, i }), []);
 
   useEffect(() => {
     const el = root.current!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Without this attribute (no script, or reduced motion) every scene is simply lit.
+    if (!reduce) el.setAttribute("data-cues", "");
+
     const ctx = gsap.context(() => {
-      // Hero: the photo is unveiled, then the title lines rise in.
       if (!reduce) {
         gsap
-          .timeline({ delay: 0.1, onComplete: () => gsap.set(".hero-rise", { clearProps: "all" }) })
-          .fromTo(
-            ".hero-photo",
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut", clearProps: "clipPath" },
-          )
-          .from(".hero-rise", { opacity: 0, y: 34, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0.45);
-
-        // Everything marked data-rv rises in once, and rests with no transform.
-        ScrollTrigger.batch("[data-rv]", {
-          start: "top 88%",
-          once: true,
-          onEnter: (b) =>
-            gsap.fromTo(
-              b,
-              { opacity: 0, y: 40 },
-              { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, clearProps: "transform,opacity" },
-            ),
-        });
-        gsap.set("[data-rv]", { opacity: 0 });
-
-        // The keyword map draws its arrows when it comes into view.
-        const paths = gsap.utils.toArray<SVGPathElement>(".kw-map path");
-        paths.forEach((p) => {
-          const l = p.getTotalLength();
-          gsap.set(p, { strokeDasharray: l, strokeDashoffset: l });
-        });
-        gsap.to(paths, {
-          strokeDashoffset: 0,
-          duration: 1.1,
-          ease: "power2.inOut",
-          stagger: 0.09,
-          scrollTrigger: { trigger: ".kw-map", start: "top 75%", once: true },
-        });
-        gsap.from(".kw-word", {
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.09,
-          delay: 0.5,
-          clearProps: "opacity",
-          scrollTrigger: { trigger: ".kw-map", start: "top 75%", once: true },
-        });
+          .timeline({ delay: 0.15 })
+          .fromTo(".pb-hero .stage-photo img", { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "power2.out", clearProps: "opacity" })
+          .from(".pb-hero .rise", { opacity: 0, y: 18, duration: 0.9, ease: "expo.out", stagger: 0.07, clearProps: "all" }, 0.35);
       }
-
-      // Horizontal galleries: the page scroll walks the track sideways.
-      gsap.utils.toArray<HTMLElement>(".hscroll").forEach((sec) => {
-        const track = sec.querySelector<HTMLElement>(".htrack")!;
-        const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-        const isForm = sec.id === "c-form";
-        let still: ReturnType<typeof setTimeout> | undefined;
-        gsap.to(track, {
-          x: () => -dist(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: sec,
-            start: "top top",
-            end: () => "+=" + dist(),
-            pin: true,
-            scrub: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              sec.style.setProperty("--p", self.progress.toFixed(4));
-              // hover effects rest while the track slides under the pointer
-              sec.setAttribute("data-moving", "");
-              clearTimeout(still);
-              still = setTimeout(() => sec.removeAttribute("data-moving"), 180);
-              if (isForm) setStudy(Math.min(32, 1 + Math.floor(self.progress * 32)));
-            },
-          },
+      // Each act's lighting cue goes as its scene reaches the stage.
+      ACTS.forEach((a, i) => {
+        ScrollTrigger.create({
+          trigger: "#" + a.id,
+          start: "top 72%",
+          onEnter: () => document.getElementById(a.id)?.setAttribute("data-lit", ""),
+        });
+        ScrollTrigger.create({
+          trigger: "#" + a.id,
+          start: "top 50%",
+          end: "bottom 50%",
+          onToggle: (self) => self.isActive && setAct(i),
         });
       });
-
-      // The final photo opens like a curtain as the chapter arrives.
-      if (!reduce)
-        gsap.fromTo(
-          ".final-photo",
-          { clipPath: "inset(0% 50% 0% 50%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "none",
-            scrollTrigger: { trigger: "#c-final", start: "top 85%", end: "top 15%", scrub: true },
-          },
-        );
-
-      // Which chapter is on screen (drives the side index and the pill).
-      CHAPTERS.forEach((c, i) => {
-        ScrollTrigger.create({
-          trigger: "#" + c.id,
-          start: "top 55%",
-          end: "bottom 55%",
-          onToggle: (self) => self.isActive && setChapter(i),
-        });
+      ScrollTrigger.create({
+        trigger: ".pb-hero",
+        start: "top top",
+        end: "bottom 50%",
+        onToggle: (self) => self.isActive && setAct(-1),
       });
       ScrollTrigger.create({
         trigger: ".cos-foot",
@@ -254,36 +202,23 @@ export default function Cosplay() {
 
     document.documentElement.removeAttribute("data-intro");
     document.documentElement.setAttribute("data-ready", "");
-
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
     document.fonts?.ready.then(refresh);
-    // images arriving late change heights
-    el.querySelectorAll("img").forEach((img) => {
-      if (!img.complete) img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
-    });
     return () => {
       window.removeEventListener("load", refresh);
       ctx.revert();
     };
   }, []);
 
-  // pinned chapters sit inside a pin spacer; use the spacer's place on the page
-  const topOf = (i: number) => {
-    const target = document.getElementById(CHAPTERS[i].id);
-    if (!target) return 0;
-    const at = (target.parentElement?.classList.contains("pin-spacer") ? target.parentElement : target)!;
-    return Math.round(at.getBoundingClientRect().top + window.scrollY);
-  };
-  const goChapter = (i: number) => scrollToTarget(topOf(i), 1.6);
-  // the next chapter is the first one that starts below where the page is now
+  const topOf = (id: string) => Math.round((document.getElementById(id)?.getBoundingClientRect().top ?? 0) + window.scrollY);
+  const goAct = (i: number) => scrollToTarget(topOf(ACTS[i].id), 1.6);
   const next = () => {
     const y = window.scrollY + 8;
-    const i = CHAPTERS.findIndex((_, k) => topOf(k) > y);
-    if (i >= 0) goChapter(i);
+    const i = ACTS.findIndex((a) => topOf(a.id) > y);
+    if (i >= 0) goAct(i);
     else scrollToTarget(document.documentElement.scrollHeight, 1.6);
   };
-
   const copy = (code: string) => {
     navigator.clipboard?.writeText(`PANTONE ${code}`).catch(() => {});
     setCopied(code);
@@ -291,236 +226,198 @@ export default function Cosplay() {
   };
 
   return (
-    <div ref={root} className="cos">
+    <div ref={root} className="pb">
       <div className="scroll-pill cos-pill" ref={pill}>
         <GlassPill onClick={next}>Scroll for more ;)</GlassPill>
       </div>
 
-      <nav className="cos-index" aria-label="Chapters">
-        {CHAPTERS.map((c, i) => (
-          <button key={c.id} onClick={() => goChapter(i)} aria-current={chapter === i ? "step" : undefined}>
-            <span className="dot" />
-            <span className="lbl">{c.label}</span>
+      <nav className="pb-index" aria-label="Acts">
+        {ACTS.map((a, i) => (
+          <button key={a.id} onClick={() => goAct(i)} aria-current={act === i ? "step" : undefined}>
+            <span className="n">{a.n}</span>
+            <span className="t">{a.title}</span>
           </button>
         ))}
       </nav>
 
-      {/* ---------- Hero ---------- */}
-      <section id="c-hero" className="cos-hero">
-        <div className="hero-text">
-          <p className="eyebrow hero-rise">Fashion Cosplay · Collection</p>
-          <h1 className="hero-rise">
-            Lady <em>Macbeth</em>
-          </h1>
-          <p className="hero-lede hero-rise">
-            Ambition and power drive a noblewoman into emotional ruin. A collection that follows her from regal
+      {/* ---------- Prologue ---------- */}
+      <section className="pb-hero" aria-label="Lady Macbeth">
+        <div className="hero-copy">
+          <h1 className="rise">Lady Macbeth</h1>
+          <p className="direction rise">
+            <span className="scene">Actus Primus. Scena Quinta.</span>
+            Enter Lady Macbeth, alone, with a letter.
+          </p>
+          <p className="lede rise">
+            A fashion cosplay collection in five acts. Ambition and power drive a noblewoman into emotional ruin. The collection follows her from regal
             dominance to psychological decay.
           </p>
-          <ol className="hero-toc hero-rise">
-            {CHAPTERS.slice(1).map((c, i) => (
-              <li key={c.id}>
-                <button onClick={() => goChapter(i + 1)}>
-                  <span>{pad(i + 1)}</span>
-                  {c.label}
+          <ol className="cue-list rise" aria-label="The acts">
+            {ACTS.map((a, i) => (
+              <li key={a.id}>
+                <button onClick={() => goAct(i)}>
+                  <span className="n">{a.n}</span>
+                  <span className="t">{a.title}</span>
                 </button>
               </li>
             ))}
           </ol>
         </div>
-        <button className="hero-photo" onClick={() => open(FINAL, 0)} aria-label="Open the final photo">
-          <img src={`${C}final-photo.webp`} {...wh(`${C}final-photo.webp`)} alt="The final garment worn by the model" fetchPriority="high" />
+        <button ref={heroLamp} className="stage-photo lamp" onClick={() => open(FINAL, 0)} aria-label="Open the final photograph">
+          <img src={`${C}final-photo.webp`} {...wh(`${C}final-photo.webp`)} alt="The final garment worn by the model, lit by one lamp" fetchPriority="high" />
+          <span className="pencil note-1" aria-hidden><span className="lx">LX 1</span> · go</span>
         </button>
       </section>
 
-      {/* ---------- 01 Concept ---------- */}
-      <section id="c-concept" className="cos-sec concept">
-        <header className="chap" data-rv>
-          <span className="num">01</span>
-          <h2>The concept</h2>
-        </header>
-        <div className="concept-grid">
-          <div className="concept-copy">
-            <p className="big" data-rv>
-              This collection is rooted in the psyche of Lady Macbeth, where ambition and power drive a noblewoman
-              into emotional ruin.
+      {/* ---------- Act I ---------- */}
+      <section id="act-1" className="act">
+        <ActHead i={0} line="Come, you spirits that tend on mortal thoughts, unsex me here." from="Lady Macbeth, I.v" />
+        <div className="act-1-body scene">
+          <div className="argument">
+            <p className="pb-big">
+              This collection is rooted in the psyche of Lady Macbeth, where ambition and power drive a noblewoman into
+              emotional ruin.
             </p>
-            <p data-rv>
-              Inspired by Shakespeare&rsquo;s original text and 11th-century Scotland, the designs visually narrate
-              her transformation, from regal dominance to psychological decay.
+            <p>
+              Inspired by Shakespeare&rsquo;s original text and 11th-century Scotland, the designs visually narrate her
+              transformation, from regal dominance to psychological decay.
             </p>
-            <div className="role" data-rv>
-              <h3>Role in the story</h3>
-              <p>
-                She is Macbeth&rsquo;s wife, the Lady of Glamis, who later becomes Queen of Scotland after Macbeth
-                seizes the throne.
-              </p>
-              <p>
-                She is central to Macbeth&rsquo;s transformation from a noble warrior to a tyrannical murderer. She
-                persuades him to kill King Duncan and seize the throne.
-              </p>
-            </div>
+            <h3 className="sc">Her part in the play</h3>
+            <p>
+              Macbeth&rsquo;s wife, the Lady of Glamis, who becomes Queen of Scotland once Macbeth seizes the throne.
+              She is central to his turn from noble warrior to tyrant: she persuades him to kill King Duncan and take
+              the crown.
+            </p>
           </div>
-          <div className="kw-map" aria-label="Keywords: Power, Ambition, Guilt, Control, Decay, Repression, Femininity">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-              {KEYWORDS.map((k) => {
-                const cx = 50 + (k.x - 50) * 0.18;
-                const cy = 52 + (k.y - 52) * 0.14;
-                const ex = 50 + (k.x - 50) * 0.8;
-                const ey = 52 + (k.y - 52) * 0.8;
-                const mx = (cx + ex) / 2 + (ey - cy) * 0.18;
-                const my = (cy + ey) / 2 - (ex - cx) * 0.18;
-                return <path key={k.w} d={`M${cx} ${cy} Q${mx} ${my} ${ex} ${ey}`} />;
-              })}
-            </svg>
-            <span className="kw-center">Lady Macbeth</span>
-            {KEYWORDS.map((k) => (
-              <span key={k.w} className="kw-word" style={{ left: `${k.x}%`, top: `${k.y}%` }} tabIndex={0}>
-                {k.w}
-              </span>
-            ))}
+          <div className="humours">
+            <h3 className="sc">The part, in seven words</h3>
+            <ol>
+              {HUMOURS.map((h, i) => (
+                <li key={h} style={{ "--i": i } as React.CSSProperties}>
+                  {h}
+                </li>
+              ))}
+            </ol>
+            <p className="pencil arc" aria-hidden>dominance to decay</p>
           </div>
         </div>
       </section>
 
-      {/* ---------- 02 Mood & material ---------- */}
-      <section id="c-mood" className="cos-sec mood">
-        <div className="mood-dark">
-          <header className="chap" data-rv>
-            <span className="num">02</span>
-            <h2>Mood board</h2>
-          </header>
-          <div className="mood-body">
-            <ul className="swatches" aria-label="Colour palette">
+      {/* ---------- Act II ---------- */}
+      <section id="act-2" className="act">
+        <ActHead i={1} line="A little water clears us of this deed." from="Lady Macbeth, II.ii" />
+        <div className="act-2-body scene">
+          <button
+            className="pb-mood"
+            onClick={() => open([{ src: `${C}mood.webp`, alt: "Mood board collage", caption: "Mood board", dark: true }], 0)}
+          >
+            <img src={`${C}mood.webp`} {...wh(`${C}mood.webp`)} alt="Mood board: a crown, a candle-lit mirror, a dove, an hourglass, a bloodied hand, roses and a wax seal" loading="lazy" />
+            <span className="label sc">Mood board</span>
+          </button>
+          <div className="side">
+            <ul className="chips" aria-label="Colour palette">
               {SWATCHES.map((s) => (
-                <li key={s.code} data-rv>
+                <li key={s.code}>
                   <button onClick={() => copy(s.code)} aria-label={`Copy Pantone ${s.code} ${s.name}`}>
-                    <span className="chip" style={{ background: s.hex }} />
-                    <span className="tag">
-                      <b>PANTONE®</b>
-                      {s.code}
-                      <i>{copied === s.code ? "Copied ;)" : s.name}</i>
-                    </span>
+                    <span className="pb-chip" style={{ background: s.hex }} />
+                    <span className="name">{copied === s.code ? "Copied" : s.name}</span>
+                    <span className="code">Pantone {s.code}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            <button className="mood-img" onClick={() => open([{ src: `${C}mood.webp`, alt: "Mood board collage" , caption: "Mood board", dark: true }], 0)} data-rv>
-              <img src={`${C}mood.webp`} {...wh(`${C}mood.webp`)} alt="Mood board: a crown, a candle-lit mirror, a dove, an hourglass, a bloodied hand, roses and a wax seal" loading="lazy" />
+            <button
+              className="material"
+              onClick={() => open([{ src: `${C}material.webp`, alt: "Material board", caption: "Material board", paper: true }], 0)}
+            >
+              <img src={`${C}material.webp`} {...wh(`${C}material.webp`)} alt="Material board: red and black tartan, red satin, black satin, red lace, black feathers, beading and fabric roses" loading="lazy" />
+              <span className="label sc">Material board</span>
             </button>
+            <p className="aside">Tartan for Scotland, satin for the court, and lace, feathers and beading for the unravelling.</p>
           </div>
         </div>
-        <div className="mood-paper">
-          <header className="chap ink" data-rv>
-            <span className="num">02·b</span>
-            <h2>Material board</h2>
-          </header>
-          <button className="mat-img" onClick={() => open([{ src: `${C}material.webp`, alt: "Material board", caption: "Material board", paper: true }], 0)} data-rv>
-            <img src={`${C}material.webp`} {...wh(`${C}material.webp`)} alt="Material board: red and black tartan, red satin, black satin, red lace, black feathers, beading and fabric roses" loading="lazy" />
-          </button>
-          <p className="note" data-rv>Tartan for Scotland, satin for the court, lace, feathers and beading for the unravelling.</p>
-        </div>
       </section>
 
-      {/* ---------- 03 Form exploration (horizontal) ---------- */}
-      <section id="c-form" className="hscroll form">
-        <div className="h-head">
-          <header className="chap">
-            <span className="num">03</span>
-            <h2>Form exploration</h2>
-          </header>
-          <p className="counter">
-            Study <b>{pad(study)}</b> / 32
-          </p>
-        </div>
-        <div className="htrack">
-          {DRAPES.map((d, i) => (
-            <button key={d.src} className="drape" onClick={() => open(DRAPES, i)} aria-label={d.alt}>
-              <img src={d.src} {...wh(d.src)} alt="" loading="lazy" />
-              <span>{pad(i + 1)}</span>
-            </button>
-          ))}
-        </div>
-        <div className="h-progress"><i /></div>
-      </section>
-
-      {/* ---------- 04 Ideation ---------- */}
-      <section id="c-ideation" className="cos-sec ideation paper">
-        <header className="chap ink" data-rv>
-          <span className="num">04</span>
-          <h2>Ideation</h2>
-          <img className="pin" src={`${C}pin.webp`} {...wh(`${C}pin.webp`)} alt="" loading="lazy" />
-        </header>
-        <p className="note ink" data-rv>
-          Thirty sketches, from soft drapes to full court gowns. The ticks mark the ideas taken forward.
-          <span className="hint-fine"> Hover to look closer, or tap to open.</span>
-          <span className="hint-coarse"> Swipe across, tap to open.</span>
-        </p>
-        <Loupe onOpen={() => open([{ src: `${C}ideation.webp`, alt: "Ideation sketches", caption: "Ideation · 30 sketches", paper: true, pan: true }], 0)} />
-      </section>
-
-      {/* ---------- 05 Final line-up ---------- */}
-      <section id="c-lineup" className="cos-sec lineup paper">
-        <header className="chap ink" data-rv>
-          <span className="num">05</span>
-          <h2>Final line-up</h2>
-        </header>
-        <p className="note ink" data-rv>Nine looks in tartan, satin and black. Pick one to see it up close.</p>
-        <div className="lineup-scroll" data-rv>
-          <div className="lineup-strip">
-            <img src={`${C}lineup.webp`} {...wh(`${C}lineup.webp`)} alt="The final line-up of nine looks" loading="lazy" />
-            {LOOK_SPANS.map(([a, b], i) => (
-              <button
-                key={i}
-                className={`look ${i === 4 ? "made" : ""}`}
-                style={{ left: `${(a - PADX) * 100}%`, width: `${(b - a + 2 * PADX) * 100}%` }}
-                onClick={() => open(LOOKS, i)}
-                aria-label={`Look ${i + 1}`}
-              >
-                <img src={`${C}look-${i + 1}.webp`} {...wh(`${C}look-${i + 1}.webp`)} alt="" loading="lazy" />
-                <span>{pad(i + 1)}</span>
+      {/* ---------- Act III ---------- */}
+      <section id="act-3" className="act">
+        <ActHead i={2} line="Nought's had, all's spent, where our desire is got without content." from="Lady Macbeth, III.ii" />
+        <div className="scene">
+          <h3 className="sub">
+            Form exploration <span>Thirty-two draping studies</span>
+          </h3>
+          <div className="drapes">
+            {DRAPES.map((d, i) => (
+              <button key={d.src} className="pb-drape" onClick={() => open(DRAPES, i)} aria-label={d.alt}>
+                <img src={d.src} {...wh(d.src)} alt="" loading="lazy" />
+                <span className="pencil">{i + 1}</span>
               </button>
             ))}
           </div>
+
+          <h3 className="sub">
+            Ideation <span>Thirty sketches. The ticks mark the ones taken forward.</span>
+          </h3>
+          <p className="hint">
+            <span className="fine">Move the lamp across the wall to read it; click to open it.</span>
+            <span className="coarse">Swipe along the wall; tap to open it.</span>
+          </p>
+          <div className="pb-wall-scroll">
+            <button
+              ref={wallLamp}
+              className="pb-wall lamp"
+              onClick={() => open([{ src: `${C}ideation.webp`, alt: "Ideation sketches", caption: "Ideation · 30 sketches", paper: true, pan: true }], 0)}
+              aria-label="Open the ideation sketches"
+            >
+              <img
+                src={`${C}ideation-sm.webp`}
+                srcSet={`${C}ideation-sm.webp 1800w, ${C}ideation.webp 3705w`}
+                sizes="(max-aspect-ratio: 11/10) 1200px, 94vw"
+                {...wh(`${C}ideation-sm.webp`)}
+                alt="Thirty colour sketches of gowns in red, grey, black and tartan"
+                loading="lazy"
+              />
+            </button>
+          </div>
         </div>
-        <p className="made-note ink" data-rv>
-          <span className="star">✦</span> Look 05 was taken to tech pack and made.
-        </p>
       </section>
 
-      {/* ---------- 06 Tech pack ---------- */}
-      <section id="c-tech" className="cos-sec tech">
-        <header className="chap" data-rv>
-          <span className="num">06</span>
-          <h2>Tech pack</h2>
-        </header>
-        <div className="tech-grid">
-          <div className="tech-specs" data-rv>
-            <div>
-              <h3>Corset top</h3>
-              <p>Silk organza and bridal satin</p>
-              <ul>
-                <li>Pleated drape</li>
-                <li>Cotton-silk</li>
-                <li>Panels</li>
-                <li>Black stitchable boning</li>
-                <li>Metal eyelets</li>
-                <li>Lacing cord</li>
-              </ul>
+      {/* ---------- Act IV ---------- */}
+      <section id="act-4" className="act">
+        <ActHead i={3} line="Thunder. Third Apparition, a Child crowned, with a tree in his hand." from="Stage direction, IV.i" />
+        <div className="scene">
+          <h3 className="sub">
+            Final line-up <span>Nine looks. Pick one to see it up close.</span>
+          </h3>
+          <div className="pb-lineup-scroll">
+            <div className="pb-lineup-strip">
+              <img src={`${C}lineup.webp`} {...wh(`${C}lineup.webp`)} alt="The final line-up of nine looks" loading="lazy" />
+              {LOOK_SPANS.map(([a, b], i) => (
+                <button
+                  key={i}
+                  className={`pb-look ${i === 4 ? "made" : ""}`}
+                  style={{ left: `${(a - PADX) * 100}%`, width: `${(b - a + 2 * PADX) * 100}%` }}
+                  onClick={() => open(LOOKS, i)}
+                  aria-label={`Look ${i + 1}${i === 4 ? ", the look that was made" : ""}`}
+                >
+                  <img src={`${C}look-${i + 1}.webp`} {...wh(`${C}look-${i + 1}.webp`)} alt="" loading="lazy" />
+                  <span className="n">{i + 1}</span>
+                </button>
+              ))}
             </div>
-            <div>
-              <h3>Skirt</h3>
-              <p>Bridal satin and tartan</p>
-              <ul>
-                <li>Darts</li>
-                <li>Layered panels</li>
-                <li>Balloon skirt</li>
-              </ul>
-            </div>
-            <p className="meta">Women&rsquo;s wear · Sample size 32 · XS to XXL</p>
           </div>
-          <div className="sheets">
+          <p className="crowned">
+            <svg viewBox="0 0 24 16" aria-hidden>
+              <path d="M2 14h20M3 12 1.5 4l6 4.5L12 1.5l4.5 7 6-4.5L21 12Z" />
+            </svg>
+            Look 5 was chosen, taken to tech pack and made.
+          </p>
+
+          <h3 className="sub">
+            Tech pack <span>Corset top in silk organza and bridal satin; skirt in bridal satin and tartan. Sample size 32.</span>
+          </h3>
+          <div className="pb-sheets">
             {TECH.map((t, i) => (
-              <button key={t.src} className="sheet" onClick={() => open(TECH, i)} data-rv>
+              <button key={t.src} className="pb-sheet" onClick={() => open(TECH, i)}>
                 <img src={t.src} {...wh(t.src)} alt={t.alt} loading="lazy" />
                 <span>{t.caption}</span>
               </button>
@@ -529,59 +426,58 @@ export default function Cosplay() {
         </div>
       </section>
 
-      {/* ---------- 07 Process (horizontal) ---------- */}
-      <section id="c-process" className="hscroll process">
-        <div className="h-head">
-          <header className="chap">
-            <span className="num">07</span>
-            <h2>Process</h2>
-          </header>
+      {/* ---------- Act V ---------- */}
+      <section id="act-5" className="act">
+        <ActHead i={4} line="Out, damned spot! out, I say!" from="Lady Macbeth, V.i" />
+        <div className="scene">
+          <h3 className="sub">
+            The making <span>From the taped form to the finished bodice.</span>
+          </h3>
+          <ol className="steps">
+            {STEPS.map((s, si) => {
+              const set: Shot[] = s.shots.map((x) => ({ src: x.src, alt: x.alt, caption: s.dir, dark: true }));
+              return (
+                <li key={s.dir} className="pb-step">
+                  <span className="pencil step-n" aria-hidden>
+                    {si + 1}
+                  </span>
+                  <p className="dir">{s.dir}</p>
+                  <div className={`shots n${s.shots.length}`}>
+                    {s.shots.map((x, i) => (
+                      <button key={x.src} className={x.black ? "on-black" : ""} onClick={() => open(set, i)} aria-label={x.alt}>
+                        <img src={x.src} {...wh(x.src)} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+
+          <h3 className="sub">
+            The final garment <span>Draped bust, sheer corset, tiered tartan skirt.</span>
+          </h3>
+          <div className="pb-final">
+            <button ref={finalLamp} className="pb-final-photo lamp" onClick={() => open(FINAL, 0)} aria-label="Open the final photograph">
+              <img src={`${C}final-photo.webp`} {...wh(`${C}final-photo.webp`)} alt="The final garment worn by the model" loading="lazy" />
+            </button>
+            <div className="details">
+              {FINAL.slice(1).map((f, i) => (
+                <button key={f.src} className={`detail ${f.paper ? "light" : ""}`} onClick={() => open(FINAL, i + 1)}>
+                  <img src={f.src} {...wh(f.src)} alt={f.alt} loading="lazy" />
+                  <span>{f.caption?.split("· ")[1]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="htrack">
-          {STEPS.map((s, si) => {
-            const set: Shot[] = s.shots.map((x) => ({ src: x.src, alt: x.alt, caption: `Process · ${s.title}`, dark: true }));
-            return (
-              <article key={s.n} className="step">
-                <div className="step-text">
-                  <span className="num">{s.n}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-                <div className={`step-shots n${s.shots.length} ${si === 1 ? "on-black" : ""}`}>
-                  {s.shots.map((x, i) => (
-                    <button key={x.src} className={x.cls} onClick={() => open(set, i)} aria-label={x.alt}>
-                      <img src={x.src} {...wh(x.src)} alt="" loading="lazy" />
-                    </button>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        <div className="h-progress"><i /></div>
       </section>
 
-      {/* ---------- 08 Final garment ---------- */}
-      <section id="c-final" className="cos-sec final">
-        <header className="chap" data-rv>
-          <span className="num">08</span>
-          <h2>Final garment</h2>
-        </header>
-        <div className="final-grid">
-          <div className="final-details">
-            {FINAL.slice(1).map((f, i) => (
-              <button key={f.src} className={`fd ${f.paper ? "light" : ""}`} onClick={() => open(FINAL, i + 1)} data-rv>
-                <img src={f.src} {...wh(f.src)} alt={f.alt} loading="lazy" />
-                <span>{f.caption?.split("· ")[1]}</span>
-              </button>
-            ))}
-          </div>
-          <button className="final-photo" onClick={() => open(FINAL, 0)} aria-label="Open the final photo">
-            <img src={`${C}final-photo.webp`} {...wh(`${C}final-photo.webp`)} alt="The final garment worn by the model" loading="lazy" />
-          </button>
-        </div>
-        <div className="cos-end" data-rv>
-          <p>From regal dominance to psychological decay.</p>
+      {/* ---------- Curtain ---------- */}
+      <section className="curtain" aria-label="End">
+        <p className="exeunt">Exeunt.</p>
+        <p className="last">From regal dominance to psychological decay.</p>
+        <div className="cos-end">
           <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
         </div>
       </section>
@@ -591,44 +487,6 @@ export default function Cosplay() {
       </footer>
 
       {box && <Lightbox shots={box.set} start={box.i} onClose={() => setBox(null)} />}
-    </div>
-  );
-}
-
-/** The sketch wall. With a mouse a round loupe shows the full-size drawing; on touch it scrolls sideways. */
-function Loupe({ onOpen }: { onOpen: () => void }) {
-  const wrap = useRef<HTMLButtonElement>(null);
-  const lens = useRef<HTMLSpanElement>(null);
-  const move = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !wrap.current || !lens.current) return;
-    const r = wrap.current.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    // a gentle 1.8x: the sketches were drawn at screen resolution, so more would only blur them
-    const z = Math.min(1.8, 3705 / r.width);
-    const L = lens.current;
-    L.style.opacity = "1";
-    L.style.left = `${Math.round(x)}px`;
-    L.style.top = `${Math.round(y)}px`;
-    L.style.backgroundSize = `${Math.round(r.width * z)}px auto`;
-    L.style.backgroundPosition = `${Math.round(-x * z + L.offsetWidth / 2)}px ${Math.round(-y * z + L.offsetHeight / 2)}px`;
-  };
-  const leave = () => {
-    if (lens.current) lens.current.style.opacity = "0";
-  };
-  return (
-    <div className="wall-scroll" data-rv>
-      <button ref={wrap} className="wall" onPointerMove={move} onPointerLeave={leave} onClick={onOpen} aria-label="Open the ideation sketches">
-        <img
-          src={`${C}ideation-sm.webp`}
-          {...wh(`${C}ideation-sm.webp`)}
-          srcSet={`${C}ideation-sm.webp 1800w, ${C}ideation.webp 3705w`}
-          sizes="(max-aspect-ratio: 11/10) 1100px, 92vw"
-          alt="Thirty colour sketches of gowns in red, grey, black and tartan"
-          loading="lazy"
-        />
-        <span ref={lens} className="lens" style={{ backgroundImage: `url(${C}ideation.webp)` }} aria-hidden />
-      </button>
     </div>
   );
 }

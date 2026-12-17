@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
+import { IM_Fell_English, IM_Fell_English_SC, Reenie_Beanie } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import StageScale from "@/components/StageScale";
 import Nav from "@/components/Nav";
 import Cosplay from "@/components/Cosplay";
 
-const serif = Cormorant_Garamond({
-  variable: "--font-serif",
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-});
+// The Fell types: 17th-century English printing, the age of the First Folio.
+const fell = IM_Fell_English({ variable: "--font-fell", weight: "400", style: ["normal", "italic"], subsets: ["latin"] });
+const fellSC = IM_Fell_English_SC({ variable: "--font-fell-sc", weight: "400", subsets: ["latin"] });
+// The stage manager's pencil.
+const pencil = Reenie_Beanie({ variable: "--font-pencil", weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Lady Macbeth | Fashion Cosplay | Vaishnavi Bhosale",
@@ -23,7 +22,7 @@ export default function CosplayPage() {
     <SmoothScroll>
       <StageScale />
       <Nav page="project" />
-      <main className={serif.variable}>
+      <main className={`${fell.variable} ${fellSC.variable} ${pencil.variable}`}>
         <Cosplay />
       </main>
     </SmoothScroll>
