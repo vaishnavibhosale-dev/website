@@ -215,8 +215,7 @@ export default function Showtime() {
             <em>Secrets</em>
           </h1>
           <p className="sh-lede sh-rise">
-            Bold spectacle on stage, intimate layers beneath. A lingerie collection inspired by the duality of circus
-            performance and private identity.
+            Bold spectacle on stage, intimate layers beneath.
           </p>
           <ol className="sh-toc sh-rise">
             {CHAPTERS.slice(1).map((c, i) => (
@@ -420,7 +419,7 @@ export default function Showtime() {
         <p className="sh-eyebrow" data-rv>
           Curtain call
         </p>
-        <h2 data-rv>Visibility, balanced with secrecy.</h2>
+        <h2 data-rv>Visibility, balanced with secrecy</h2>
         <div className="cos-end" data-rv>
           <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
         </div>
