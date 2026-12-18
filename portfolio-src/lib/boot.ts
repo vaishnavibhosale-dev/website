@@ -14,6 +14,9 @@
  * at: the browser's own restore is off because the pinned scenes are measured
  * only after load, so SmoothScroll restores the saved spot itself, and the page
  * stays hidden (data-restoring, 2.5s fail-safe) until it has jumped there.
+ * Arriving from another page's "Back to all work" (or Work/Contact), the home page
+ * stays hidden (data-goto, 5s fail-safe) until it has jumped there, so the landing
+ * page never flashes first (see takeGoto in components/Nav.tsx).
  * The name and ID card stay hidden until their entry animation takes over (3s fail-safe).
  */
 export const BOOT_SCRIPT = `(function(){
@@ -23,6 +26,7 @@ window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SC
 window.addEventListener('load',function(){setTimeout(function(){
 if(!d.hasAttribute('data-ready')){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());return;}}catch(x){}}
 setTimeout(function(){try{sessionStorage.removeItem('chunk-reload')}catch(x){}},10000);},4000)});
+try{if((location.pathname==='/'||location.pathname==='/index.html')&&sessionStorage.getItem('goto')){d.setAttribute('data-goto','');setTimeout(function(){d.removeAttribute('data-goto')},5000);var st=document.createElement('style');st.textContent='html[data-goto] body{opacity:0!important}';document.head.appendChild(st);}}catch(e){}
 d.setAttribute('data-intro','');setTimeout(function(){d.removeAttribute('data-intro')},3000);
 })()`;
 

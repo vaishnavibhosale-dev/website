@@ -14,7 +14,7 @@ const C = "/lady-macbeth/";
 /** width/height attributes, so each image's box is known before it loads */
 const wh = (src: string) => ({ width: DIMS[src]?.[0], height: DIMS[src]?.[1] });
 
-/** The five parts of the story, in the order she worked. */
+/** The five parts of the story, in the order the work was made. */
 const ACTS = [
   { id: "act-1", title: "Concept" },
   { id: "act-2", title: "Mood and material" },
@@ -73,23 +73,23 @@ const TECH: Shot[] = [
 /** The making, written as stage directions. */
 const STEPS: { dir: string; shots: { src: string; alt: string; black?: boolean }[] }[] = [
   {
-    dir: "She marks the style lines in tape, front, side and back.",
+    dir: "Style lines marked in tape, front, side and back.",
     shots: [
       { src: `${C}proc-tape-3.webp`, alt: "Dress form with style lines taped, front" },
       { src: `${C}proc-tape-2.webp`, alt: "Dress form with style lines taped, side" },
       { src: `${C}proc-tape-1.webp`, alt: "Dress form with style lines taped, back" },
     ],
   },
-  { dir: "She lifts the shapes off the form and trues them into patterns.", shots: [{ src: `${C}proc-patterns.webp`, alt: "Calico pattern pieces laid out", black: true }] },
+  { dir: "Shapes lifted off the form and trued into patterns.", shots: [{ src: `${C}proc-patterns.webp`, alt: "Calico pattern pieces laid out", black: true }] },
   {
-    dir: "She gathers the red and pins it, pleat by pleat.",
+    dir: "The red gathered and pinned, pleat by pleat.",
     shots: [
       { src: `${C}proc-pin-1.webp`, alt: "Pinned red pleats over the bust" },
       { src: `${C}proc-pin-2.webp`, alt: "Pinned red pleats from the side" },
     ],
   },
-  { dir: "She tacks the pleats by hand, so they hold.", shots: [{ src: `${C}proc-tack.webp`, alt: "Hand-tacked red drape on the form" }] },
-  { dir: "She leaves the corset sheer, its panels and boning showing.", shots: [{ src: `${C}proc-transparent.webp`, alt: "Sheer black corset with beaded waist" }] },
+  { dir: "Pleats tacked by hand, so they hold.", shots: [{ src: `${C}proc-tack.webp`, alt: "Hand-tacked red drape on the form" }] },
+  { dir: "The corset left sheer, its panels and boning showing.", shots: [{ src: `${C}proc-transparent.webp`, alt: "Sheer black corset with beaded waist" }] },
 ];
 
 const FINAL: Shot[] = [
