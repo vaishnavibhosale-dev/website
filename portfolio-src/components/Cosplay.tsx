@@ -14,17 +14,25 @@ const C = "/lady-macbeth/";
 /** width/height attributes, so each image's box is known before it loads */
 const wh = (src: string) => ({ width: DIMS[src]?.[0], height: DIMS[src]?.[1] });
 
-/** The five acts. The Latin headings follow the 1623 Folio's "Actus Primus. Scoena Prima." */
+/** The five parts of the story, in the order she worked. */
 const ACTS = [
-  { id: "act-1", n: "I", latin: "Actus Primus. Scena Quinta.", title: "Ambition", cue: 4 },
-  { id: "act-2", n: "II", latin: "Actus Secundus. Scena Secunda.", title: "The deed", cue: 9 },
-  { id: "act-3", n: "III", latin: "Actus Tertius. Scena Secunda.", title: "Rehearsal", cue: 15 },
-  { id: "act-4", n: "IV", latin: "Actus Quartus. Scena Prima.", title: "The crown", cue: 21 },
-  { id: "act-5", n: "V", latin: "Actus Quintus. Scena Prima.", title: "The sleepwalk", cue: 28 },
+  { id: "act-1", title: "Concept" },
+  { id: "act-2", title: "Mood and material" },
+  { id: "act-3", title: "Form exploration" },
+  { id: "act-4", title: "Line-up and tech pack" },
+  { id: "act-5", title: "The making" },
 ];
 
-/** Her seven keywords, set in the order of the arc she describes: dominance down to decay. */
-const HUMOURS = ["Ambition", "Power", "Control", "Femininity", "Repression", "Guilt", "Decay"];
+/** Her seven keywords, placed around her name as on her brainstorming map. */
+const KEYWORDS = [
+  { w: "Power", x: 50, y: 8 },
+  { w: "Ambition", x: 22, y: 17 },
+  { w: "Guilt", x: 78, y: 17 },
+  { w: "Control", x: 9, y: 52 },
+  { w: "Decay", x: 92, y: 62 },
+  { w: "Repression", x: 17, y: 86 },
+  { w: "Femininity", x: 63, y: 95 },
+];
 
 const SWATCHES = [
   { code: "19-1018 TCX", name: "Ganache", hex: "#451b0d" },
@@ -123,18 +131,9 @@ function useLamp<T extends HTMLElement>() {
 }
 
 function ActHead({ i, line, from }: { i: number; line: string; from: string }) {
-  const a = ACTS[i];
   return (
     <header className="act-head">
-      <p className="cue" aria-hidden>
-        <span className="lx">LX {a.cue}</span> <span className="sb">standby</span>
-        <span className="go">go</span>
-        <span className="scene">{a.latin}</span>
-      </p>
-      <h2>
-        <span className="act-n">{a.n}</span>
-        {a.title}
-      </h2>
+      <h2>{ACTS[i].title}</h2>
       <blockquote>
         <p>{line}</p>
         <cite>{from}</cite>
@@ -150,15 +149,12 @@ export default function Cosplay() {
   const wallLamp = useLamp<HTMLButtonElement>();
   const finalLamp = useLamp<HTMLButtonElement>();
   const [box, setBox] = useState<{ set: Shot[]; i: number } | null>(null);
-  const [act, setAct] = useState(-1);
   const [copied, setCopied] = useState<string | null>(null);
   const open = useCallback((set: Shot[], i: number) => setBox({ set, i }), []);
 
   useEffect(() => {
     const el = root.current!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Without this attribute (no script, or reduced motion) every scene is simply lit.
-    if (!reduce) el.setAttribute("data-cues", "");
 
     const ctx = gsap.context(() => {
       if (!reduce) {
@@ -167,26 +163,29 @@ export default function Cosplay() {
           .fromTo(".pb-hero .stage-photo img", { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "power2.out", clearProps: "opacity" })
           .from(".pb-hero .rise", { opacity: 0, y: 18, duration: 0.9, ease: "expo.out", stagger: 0.07, clearProps: "all" }, 0.35);
       }
-      // Each act's lighting cue goes as its scene reaches the stage.
-      ACTS.forEach((a, i) => {
-        ScrollTrigger.create({
-          trigger: "#" + a.id,
-          start: "top 72%",
-          onEnter: () => document.getElementById(a.id)?.setAttribute("data-lit", ""),
+      // The brainstorming map draws its lines out from her name when it comes into view.
+      if (!reduce) {
+        const paths = gsap.utils.toArray<SVGPathElement>(".kw-map path");
+        paths.forEach((p) => {
+          const l = p.getTotalLength();
+          gsap.set(p, { strokeDasharray: l, strokeDashoffset: l });
         });
-        ScrollTrigger.create({
-          trigger: "#" + a.id,
-          start: "top 50%",
-          end: "bottom 50%",
-          onToggle: (self) => self.isActive && setAct(i),
+        gsap.to(paths, {
+          strokeDashoffset: 0,
+          duration: 1.1,
+          ease: "power2.inOut",
+          stagger: 0.09,
+          scrollTrigger: { trigger: ".kw-map", start: "top 75%", once: true },
         });
-      });
-      ScrollTrigger.create({
-        trigger: ".pb-hero",
-        start: "top top",
-        end: "bottom 50%",
-        onToggle: (self) => self.isActive && setAct(-1),
-      });
+        gsap.from(".kw-word", {
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.09,
+          delay: 0.5,
+          clearProps: "opacity",
+          scrollTrigger: { trigger: ".kw-map", start: "top 75%", once: true },
+        });
+      }
       ScrollTrigger.create({
         trigger: ".cos-foot",
         start: "top bottom-=40",
@@ -231,45 +230,22 @@ export default function Cosplay() {
         <GlassPill onClick={next}>Scroll for more ;)</GlassPill>
       </div>
 
-      <nav className="pb-index" aria-label="Acts">
-        {ACTS.map((a, i) => (
-          <button key={a.id} onClick={() => goAct(i)} aria-current={act === i ? "step" : undefined}>
-            <span className="n">{a.n}</span>
-            <span className="t">{a.title}</span>
-          </button>
-        ))}
-      </nav>
-
       {/* ---------- Prologue ---------- */}
       <section className="pb-hero" aria-label="Lady Macbeth">
         <div className="hero-copy">
           <h1 className="rise">Lady Macbeth</h1>
-          <p className="direction rise">
-            <span className="scene">Actus Primus. Scena Quinta.</span>
-            Enter Lady Macbeth, alone, with a letter.
-          </p>
+          <p className="direction rise">Enter Lady Macbeth, alone, with a letter.</p>
           <p className="lede rise">
-            A fashion cosplay collection in five acts. Ambition and power drive a noblewoman into emotional ruin. The collection follows her from regal
+            A fashion cosplay collection. Ambition and power drive a noblewoman into emotional ruin. The collection follows her from regal
             dominance to psychological decay.
           </p>
-          <ol className="cue-list rise" aria-label="The acts">
-            {ACTS.map((a, i) => (
-              <li key={a.id}>
-                <button onClick={() => goAct(i)}>
-                  <span className="n">{a.n}</span>
-                  <span className="t">{a.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
         </div>
         <button ref={heroLamp} className="stage-photo lamp" onClick={() => open(FINAL, 0)} aria-label="Open the final photograph">
           <img src={`${C}final-photo.webp`} {...wh(`${C}final-photo.webp`)} alt="The final garment worn by the model, lit by one lamp" fetchPriority="high" />
-          <span className="pencil note-1" aria-hidden><span className="lx">LX 1</span> · go</span>
         </button>
       </section>
 
-      {/* ---------- Act I ---------- */}
+      {/* ---------- Concept ---------- */}
       <section id="act-1" className="act">
         <ActHead i={0} line="Come, you spirits that tend on mortal thoughts, unsex me here." from="Lady Macbeth, I.v" />
         <div className="act-1-body scene">
@@ -289,21 +265,29 @@ export default function Cosplay() {
               the crown.
             </p>
           </div>
-          <div className="humours">
-            <h3 className="sc">The part, in seven words</h3>
-            <ol>
-              {HUMOURS.map((h, i) => (
-                <li key={h} style={{ "--i": i } as React.CSSProperties}>
-                  {h}
-                </li>
-              ))}
-            </ol>
-            <p className="pencil arc" aria-hidden>dominance to decay</p>
+          <div className="kw-map" aria-label="Brainstorming map: Power, Ambition, Guilt, Control, Decay, Repression, Femininity">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+              {KEYWORDS.map((k) => {
+                const cx = 50 + (k.x - 50) * 0.18;
+                const cy = 52 + (k.y - 52) * 0.14;
+                const ex = 50 + (k.x - 50) * 0.8;
+                const ey = 52 + (k.y - 52) * 0.8;
+                const mx = (cx + ex) / 2 + (ey - cy) * 0.18;
+                const my = (cy + ey) / 2 - (ex - cx) * 0.18;
+                return <path key={k.w} d={`M${cx} ${cy} Q${mx} ${my} ${ex} ${ey}`} />;
+              })}
+            </svg>
+            <span className="kw-center">Lady Macbeth</span>
+            {KEYWORDS.map((k) => (
+              <span key={k.w} className="kw-word" style={{ left: `${k.x}%`, top: `${k.y}%` }}>
+                {k.w}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ---------- Act II ---------- */}
+      {/* ---------- Mood and material ---------- */}
       <section id="act-2" className="act">
         <ActHead i={1} line="A little water clears us of this deed." from="Lady Macbeth, II.ii" />
         <div className="act-2-body scene">
@@ -338,7 +322,7 @@ export default function Cosplay() {
         </div>
       </section>
 
-      {/* ---------- Act III ---------- */}
+      {/* ---------- Form exploration ---------- */}
       <section id="act-3" className="act">
         <ActHead i={2} line="Nought's had, all's spent, where our desire is got without content." from="Lady Macbeth, III.ii" />
         <div className="scene">
@@ -381,9 +365,9 @@ export default function Cosplay() {
         </div>
       </section>
 
-      {/* ---------- Act IV ---------- */}
+      {/* ---------- Line-up and tech pack ---------- */}
       <section id="act-4" className="act">
-        <ActHead i={3} line="Thunder. Third Apparition, a Child crowned, with a tree in his hand." from="Stage direction, IV.i" />
+        <ActHead i={3} line="The golden round, which fate and metaphysical aid doth seem to have thee crown'd withal." from="Lady Macbeth, I.v" />
         <div className="scene">
           <h3 className="sub">
             Final line-up <span>Nine looks. Pick one to see it up close.</span>
@@ -426,7 +410,7 @@ export default function Cosplay() {
         </div>
       </section>
 
-      {/* ---------- Act V ---------- */}
+      {/* ---------- The making ---------- */}
       <section id="act-5" className="act">
         <ActHead i={4} line="Out, damned spot! out, I say!" from="Lady Macbeth, V.i" />
         <div className="scene">

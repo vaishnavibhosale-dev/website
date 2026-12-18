@@ -5843,3 +5843,83 @@ html[data-restoring] body {
     pointer-events: none;
   }
 }
+
+/* ---------- without the acts: plain section heads ---------- */
+.pb .act-head {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pb .act-head h2,
+.pb .act-head blockquote {
+  grid-column: 1;
+}
+.pb .act-1-body {
+  align-items: center;
+}
+
+/* ---------- her brainstorming map, drawn in red pencil around her name ---------- */
+.pb .kw-map {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+  aspect-ratio: 1 / 0.9;
+  margin: 1em 0;
+}
+.pb .kw-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pb .kw-map path {
+  fill: none;
+  stroke: var(--blood);
+  stroke-width: 0.3;
+  vector-effect: none;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.pb .kw-center,
+.pb .kw-word {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--fell);
+  white-space: nowrap;
+}
+.pb .kw-center {
+  left: 50%;
+  top: 52%;
+  font-size: clamp(24px, 2.2vw, 40px);
+  font-style: italic;
+  color: var(--gold);
+  padding: 0.2em 0.5em;
+  background: var(--stage);
+  border-radius: 1em;
+}
+.pb .kw-word {
+  font-size: clamp(18px, 1.5vw, 27px);
+  color: var(--bone);
+  padding: 0.25em 0.7em;
+  border-radius: 2em;
+  border: 1px solid rgb(234 223 201 / 0.22);
+  background: var(--stage);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+  cursor: default;
+}
+.pb .kw-word:hover {
+  background: var(--blood-deep);
+  border-color: var(--blood-deep);
+  color: #fff;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  .pb .kw-map {
+    max-width: 520px;
+    margin: 2em auto 1em;
+    width: 84%;
+  }
+  .pb .kw-word {
+    font-size: clamp(15px, 4vw, 20px);
+  }
+}
