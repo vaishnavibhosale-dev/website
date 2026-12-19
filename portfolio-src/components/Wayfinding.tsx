@@ -2,6 +2,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { goHome } from "./Nav";
+import EyeButton from "./EyeButton";
 
 /** The four projects, in the order a visitor walks through them. One name each, everywhere. */
 export const PROJECTS = [
@@ -41,8 +42,6 @@ export const PROJECTS = [
 
 export type ProjectId = (typeof PROJECTS)[number]["id"];
 
-const EMAIL = "vaishnavibhosale9826@gmail.com";
-
 /**
  * The end of a project page: a doorway into the next project, so a visitor can
  * walk through all four without going back to the laptop each time. The previous
@@ -52,8 +51,23 @@ export function NextProject({ current }: { current: ProjectId | "about" }) {
   const i = PROJECTS.findIndex((p) => p.id === current);
   const next = PROJECTS[(i + 1) % PROJECTS.length];
   const prev = i >= 0 ? PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length] : null;
+  const self = useRef<HTMLElement>(null);
+  // while this panel is on screen, the bottom pills step aside so they never sit over it
+  useEffect(() => {
+    const el = self.current;
+    if (!el) return;
+    const html = document.documentElement;
+    const io = new IntersectionObserver(([e]) => html.toggleAttribute("data-np", e.isIntersecting), {
+      rootMargin: "0px 0px -15% 0px",
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      html.removeAttribute("data-np");
+    };
+  }, []);
   return (
-    <nav className="next-project" aria-label="More work">
+    <nav className="next-project" aria-label="More work" ref={self}>
       <a className="np-door" href={next.href}>
         <span className="np-img">
           <img src={next.img} alt="" loading="lazy" style={{ objectPosition: next.pos }} />
@@ -66,15 +80,19 @@ export function NextProject({ current }: { current: ProjectId | "about" }) {
         </span>
       </a>
       <div className="np-row">
-        {prev && (
-          <a href={prev.href}>
-            <span aria-hidden>←</span> {prev.title}
-          </a>
-        )}
-        <button type="button" onClick={() => goHome("work")}>
-          All work
-        </button>
-        <a href={`mailto:${EMAIL}`}>Email Vaishnavi</a>
+        <div className="np-links">
+          {prev && (
+            <a href={prev.href} aria-label={`Previous project: ${prev.title}`}>
+              <span aria-hidden>←</span> Previous project
+            </a>
+          )}
+          <button type="button" onClick={() => goHome("work")}>
+            All work
+          </button>
+        </div>
+        <EyeButton className="in-card np-eye" onClick={() => goHome("contact")}>
+          Contact Vaishnavi
+        </EyeButton>
       </div>
     </nav>
   );
