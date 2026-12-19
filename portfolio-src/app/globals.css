@@ -7016,7 +7016,17 @@ p.laptop-hint {
   }
 }
 
-.eye-button.in-card.np-eye {
+.next-project .eye-button.in-card.np-eye {
+  /* spelled out in full, so no page's own button reset can strip it */
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  padding: 0.45em 0.45em 0.45em 1.6em;
+  border-radius: 2em;
+  background: #fbf5e5e6;
+  border: 2px solid #fbf5e5;
+  color: #141414;
+  line-height: 1.4;
   width: auto;
   /* the nav's voice and size: Inter 500 at 20px, scaled like the nav */
   font-family: var(--font-inter), sans-serif;
@@ -7052,4 +7062,36 @@ html[data-np] .chapter-menu {
 }
 .scroll-pill {
   scale: var(--ns, 1);
+}
+
+/* the panel speaks each page's own language where the page has one */
+.sh .next-project {
+  margin-top: clamp(72px, 8vw, 112px);
+  font-family: var(--lind);
+}
+.sh .np-title {
+  font-family: var(--disp);
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.1;
+}
+.sh .np-kicker,
+.sh .np-line,
+.sh .np-go,
+.sh .np-links {
+  font-family: var(--lind);
+  font-size: 19px;
+}
+.pb .next-project {
+  margin-top: clamp(72px, 8vw, 112px);
+}
+.pb .np-title {
+  font-family: var(--fell);
+  font-size: clamp(36px, 3.6vw, 56px);
+}
+.pb .np-kicker,
+.pb .np-line,
+.pb .np-go,
+.pb .np-links {
+  font-family: var(--fell);
+  font-size: 19px;
 }

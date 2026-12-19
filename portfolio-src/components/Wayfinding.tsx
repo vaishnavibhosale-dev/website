@@ -27,8 +27,8 @@ export const PROJECTS = [
     href: "/showtime",
     title: "Showtime Secrets",
     line: "Lingerie with Hunkemöller: bold spectacle on stage, intimate layers beneath.",
-    img: "/figma/card-showtime.webp",
-    pos: "22% 50%",
+    img: "/showtime-media/mood-board.webp",
+    pos: "50% 50%",
   },
   {
     id: "blanco",
