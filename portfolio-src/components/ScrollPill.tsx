@@ -53,7 +53,7 @@ export default function ScrollPill() {
 
   return (
     <div ref={el} className="scroll-pill">
-      <GlassPill onClick={next}>{atWork ? "Next: Contact" : "See the work"}</GlassPill>
+      <GlassPill onClick={next}>{atWork ? "Next: Contact" : "Scroll for more ;)"}</GlassPill>
     </div>
   );
 }
