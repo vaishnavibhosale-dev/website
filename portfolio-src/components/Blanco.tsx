@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GlassPill } from "./GlassItem";
+import { ChapterMenu, NextProject, nextLabel } from "./Wayfinding";
 import { scrollToTarget } from "./SmoothScroll";
 import { goHome } from "./Nav";
 import Lightbox, { type Shot } from "./Lightbox";
@@ -405,9 +406,10 @@ export default function Blanco() {
   return (
     <div ref={root} className="bl">
       <div className="scroll-pill cos-pill" ref={pill}>
-        <GlassPill onClick={next}>Scroll for more ;)</GlassPill>
+        <GlassPill onClick={next}>{nextLabel(CHAPTERS.map((c) => c.label), chapter, "blanco")}</GlassPill>
       </div>
 
+      <ChapterMenu labels={CHAPTERS.map((c) => c.label)} current={chapter} onGo={goChapter} />
       <nav className="cos-index" aria-label="Chapters">
         {CHAPTERS.map((c, i) => (
           <button key={c.id} onClick={() => goChapter(i)} aria-current={chapter === i ? "step" : undefined}>
@@ -1038,9 +1040,7 @@ export default function Blanco() {
             <p>Stock organisation · reference systems · visual merchandising · retail operations · collaborative styling</p>
           </div>
         </div>
-        <div className="cos-end" data-rv>
-          <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
-        </div>
+        <NextProject current="blanco" />
       </section>
 
       <footer className="about-foot cos-foot bl-foot">

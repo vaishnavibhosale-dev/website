@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GlassPill } from "./GlassItem";
+import { ChapterMenu, NextProject, nextLabel } from "./Wayfinding";
 import { scrollToTarget } from "./SmoothScroll";
 import { goHome } from "./Nav";
 import Lightbox, { type Shot } from "./Lightbox";
@@ -150,6 +151,7 @@ export default function Cosplay() {
   const finalLamp = useLamp<HTMLButtonElement>();
   const [box, setBox] = useState<{ set: Shot[]; i: number } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [act, setAct] = useState(-1);
   const open = useCallback((set: Shot[], i: number) => setBox({ set, i }), []);
 
   useEffect(() => {
@@ -186,6 +188,19 @@ export default function Cosplay() {
           scrollTrigger: { trigger: ".kw-map", start: "top 75%", once: true },
         });
       }
+      ACTS.forEach((a, i) => {
+        ScrollTrigger.create({
+          trigger: "#" + a.id,
+          start: "top 55%",
+          end: "bottom 55%",
+          onToggle: (self) => self.isActive && setAct(i),
+        });
+      });
+      ScrollTrigger.create({
+        trigger: "#" + ACTS[0].id,
+        start: "top 55%",
+        onLeaveBack: () => setAct(-1),
+      });
       ScrollTrigger.create({
         trigger: ".cos-foot",
         start: "top bottom-=40",
@@ -226,8 +241,9 @@ export default function Cosplay() {
 
   return (
     <div ref={root} className="pb">
+      <ChapterMenu labels={ACTS.map((a) => a.title)} current={act} onGo={goAct} />
       <div className="scroll-pill cos-pill" ref={pill}>
-        <GlassPill onClick={next}>Scroll for more ;)</GlassPill>
+        <GlassPill onClick={next}>{nextLabel(["Lady Macbeth", ...ACTS.map((a) => a.title)], act + 1, "cosplay")}</GlassPill>
       </div>
 
       {/* ---------- Prologue ---------- */}
@@ -461,9 +477,7 @@ export default function Cosplay() {
       <section className="curtain" aria-label="End">
         <p className="exeunt">Exeunt.</p>
         <p className="last">From regal dominance to psychological decay.</p>
-        <div className="cos-end">
-          <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
-        </div>
+        <NextProject current="cosplay" />
       </section>
 
       <footer className="about-foot cos-foot">

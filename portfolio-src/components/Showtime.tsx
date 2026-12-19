@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GlassPill } from "./GlassItem";
+import { ChapterMenu, NextProject, nextLabel } from "./Wayfinding";
 import { scrollToTarget } from "./SmoothScroll";
 import { goHome } from "./Nav";
 import Lightbox, { type Shot } from "./Lightbox";
@@ -167,9 +168,10 @@ export default function Showtime() {
   return (
     <div ref={root} className="sh">
       <div className="scroll-pill cos-pill" ref={pill}>
-        <GlassPill onClick={next}>Scroll for more ;)</GlassPill>
+        <GlassPill onClick={next}>{nextLabel(CHAPTERS.map((c) => c.label), chapter, "showtime")}</GlassPill>
       </div>
 
+      <ChapterMenu labels={CHAPTERS.map((c) => c.label)} current={chapter} onGo={goChapter} />
       <nav className="cos-index" aria-label="Chapters">
         {CHAPTERS.map((c, i) => (
           <button key={c.id} onClick={() => goChapter(i)} aria-current={chapter === i ? "step" : undefined}>
@@ -383,9 +385,7 @@ export default function Showtime() {
       <section className="sh-sec sh-end">
         <div className="sh-valance" aria-hidden />
         <h2>Visibility, balanced with secrecy</h2>
-        <div className="cos-end">
-          <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
-        </div>
+        <NextProject current="showtime" />
       </section>
 
       <footer className="about-foot cos-foot sh-foot">

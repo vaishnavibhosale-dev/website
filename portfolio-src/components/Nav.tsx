@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import GlassItem from "./GlassItem";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollToTarget } from "./SmoothScroll";
@@ -61,10 +62,47 @@ export function takeGoto() {
 const LINKS = ["Home", "Work", "About", "Contact"] as const;
 
 export default function Nav({ page = "home" }: { page?: "home" | "about" | "project" }) {
+  const bar = useRef<HTMLElement>(null);
+  // where the visitor is: About on /about, Work on a project, and on the home page whichever part is on screen
+  const [here, setHere] = useState<(typeof LINKS)[number] | null>(
+    page === "about" ? "About" : page === "project" ? "Work" : "Home",
+  );
+
+  useEffect(() => {
+    let last = window.scrollY;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        // the menu steps out of the way while reading down, and comes back on the way up
+        const nav = bar.current;
+        if (nav && page !== "home") {
+          if (y > 160 && y > last + 4) nav.setAttribute("data-hidden", "");
+          else if (y < last - 4 || y <= 160) nav.removeAttribute("data-hidden");
+        }
+        last = y;
+        if (page !== "home") return;
+        const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
+        const contact = document.getElementById("contact");
+        const cTop = contact ? contact.getBoundingClientRect().top + y : Infinity;
+        const part = y >= cTop - window.innerHeight * 0.4 ? "Contact" : end && y >= end * 0.6 ? "Work" : "Home";
+        setHere(part);
+        const hash = part === "Home" ? "" : "#" + part.toLowerCase();
+        if (location.hash !== hash) history.replaceState(history.state, "", location.pathname + hash);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [page]);
+
   const go = (label: (typeof LINKS)[number]) => {
     if (page === "project") {
       if (label === "About") {
-        window.location.href = "/about";
+        window.location.assign("/about");
         return;
       }
       if (label === "Home") return goHome();
@@ -76,22 +114,26 @@ export default function Nav({ page = "home" }: { page?: "home" | "about" | "proj
       return goHome(label === "Work" ? "work" : "contact");
     }
     if (label === "About") {
-      window.location.href = "/about";
+      window.location.assign("/about");
       return;
     }
     if (label === "Home") return scrollToTarget(0, 1.6);
     if (label === "Work") {
       // the laptop page is the end of the pinned transition
       const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
-      return scrollToTarget(end || "#work", 2);
+      return scrollToTarget(end || "#work", 1.2);
     }
-    scrollToTarget("#contact", 1.8);
+    scrollToTarget("#contact", 1.4);
   };
   return (
-    <nav className="nav" aria-label="Main">
+    <nav className="nav" aria-label="Main" ref={bar}>
       <div className="glass">
         {LINKS.map((l) => (
-          <GlassItem key={l} onClick={() => go(l)} aria-current={page === "about" && l === "About" ? "page" : undefined}>
+          <GlassItem
+            key={l}
+            onClick={() => go(l)}
+            aria-current={here === l ? (page === "home" ? "location" : "page") : undefined}
+          >
             {l}
           </GlassItem>
         ))}

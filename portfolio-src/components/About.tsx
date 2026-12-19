@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GlassPill } from "./GlassItem";
+import { NextProject } from "./Wayfinding";
 import EyeButton from "./EyeButton";
 import { scrollToTarget } from "./SmoothScroll";
 import { goHome } from "./Nav";
@@ -299,7 +300,7 @@ export default function About() {
       </section>
 
       <div className="about-end">
-        <GlassPill onClick={() => goHome("work")}>Back to all work</GlassPill>
+        <NextProject current="about" />
       </div>
 
       <footer className="about-foot">

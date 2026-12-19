@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import IdCard from "./IdCard";
 import ProjectCards from "./ProjectCards";
-import { GlassPill } from "./GlassItem";
+import { PROJECTS } from "./Wayfinding";
 import { takeGoto } from "./Nav";
 import { place } from "@/lib/place";
 
@@ -111,7 +111,7 @@ export default function Experience() {
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: portrait ? "+=260%" : "+=300%",
+          end: portrait ? "+=150%" : "+=160%",
           pin: true,
           scrub: 0.7,
           onRefresh: (self) => {
@@ -124,6 +124,7 @@ export default function Experience() {
       //    simply fades with the room. The card is pulled up on its lanyard (the
       //    wrapper moves, so it never fights the drop animation on the card itself).
       tl.to(".hero-name", { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.08)
+        .to(".hero-work", { autoAlpha: 0, y: 16, duration: 0.08, ease: "power1.in" }, 0.02)
         .to(".idcard-wrap", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0);
 
       // 2. Push into the laptop in her hand. The room dims and drifts out of focus.
@@ -147,9 +148,9 @@ export default function Experience() {
       tl.fromTo(".screen-off", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "power1.inOut" }, 0.58)
         .fromTo(
           ".cards [data-card]",
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, stagger: 0.02, duration: 0.1, ease: "power3.out" },
-          0.64,
+          { autoAlpha: 0, y: 40 },
+          { autoAlpha: 1, y: 0, stagger: 0.02, duration: 0.1, ease: "power3.out" },
+          0.6,
         )
         .fromTo(".laptop-hint", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.06 }, 0.84)
         .to({}, { duration: 0.08 }); // a short hold before the page moves on
@@ -183,6 +184,18 @@ export default function Experience() {
 
   return (
     <section id="home" ref={root} className="section scene">
+      {/* The four projects, reachable from the first screen without the scroll scene */}
+      <nav className="hero-work" aria-label="Projects">
+        <span className="hw-label">Work</span>
+        <ul>
+          {PROJECTS.map((p) => (
+            <li key={p.id}>
+              <a href={p.href}>{p.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <div className="hero-bg">
         <img src="/figma/landing-bg.webp" alt="" />
       </div>
@@ -226,12 +239,10 @@ export default function Experience() {
             <ProjectCards />
             <div className="screen-off place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 744 })} />
 
-            <div className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 240, y: 878 })}>
-              <GlassPill tabIndex={-1} style={{ cursor: "default" }}>
-                <span className="when-hover">Click to open any project&lt;3</span>
-                <span className="when-touch">Tap to open any project&lt;3</span>
-              </GlassPill>
-            </div>
+            <p className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 28, y: 872 })}>
+              <span className="when-hover">Click a project to open it</span>
+              <span className="when-touch">Tap a project to open it</span>
+            </p>
 
           </div>
         </div>

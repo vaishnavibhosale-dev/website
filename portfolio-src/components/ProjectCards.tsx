@@ -19,18 +19,6 @@ type Card = {
 
 const CARDS: Card[] = [
   {
-    id: "about",
-    title: "About me",
-    collapsedLabel: "About me",
-    lead: "Some things are hard to forget. I prefer to make things that way.",
-    body: "I'm a fashion designer with a curious mind and an eye for the unexpected. Drawn to experimentation, thoughtful details and unconventional ideas, I love creating designs that tell stories, challenge perspectives and serve a purpose.",
-    img: "/figma/card-about.webp",
-    imgStyle: { left: 0, top: "-12.72%", width: "100%", height: "112.79%" },
-    slice: 224,
-    dot: { circle: "/figma/circle-about.svg", plus: "/figma/plus-about.svg" },
-    href: "/about",
-  },
-  {
     id: "casa",
     title: "Casa Reimagined",
     collapsedLabel: "Casa Reimagined",
@@ -40,12 +28,12 @@ const CARDS: Card[] = [
     imgStyle: { left: 0, top: "-0.02%", width: "100%", height: "105.41%" },
     slice: 233,
     dot: { circle: "/figma/circle-casa.svg", plus: "/figma/plus-casa.svg" },
-    href: "/research.html",
+    href: "/casa",
   },
   {
     id: "cosplay",
-    title: "Fashion Cosplay",
-    collapsedLabel: "Fashion Cosplay",
+    title: "Lady Macbeth",
+    collapsedLabel: "Lady Macbeth",
     lead: "This collection is contemporary take on the psyche of Lady Macbeth, where ambition and power drive a noblewoman into emotional ruin.",
     body: "Inspired by Shakespeare’s original text and 11th-century Scotland, the designs visually narrate her transformation, from regal dominance to psychological decay.",
     img: "/figma/card-cosplay.webp",
@@ -68,8 +56,8 @@ const CARDS: Card[] = [
   },
   {
     id: "blanco",
-    title: "Blanco Bespoke & Retail Internship",
-    collapsedLabel: "Blanco Bespoke & Retail",
+    title: "Blanco internship",
+    collapsedLabel: "Blanco internship",
     lead: "From the cutting table of a bespoke menswear house to its shop floor: how customer preference becomes design, craft and service.",
     body: "Experience working in bespoke house, retail store and stock management.",
     img: "/figma/card-blanco.webp",
@@ -78,22 +66,33 @@ const CARDS: Card[] = [
     dot: { circle: "/figma/circle-blanco.svg" },
     href: "/blanco",
   },
+  {
+    id: "about",
+    title: "About me",
+    collapsedLabel: "About me",
+    lead: "Some things are hard to forget. I prefer to make things that way.",
+    body: "I'm a fashion designer with a curious mind and an eye for the unexpected. Drawn to experimentation, thoughtful details and unconventional ideas, I love creating designs that tell stories, challenge perspectives and serve a purpose.",
+    img: "/figma/card-about.webp",
+    imgStyle: { left: 0, top: "-12.72%", width: "100%", height: "112.79%" },
+    slice: 224,
+    dot: { circle: "/figma/circle-about.svg", plus: "/figma/plus-about.svg" },
+    href: "/about",
+  },
 ];
 
 /**
- * Five project cards on the laptop screen. About me is open by default; hovering
- * (or focusing) any other card opens it and collapses the rest. Leaving the row
- * returns to About me. On touch screens the first tap opens a card and a tap on
- * the open card follows its link. Wide screens show them side by side, tall
+ * Five cards on the laptop screen: the four projects, then About me. Casa, her
+ * lead project, is open by default; hovering (or focusing) another card opens it
+ * and leaving the row returns to Casa. One tap or click opens a project. Wide screens show them side by side, tall
  * screens stack them.
  */
 export default function ProjectCards() {
-  const [active, setActive] = useState("about");
+  const [active, setActive] = useState("casa");
 
   return (
     <div
       className="cards"
-      onPointerLeave={(e) => e.pointerType === "mouse" && setActive("about")}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setActive("casa")}
       data-cards
     >
       {CARDS.map((c) => {
@@ -103,11 +102,8 @@ export default function ProjectCards() {
             key={c.id}
             href={c.href}
             onClick={(e) => {
-              // a closed card opens first (touch has no hover); an open one follows its link
-              if (!open) {
-                e.preventDefault();
-                setActive(c.id);
-              } else if (c.href === "#") e.preventDefault();
+              // one tap or click opens the project, on touch screens too
+              if (c.href === "#") e.preventDefault();
             }}
             className={`card ${open ? "open" : ""}`}
             style={{ "--slice": c.slice } as React.CSSProperties}
