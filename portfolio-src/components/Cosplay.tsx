@@ -255,6 +255,13 @@ export default function Cosplay() {
             A fashion cosplay collection. Ambition and power drive a noblewoman into emotional ruin. The collection follows her from regal
             dominance to psychological decay.
           </p>
+          <ul className="pb-toc rise" aria-label="Parts of the project">
+            {ACTS.map((a, i) => (
+              <li key={a.id}>
+                <button onClick={() => goAct(i)}>{a.title}</button>
+              </li>
+            ))}
+          </ul>
         </div>
         <button ref={heroLamp} className="stage-photo lamp" onClick={() => open(FINAL, 0)} aria-label="Open the final photograph">
           <img src={`${C}final-photo.webp`} {...wh(`${C}final-photo.webp`)} alt="The final garment worn by the model, lit by one lamp" fetchPriority="high" />

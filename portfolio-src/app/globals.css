@@ -7095,3 +7095,29 @@ html[data-np] .chapter-menu {
   font-family: var(--fell);
   font-size: 19px;
 }
+
+/* ---------- Lady Macbeth: quick links to each part, under the hero ---------- */
+.pb .pb-toc {
+  list-style: none;
+  margin-top: clamp(24px, 3vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  max-width: 34em;
+}
+.pb .pb-toc button {
+  padding: 4px 0;
+  font-family: var(--fell);
+  font-size: clamp(17px, 1.25vw, 21px);
+  color: var(--bone);
+  text-decoration: underline;
+  text-decoration-color: rgb(234 223 201 / 0.4);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+@media (hover: hover) {
+  .pb .pb-toc button:hover {
+    color: var(--gold);
+    text-decoration-color: var(--gold);
+  }
+}
