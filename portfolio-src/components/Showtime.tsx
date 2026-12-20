@@ -64,9 +64,10 @@ const LOOKS = [
     d: ["Bridal satin straps", "Lace", "Underwired", "Bridal satin base with lace on top", "Lace on top", "Bridal satin at the bottom", "Garter"],
   },
 ];
-const front = (i: number) => `${S}look-${i + 1}.webp`;
-const back = (i: number) => `${S}back-${i + 1}.webp`;
-const sheet = (i: number) => `${S}sheet-${i + 1}.webp`;
+const front = (i: number) => `${S}look-${i + 1}.png`;
+const back = (i: number) => `${S}back-${i + 1}.png`;
+const sheet = (i: number) => `${S}sheet-${i + 1}.png`;
+const SHEETS: Shot[] = LOOKS.map((l, i) => ({ src: sheet(i), alt: `Spec sheet for look ${pad(i + 1)}: ${l.t}`, caption: `Look ${i + 1}, spec sheet`, paper: true }));
 const LINEUP: Shot[] = LOOKS.map((l, i) => ({ src: front(i), alt: `Look ${pad(i + 1)}: ${l.t}`, caption: `Look ${i + 1}, ${l.t.toLowerCase()}`, paper: true }));
 const BOARDS: Shot[] = [
   { src: `${S}concept-board.webp`, alt: "Concept board: lace, aerial silks, spotlights, harlequin tights and stripes", caption: "Concept board", paper: true },
@@ -361,7 +362,7 @@ export default function Showtime() {
               </button>
               <button
                 className="sh-btn ghost"
-                onClick={() => open([{ src: sheet(look), alt: `Spec sheet for look ${pad(look + 1)}`, caption: `Look ${look + 1}, spec sheet`, paper: true }], 0)}
+                onClick={() => open(SHEETS, look)}
               >
                 Spec sheet
               </button>

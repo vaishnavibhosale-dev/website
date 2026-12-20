@@ -7286,3 +7286,9 @@ html[data-np] .chapter-menu {
     transition: none;
   }
 }
+
+/* Showtime: small drawings and spec sheets fill the lightbox's height instead of showing at their pixel size */
+.sh .lb .lb-stage img:not(.zoomable) {
+  height: 100%;
+  width: auto;
+}
