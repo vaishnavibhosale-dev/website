@@ -129,8 +129,8 @@ export const DIMS: Record<string, [number, number]> = {
 997
 ],
 "/lady-macbeth/final-bodice.webp": [
-990,
-1400
+1132,
+1600
 ],
 "/lady-macbeth/final-corset.webp": [
 960,
@@ -229,12 +229,12 @@ export const DIMS: Record<string, [number, number]> = {
 1280
 ],
 "/lady-macbeth/proc-tape-1.webp": [
-729,
-1300
+897,
+1600
 ],
 "/lady-macbeth/proc-tape-2.webp": [
-475,
-1300
+585,
+1600
 ],
 "/lady-macbeth/proc-tape-3.webp": [
 696,
@@ -249,27 +249,27 @@ export const DIMS: Record<string, [number, number]> = {
 600
 ],
 "/lady-macbeth/tech-1.webp": [
-2200,
-1556
+2481,
+1755
 ],
 "/lady-macbeth/tech-2.webp": [
-2200,
-1556
+2481,
+1755
 ],
 "/lady-macbeth/tech-3.webp": [
-2200,
-1556
+2481,
+1755
 ],
 "/lady-macbeth/tech-4.webp": [
-2200,
-1556
+2481,
+1755
 ],
 "/lady-macbeth/tech-5.webp": [
-2200,
-1556
+2481,
+1755
 ],
 "/lady-macbeth/tech-6.webp": [
-2200,
-1556
+2481,
+1755
 ]
 };
