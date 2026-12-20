@@ -283,7 +283,7 @@ export default function Cosplay() {
             </p>
             <h3 className="sc">Her part in the play</h3>
             <p>
-              Macbeth&rsquo;s wife, the Lady of Glamis, who becomes Queen of Scotland once Macbeth seizes the throne.
+              The wife of Macbeth, Thane of Glamis. She becomes Queen of Scotland once Macbeth seizes the throne.
               She is central to his turn from noble warrior to tyrant: she persuades him to kill King Duncan and take
               the crown.
             </p>
