@@ -12,7 +12,7 @@ import { DIMS } from "@/lib/showtime-dims";
 gsap.registerPlugin(ScrollTrigger);
 
 const S = "/showtime-media/";
-const wh = (s: string) => ({ width: DIMS[s]?.[0], height: DIMS[s]?.[1] });
+const wh = (s: string) => ({ width: DIMS[s.split("?")[0]]?.[0], height: DIMS[s.split("?")[0]]?.[1] });
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const CHAPTERS = [
@@ -64,9 +64,9 @@ const LOOKS = [
     d: ["Bridal satin straps", "Lace", "Underwired", "Bridal satin base with lace on top", "Lace on top", "Bridal satin at the bottom", "Garter"],
   },
 ];
-const front = (i: number) => `${S}look-${i + 1}.webp`;
-const back = (i: number) => `${S}back-${i + 1}.webp`;
-const sheet = (i: number) => `${S}sheet-${i + 1}.webp`;
+const front = (i: number) => `${S}look-${i + 1}.webp?v=3`;
+const back = (i: number) => `${S}back-${i + 1}.webp?v=3`;
+const sheet = (i: number) => `${S}sheet-${i + 1}.webp?v=3`;
 const SHEETS: Shot[] = LOOKS.map((l, i) => ({ src: sheet(i), alt: `Spec sheet for look ${pad(i + 1)}: ${l.t}`, caption: `Look ${i + 1}, spec sheet`, paper: true }));
 const LINEUP: Shot[] = LOOKS.map((l, i) => ({ src: front(i), alt: `Look ${pad(i + 1)}: ${l.t}`, caption: `Look ${i + 1}, ${l.t.toLowerCase()}`, paper: true }));
 const BOARDS: Shot[] = [
