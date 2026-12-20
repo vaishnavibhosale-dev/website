@@ -2800,7 +2800,7 @@ button.contact-link:focus-visible {
 }
 
 /* a reload returning to its scroll spot: hidden until it has jumped there (see lib/boot.ts) */
-html[data-restoring] body {
+html[data-restoring] body > :not(#loader-root) {
   opacity: 0;
 }
 
@@ -6833,7 +6833,9 @@ html[data-restoring] body {
   align-items: center;
   gap: 20px;
   font-family: var(--font-inter), sans-serif;
-  font-size: 16px;
+  /* the same size and weight as the main menu's links (20px, scaled with the menu) */
+  font-size: calc(20px * var(--ns, 1));
+  font-weight: 500;
   color: var(--cream);
   white-space: nowrap;
 }
@@ -6874,7 +6876,6 @@ html[data-restoring] body {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
-    font-size: 15px;
     white-space: normal;
   }
   .hero-work .hw-label {
@@ -6891,13 +6892,38 @@ html[data-restoring] body {
   }
 }
 
-/* the laptop hint is a caption, not a button */
-p.laptop-hint {
+/* wide screens: the project links are the same glass bar as "Scroll for more ;)" beside them,
+   the same height, on the same bottom line, so the two read as one row */
+@media not all and (max-aspect-ratio: 11/10) {
+  .hero-work {
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+    gap: calc(20px * var(--ns, 1));
+  }
+  .hero-work ul {
+    box-sizing: border-box;
+    height: calc(72px * var(--ns, 1));
+    align-items: center;
+    gap: calc(4px * var(--ns, 1));
+    padding: 0 calc(8px * var(--ns, 1));
+    border-radius: calc(35px * var(--ns, 1));
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    box-shadow: inset 0 1px 2px #fffcf42e;
+    filter: drop-shadow(0 8px 11px #0000008c);
+  }
+  .hero-work a {
+    display: flex;
+    align-items: center;
+    height: calc(54px * var(--ns, 1));
+    padding: 0 calc(18px * var(--ns, 1));
+    border-radius: calc(27px * var(--ns, 1));
+  }
+}
+
+/* the laptop hint is a caption in a glass pill, not a button */
+.laptop-hint .glass-item {
   margin: 0;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 22px;
-  color: #fffcf499;
-  white-space: nowrap;
+  cursor: default;
 }
 
 /* the end of every project: a doorway into the next one */
@@ -7173,3 +7199,90 @@ html[data-np] .chapter-menu {
   }
 }
 
+/* =====================================================================
+   Loading screen (lib/loader.ts): a tailor's tape measure that fills
+   while the page gets ready, under the name of the page being opened.
+   It fades in only after 350ms, so a quick load never shows it.
+   ===================================================================== */
+#loader-root.ld-gone {
+  display: none;
+}
+.loader {
+  --p: 0%;
+  --tape: min(480px, 72vw);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #000;
+  color: #fbf5e5;
+  opacity: 0;
+  animation: ld-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#loader-root.ld-out .loader {
+  animation: none;
+  opacity: 0;
+  filter: blur(6px);
+}
+@keyframes ld-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.ld-name {
+  margin: 0;
+  font-family: var(--font-cal), sans-serif;
+  font-size: clamp(30px, 4.2vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-align: center;
+}
+.ld-tape {
+  position: relative;
+  width: var(--tape);
+  height: 34px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+/* ticks every centimetre (60 across), a longer one every five */
+.ld-ticks {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 15px;
+  border-top: 1px solid #fbf5e533;
+  background:
+    repeating-linear-gradient(90deg, #fbf5e533 0 1px, transparent 1px calc(var(--tape) / 12)) 0 0 / 100% 15px no-repeat,
+    repeating-linear-gradient(90deg, #fbf5e533 0 1px, transparent 1px calc(var(--tape) / 60)) 0 0 / 100% 8px no-repeat;
+}
+.ld-fill {
+  border-top-color: #fbf5e5;
+  background:
+    repeating-linear-gradient(90deg, #fbf5e5 0 1px, transparent 1px calc(var(--tape) / 12)) 0 0 / 100% 15px no-repeat,
+    repeating-linear-gradient(90deg, #fbf5e5 0 1px, transparent 1px calc(var(--tape) / 60)) 0 0 / 100% 8px no-repeat;
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
+  transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ld-tape span {
+  position: absolute;
+  top: 19px;
+  translate: -50% 0;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #fbf5e599;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation-duration: 0.01s;
+    transition: none;
+  }
+  #loader-root.ld-out .loader {
+    filter: none;
+  }
+  .ld-fill {
+    transition: none;
+  }
+}

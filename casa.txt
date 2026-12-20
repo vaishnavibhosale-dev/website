@@ -1,21 +1,19 @@
 1:"$Sreact.fragment"
-3:"/_next/static/chunks/12zzghlqdi8c5.js"
-4:I[39756,["$3"],"default"]
-5:I[37457,["$3"],"default"]
-d:I[68027,["$3"],"default",1]
+b:"/_next/static/chunks/12zzghlqdi8c5.js"
+c:I[68027,["$b"],"default",1]
 :HL["/_next/static/chunks/0lkhbeq2fe4k8.css","style"]
-:HL["/_next/static/chunks/0l3p3m36htxlc.css","style"]
+:HL["/_next/static/chunks/3gd16_qlwtz84.css","style"]
 :HL["/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/73d7caa89eb7ad55.p.2ybwd62is8lz5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/a161139b1ee0bf2e-s.p.3dxr-tv525r79.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-2:T997,(function(){
+2:T9aa,(function(){
 var d=document.documentElement;
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],nt=nv?nv.type:'';var back=nt==='reload'||nt==='back_forward'||/[?&]fresh=/.test(location.search);var hh=location.hash.slice(1),home=location.pathname==='/'||location.pathname==='/index.html';if(home&&!back&&(hh==='work'||hh==='contact'))sessionStorage.setItem('goto',hh);if((location.hash&&!(home&&(hh==='work'||hh==='contact')))||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname+(home&&(hh==='work'||hh==='contact')&&!/[?&]fresh=/.test(location.search)?'#'+hh:''));window.scrollTo(0,0);var sv=back&&JSON.parse(sessionStorage.getItem('scroll:'+location.pathname)||'null');if(sv&&sv.y>2){window.__restoreScroll=sv;d.setAttribute('data-restoring','');setTimeout(function(){d.removeAttribute('data-restoring')},2500);}}catch(e){}
 window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/')>-1){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());}}catch(x){}}},true);
 window.addEventListener('load',function(){setTimeout(function(){
 if(!d.hasAttribute('data-ready')){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());return;}}catch(x){}}
 setTimeout(function(){try{sessionStorage.removeItem('chunk-reload')}catch(x){}},10000);},4000)});
-try{if((location.pathname==='/'||location.pathname==='/index.html')&&sessionStorage.getItem('goto')){d.setAttribute('data-goto','');setTimeout(function(){d.removeAttribute('data-goto')},5000);var st=document.createElement('style');st.textContent='html[data-goto] body{opacity:0!important}';document.head.appendChild(st);}}catch(e){}
+try{if((location.pathname==='/'||location.pathname==='/index.html')&&sessionStorage.getItem('goto')){d.setAttribute('data-goto','');setTimeout(function(){d.removeAttribute('data-goto')},5000);var st=document.createElement('style');st.textContent='html[data-goto] body>:not(#loader-root){opacity:0!important}';document.head.appendChild(st);}}catch(e){}
 d.setAttribute('data-intro','');setTimeout(function(){d.removeAttribute('data-intro')},3000);
 })();(function(){
 var d=document.documentElement,w=window.innerWidth,h=window.innerHeight;
@@ -23,30 +21,60 @@ var p=window.matchMedia('(max-aspect-ratio: 11/10)').matches;
 var s=p?Math.min(w/450,h/920):Math.min(w/1795,h/1204);
 var ns=p?Math.min(1,(w-24)/506):Math.min(1,Math.max(s,0.62));
 d.style.setProperty('--s',String(s));d.style.setProperty('--cs',String(Math.min(w/1795,1.25)));d.style.setProperty('--ns',String(ns));
-})()9:X
-a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lb","p":false,"v":null}}]]
-7:[["children",{"s":"casa","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
-0:{"P":null,"c":["","casa"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0lkhbeq2fe4k8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0l3p3m36htxlc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"_821E0G_variable SvHnJW_variable MTCFnW_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":"$L6"}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Lc","p":false,"v":null}},"m":"$undefined","G":["$d",["$Le","$Lf"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"89m864I6l1fo6NC1D1Iu1"}
-10:"/_next/static/chunks/29jrsml4073ty.js"
-11:"/_next/static/chunks/1qms1jb9tsgv2.js"
-12:I[47420,["$3","$10","$11"],"default"]
-13:I[49668,["$3","$10","$11"],"default"]
-14:I[42724,["$3","$10","$11"],"default"]
-15:I[9992,["$3","$10","$11"],"default"]
-16:I[97367,["$3"],"OutletBoundary"]
-17:"$Sreact.suspense"
-19:"ViewportBoundary"
-1a:I[97367,["$3"],"$19"]
-1c:"MetadataBoundary"
-1d:I[97367,["$3"],"$1c"]
-6:["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]
-8:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-b:["$","$1","c",{"children":[["$","$L12",null,{"children":[["$","$L13",null,{}],["$","$L14",null,{"page":"project"}],["$","main",null,{"children":["$","$L15",null,{}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/29jrsml4073ty.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1qms1jb9tsgv2.js","async":true,"nonce":"$undefined"}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}]
-c:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":"$L1b"}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":"$L1e"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
-e:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0lkhbeq2fe4k8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-f:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0l3p3m36htxlc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-9:C
-1b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
-1f:I[27201,["$3"],"IconMark"]
-18:null
-1e:[["$","title","0",{"children":"Casa Reimagined | House of Masks and Bones | Vaishnavi Bhosale"}],["$","meta","1",{"name":"description","content":"Casa Reimagined by Vaishnavi Bhosale: a collection focusing on the missed details of Casa Batlló. Concept, mood and silhouette, materials, the eleven-look line-up, pattern to garment, and the final garment, House of Masks and Bones."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L1f","3",{}]]
+})()3:T99e,<div class="loader" aria-hidden="false">
+<p class="ld-name">Vaishnavi Bhosale</p>
+<div class="ld-tape" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<div class="ld-ticks"></div><div class="ld-ticks ld-fill"></div>
+<span style="left:16.667%">10</span><span style="left:33.333%">20</span><span style="left:50%">30</span><span style="left:66.667%">40</span><span style="left:83.333%">50</span>
+</div>
+</div>
+<script>(function(){
+var R=document.getElementById('loader-root'),L=R&&R.firstElementChild,d=document.documentElement;if(!L)return;
+var path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/',home=path==='/'||path==='/index';
+var N={'/casa':'Casa Reimagined','/cosplay':'Lady Macbeth','/showtime':'Showtime Secrets','/blanco':'Blanco internship','/about':'About'};
+L.querySelector('.ld-name').textContent=N[path]||'Vaishnavi Bhosale';
+var bar=L.querySelector('.ld-tape'),s={dom:0,fonts:0,ready:0,load:0},done=false;
+function set(){var v=Math.round((s.dom*.15+s.fonts*.2+s.ready*.3+s.load*.35)*100);L.style.setProperty('--p',v+'%');bar.setAttribute('aria-valuenow',v);}
+function check(){if(done)return;s.ready=d.hasAttribute('data-ready')?1:0;set();
+if(s.ready&&s.fonts&&(home||s.load)&&!d.hasAttribute('data-restoring')&&!d.hasAttribute('data-goto'))finish();}
+function finish(){if(done)return;done=true;s.dom=s.fonts=s.ready=s.load=1;set();bar.setAttribute('aria-label','Loaded');
+if(parseFloat(getComputedStyle(L).opacity)<0.01){R.className='ld-gone';}else{setTimeout(function(){R.className='ld-out';setTimeout(function(){R.className='ld-gone'},520)},260);}
+warm();}
+function warm(){setTimeout(function(){var q=[].slice.call(document.querySelectorAll('img[loading="lazy"]'));
+function next(){var b=q.splice(0,4),n=b.length;if(!n)return;function f(){if(--n===0)next();}
+b.forEach(function(i){i.loading='eager';if(i.complete)f();else{i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true});}});}
+(window.requestIdleCallback||setTimeout)(next);},900);}
+new MutationObserver(check).observe(d,{attributes:true,attributeFilter:['data-ready','data-restoring','data-goto']});
+document.addEventListener('DOMContentLoaded',function(){s.dom=1;check();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){s.fonts=1;check();});else s.fonts=1;
+window.addEventListener('load',function(){s.dom=s.load=1;check();});
+setTimeout(finish,6000);
+})()</script>7:X
+8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
+5:[["children",{"s":"casa","h":512,"d":{"r":"$L6","p":false,"v":"$7"},"c":"$Q8"}]]
+0:{"P":null,"c":["","casa"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0lkhbeq2fe4k8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3gd16_qlwtz84.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"_821E0G_variable SvHnJW_variable MTCFnW_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld","$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"xDEkFCa2igUl3QdJYx3Qt"}
+f:I[39756,["$b"],"default"]
+10:I[37457,["$b"],"default"]
+11:"/_next/static/chunks/29jrsml4073ty.js"
+12:"/_next/static/chunks/1qms1jb9tsgv2.js"
+13:I[47420,["$b","$11","$12"],"default"]
+14:I[49668,["$b","$11","$12"],"default"]
+15:I[42724,["$b","$11","$12"],"default"]
+16:I[9992,["$b","$11","$12"],"default"]
+17:I[97367,["$b"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[97367,["$b"],"$1a"]
+1d:"MetadataBoundary"
+1e:I[97367,["$b"],"$1d"]
+4:["$","$Lf",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L10",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]
+6:["$","$1","c",{"children":[null,["$","$Lf",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L10",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+9:["$","$1","c",{"children":[["$","$L13",null,{"children":[["$","$L14",null,{}],["$","$L15",null,{"page":"project"}],["$","main",null,{"children":["$","$L16",null,{}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/29jrsml4073ty.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1qms1jb9tsgv2.js","async":true,"nonce":"$undefined"}]],["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]]}]
+a:["$","$1","h",{"children":[null,["$","$L1b",null,{"children":"$L1c"}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":"$L1f"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+d:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0lkhbeq2fe4k8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+e:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3gd16_qlwtz84.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+7:C
+1c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
+20:I[27201,["$b"],"IconMark"]
+19:null
+1f:[["$","title","0",{"children":"Casa Reimagined | House of Masks and Bones | Vaishnavi Bhosale"}],["$","meta","1",{"name":"description","content":"Casa Reimagined by Vaishnavi Bhosale: a collection focusing on the missed details of Casa Batlló. Concept, mood and silhouette, materials, the eleven-look line-up, pattern to garment, and the final garment, House of Masks and Bones."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L20","3",{}]]

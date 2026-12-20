@@ -239,10 +239,15 @@ export default function Experience() {
             <ProjectCards />
             <div className="screen-off place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 744 })} />
 
-            <p className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 28, y: 872 })}>
-              <span className="when-hover">Click a project to open it</span>
-              <span className="when-touch">Tap a project to open it</span>
-            </p>
+            {/* a caption in the same glass pill as the rest of the page's controls; it is not a button */}
+            <div className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 240, y: 878 })}>
+              <div className="glass">
+                <p className="glass-item wide">
+                  <span className="when-hover">Click a project to open it</span>
+                  <span className="when-touch">Tap a project to open it</span>
+                </p>
+              </div>
+            </div>
 
           </div>
         </div>

@@ -3,6 +3,7 @@ import { Cal_Sans, DM_Sans, Inter } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { BOOT_SCRIPT, SCALE_SCRIPT } from "@/lib/boot";
+import { LOADER_HTML } from "@/lib/loader";
 
 const calSans = Cal_Sans({ variable: "--font-cal", weight: "400", subsets: ["latin"] });
 const dmSans = DM_Sans({
@@ -27,7 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#000000" />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT + ";" + SCALE_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div id="loader-root" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: LOADER_HTML }} />
+        {children}
+      </body>
     </html>
   );
 }
