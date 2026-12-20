@@ -4,7 +4,7 @@
 // hydrate inside it (it is set with dangerouslySetInnerHTML), so the script can
 // fill in the name and hide it freely.
 //
-// It only shows if the page is not ready within 350ms (a CSS animation delay),
+// It only shows if the page is not ready within 1.5s (a CSS animation delay),
 // so quick loads never flash it. It waits for: fonts, the page's own scripts
 // (data-ready), and on project pages the window load event (the first images).
 // The home page has its own entrance, so there it only waits for the scripts.
@@ -28,7 +28,7 @@ L.querySelector('.ld-name').textContent=N[path]||'Vaishnavi Bhosale';
 var bar=L.querySelector('.ld-tape'),s={dom:0,fonts:0,ready:0,load:0},done=false;
 function set(){var v=Math.round((s.dom*.15+s.fonts*.2+s.ready*.3+s.load*.35)*100);L.style.setProperty('--p',v+'%');bar.setAttribute('aria-valuenow',v);}
 function check(){if(done)return;s.ready=d.hasAttribute('data-ready')?1:0;set();
-if(s.ready&&s.fonts&&(home||s.load)&&!d.hasAttribute('data-restoring')&&!d.hasAttribute('data-goto'))finish();}
+if(s.ready&&s.fonts)finish();}
 function finish(){if(done)return;done=true;s.dom=s.fonts=s.ready=s.load=1;set();bar.setAttribute('aria-label','Loaded');
 if(parseFloat(getComputedStyle(L).opacity)<0.01){R.className='ld-gone';}else{setTimeout(function(){R.className='ld-out';setTimeout(function(){R.className='ld-gone'},520)},260);}
 warm();}
@@ -40,5 +40,5 @@ new MutationObserver(check).observe(d,{attributes:true,attributeFilter:['data-re
 document.addEventListener('DOMContentLoaded',function(){s.dom=1;check();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){s.fonts=1;check();});else s.fonts=1;
 window.addEventListener('load',function(){s.dom=s.load=1;check();});
-setTimeout(finish,6000);
+setTimeout(finish,8000);
 })()</script>`;

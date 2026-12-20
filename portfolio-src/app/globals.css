@@ -7219,7 +7219,7 @@ html[data-np] .chapter-menu {
   background: #000;
   color: #fbf5e5;
   opacity: 0;
-  animation: ld-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+  animation: ld-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
   transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 #loader-root.ld-out .loader {
