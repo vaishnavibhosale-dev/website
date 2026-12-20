@@ -7292,3 +7292,15 @@ html[data-np] .chapter-menu {
   height: 100%;
   width: auto;
 }
+
+/* Showtime: the full-resolution drawings are much larger than their slots; keep them inside */
+.sh-card .face img {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  object-fit: contain;
+}
+.sh-act img {
+  height: auto;
+}
