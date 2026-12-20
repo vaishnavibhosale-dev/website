@@ -10,22 +10,31 @@ import { goHome } from "./Nav";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Skills, grouped the way studios read a CV: design first, then the technical side.
+    The digital side is the tools bar at the foot of the page. */
 const SKILLS = [
-  "TECHNICAL SKETCHING",
-  "DIGITAL ILLUSTRATIONS",
-  "DRAPING",
-  "PATTERN MAKING",
-  "STYLING",
-  "SURFACE EMBELLISHMENT",
-  "GARMENT CONSTRUCTION",
-  "GRAPHIC DESIGN",
+  {
+    group: "Design",
+    items: [
+      "Fashion illustration",
+      "Concept development",
+      "Research and trend analysis",
+      "Material exploration",
+      "Surface embellishment",
+      "Styling",
+    ],
+  },
+  {
+    group: "Technical",
+    items: ["Draping", "Pattern making", "Garment construction", "Technical flats", "Tech packs"],
+  },
 ];
 
 const JOBS = [
-  { place: "Blanco Bespoke", role: "Fashion Intern", when: "June 2026 - August 2026", span: "3 Months" },
-  { place: "Simplux", role: "Graphic Designer", when: "July 2025 - November 2025", span: "5 Months" },
-  { place: "Equip9", role: "Head Designer, 3D Designer", when: "March 2025 - May 2025", span: "3 Months" },
-  { place: "Dynamic", role: "Freelance Product Designer", when: "December 2024 - January 2025", span: "1 Month" },
+  { place: "Blanco Bespoke", role: "Fashion Intern", when: "Jun 2026 – Aug 2026", span: "3 months" },
+  { place: "Simplux", role: "Graphic Designer", when: "Jul 2025 – Nov 2025", span: "5 months" },
+  { place: "Equip9", role: "Head Designer, 3D Designer", when: "Mar 2025 – May 2025", span: "3 months" },
+  { place: "Dynamic", role: "Freelance Product Designer", when: "Dec 2024 – Jan 2025", span: "1 month" },
 ];
 
 /** The tools bar: icons from the Figma file, names as real text. */
@@ -38,8 +47,8 @@ const TOOLS = [
   { id: "blender", name: "Blender", w: 51, h: 44 },
 ];
 
-/** Pairs of cards, in the order of the Figma frames: about me page, scroll 1, scroll 2. */
-const PAIRS = 3;
+/** Pairs of cards: who she is and how she works, then what she can do and where she has done it. */
+const PAIRS = 2;
 /** Phones open on the photo alone, so her face is clear; the cards come in from the first scroll. */
 const pagesNow = () => (window.matchMedia("(max-aspect-ratio: 11/10)").matches ? PAIRS + 1 : PAIRS);
 const pairAt = (page: number) => page - (pagesNow() - PAIRS);
@@ -73,9 +82,12 @@ export default function About() {
       el.style.setProperty("--fit", "1");
       const nav = document.querySelector(".nav")?.getBoundingClientRect();
       // on phones the name steps aside while cards show, so they may use its space
-      const low = el.querySelector(".about-tools")?.getBoundingClientRect();
+      const tools = el.querySelector<HTMLElement>(".about-tools");
+      const low = tools?.getBoundingClientRect();
+      // the tools bar may still be rising in (y: 20 -> 0), so measure where it will rest
+      const lift = tools ? Number(gsap.getProperty(tools, "y")) || 0 : 0;
       const top = (nav?.bottom ?? 0) + (portrait ? 18 : 12);
-      const bottom = (low?.top ?? H) - (portrait ? 22 : 12);
+      const bottom = (low ? low.top - lift : H) - (portrait ? 22 : 12);
       const tall = (side: number) => Math.max(...cards.filter((_, i) => i % 2 === side).map((c) => c.offsetHeight));
       const hA = tall(0);
       const hB = tall(1);
@@ -130,8 +142,8 @@ export default function About() {
           y: -dir * 36,
           clipPath: hidden,
           autoAlpha: 0,
-          duration: 0.55,
-          ease: "power2.in",
+          duration: 0.45,
+          ease: "power3.out",
           stagger: 0.06,
         });
       if (inc.length) tl.fromTo(
@@ -145,12 +157,12 @@ export default function About() {
           ease: "power3.out",
           stagger: 0.09,
         },
-        out.length ? 0.32 : 0,
+        out.length ? 0.24 : 0,
       ).fromTo(
         lines(inc),
         { opacity: 0, y: 14 },
         { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.045 },
-        out.length ? 0.48 : 0.16,
+        out.length ? 0.4 : 0.16,
       );
     };
 
@@ -182,8 +194,13 @@ export default function About() {
     const intro = gsap.timeline({ delay: 0.1 });
     if (!reduce) {
       intro
-        .from(".about-photo img", { opacity: 0, duration: 1.1, ease: "power2.out" }, 0)
-        .from(".about-fade", { opacity: 0, y: 20, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.2)
+        .fromTo(".about-photo img", { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "power2.out" }, 0)
+        .fromTo(
+          ".about-fade",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 },
+          0.2,
+        )
         .call(() => show(Number(el.dataset.page || 0)), [], 0.35);
     } else show(0);
 
@@ -238,51 +255,80 @@ export default function About() {
           <img src="/figma/about-woman.webp" alt="Vaishnavi, seen on a camera's screen" />
         </div>
 
-        {/* 1. intro */}
+        {/* 1. who she is */}
         <article className="orbit-card about-card intro">
           <h2>VAISHNAVI BHOSALE</h2>
           <p>
-            I&apos;m a fashion designer with a curious mind and an eye for the unexpected. Drawn to experimentation,
-            thoughtful details and unconventional ideas, I love creating designs that tell stories, challenge
-            perspectives and serve a purpose.
+            I&apos;m Vaishnavi Bhosale, a fashion designer interested in the relationship between form, function,
+            material and storytelling.
+          </p>
+          <p>
+            My work explores experimental womenswear, sculptural silhouettes and unconventional construction
+            techniques. I enjoy translating unexpected references into garments, combining conceptual research with
+            hands-on experimentation and technical development.
+          </p>
+        </article>
+
+        {/* 2. how she works */}
+        <article className="orbit-card about-card intro approach">
+          <h2>APPROACH</h2>
+          <p>
+            From developing collections through illustration and draping to pattern making, garment construction and
+            technical documentation, I approach design as a process that moves from an initial idea to a tangible
+            outcome.
+          </p>
+          <p>
+            I&apos;m particularly interested in contemporary luxury fashion, craftsmanship and the possibilities of
+            making clothing more expressive and adaptable.
+          </p>
+        </article>
+
+        {/* 3. skills, by kind */}
+        <article className="orbit-card about-card skills">
+          <h2>SKILLS</h2>
+          {SKILLS.map((g, gi) => (
+            <div key={g.group} className="skill-group">
+              <h3>{g.group}</h3>
+              <ul>
+                {g.items.map((s, i) => (
+                  <li key={s} className={gi === 0 && i === 0 ? "hot" : ""}>
+                    <svg viewBox="0 0 11 11" aria-hidden>
+                      <path
+                        d="M5.5 .6l1.42 3.09 3.39.42-2.5 2.32.68 3.34L5.5 8.09 2.51 9.77l.68-3.34-2.5-2.32 3.39-.42z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </article>
+
+        {/* 4. work experience, newest first, then what's next */}
+        <article className="orbit-card about-card jobs">
+          <h2>WORK EXPERIENCE</h2>
+          <ol>
+            {JOBS.map((j) => (
+              <li key={j.place}>
+                <p className="job-place">
+                  {j.place} <span>{j.role}</span>
+                </p>
+                <p className="job-when">
+                  {j.when} <span aria-hidden>·</span> {j.span}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="availability">
+            <span className="dot" aria-hidden />
+            Available for junior fashion designer opportunities and collaborative projects from January 2027.
           </p>
           <EyeButton className="in-card" onClick={() => goHome("contact")}>
             Let&rsquo;s Connect ;)
           </EyeButton>
         </article>
-
-        {/* 2. skills */}
-        <article className="orbit-card about-card skills">
-          <h2>SKILLS</h2>
-          <ul>
-            {SKILLS.map((s, i) => (
-              <li key={s} className={i === 0 ? "hot" : ""}>
-                <svg viewBox="0 0 11 11" aria-hidden>
-                  <path
-                    d="M5.5 .6l1.42 3.09 3.39.42-2.5 2.32.68 3.34L5.5 8.09 2.51 9.77l.68-3.34-2.5-2.32 3.39-.42z"
-                    fill="currentColor"
-                  />
-                </svg>
-                {s}
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        {/* 3-6. work experience, newest first */}
-        {JOBS.map((j) => (
-          <article key={j.place} className="orbit-card about-card job">
-            <h2>WORK EXPERIENCE</h2>
-            <p className="job-place">{j.place}</p>
-            <p>
-              {j.role}
-              <br />
-              {j.when}
-              <br />
-              {j.span}
-            </p>
-          </article>
-        ))}
 
         <div className="about-name about-fade">
           <p className="n1">VAISHNAVI BHOSALE</p>

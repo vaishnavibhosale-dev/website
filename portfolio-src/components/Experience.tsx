@@ -100,6 +100,13 @@ export default function Experience() {
         .to(".idcard", { rotation: 0.23, duration: seg(0.66, 0.8), ease: inOut })
         .to(".idcard", { rotation: 0, duration: seg(0.8, 0.95), ease: inOut });
       intro.add(drop, 0).add(swing, 0);
+      // The statement settles in once the name has landed.
+      intro.fromTo(
+        ".hero-statement-in",
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+        0.55,
+      );
       if (reduce || introPlayed) intro.progress(1);
       introPlayed = true;
       document.documentElement.removeAttribute("data-intro"); // the timeline now owns the start state
@@ -124,7 +131,7 @@ export default function Experience() {
       //    simply fades with the room. The card is pulled up on its lanyard (the
       //    wrapper moves, so it never fights the drop animation on the card itself).
       tl.to(".hero-name", { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.08)
-        .to(".hero-work", { autoAlpha: 0, y: 16, duration: 0.08, ease: "power1.in" }, 0.02)
+        .to(".hero-work, .hero-statement, .hero-shade", { autoAlpha: 0, y: 16, duration: 0.08, ease: "power1.in" }, 0.02)
         .to(".idcard-wrap", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0);
 
       // 2. Push into the laptop in her hand. The room dims and drifts out of focus.
@@ -184,17 +191,30 @@ export default function Experience() {
 
   return (
     <section id="home" ref={root} className="section scene">
-      {/* The four projects, reachable from the first screen without the scroll scene */}
-      <nav className="hero-work" aria-label="Projects">
-        <span className="hw-label">Work</span>
-        <ul>
-          {PROJECTS.map((p) => (
-            <li key={p.id}>
-              <a href={p.href}>{p.title}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {/* On wide screens these sit apart (statement under the name, projects at the
+          foot); on tall screens they stack at the foot over a soft shade. */}
+      <div className="hero-foot">
+        <div className="hero-shade" aria-hidden />
+        {/* the inner span carries the load animation, the paragraph the scroll fade */}
+        <p className="hero-statement">
+          <span className="hero-statement-in">
+            Experimental womenswear, sculptural construction and material exploration, translated into thoughtful,
+            wearable forms.
+          </span>
+        </p>
+
+        {/* The four projects, reachable from the first screen without the scroll scene */}
+        <nav className="hero-work" aria-label="Projects">
+          <span className="hw-label">Work</span>
+          <ul>
+            {PROJECTS.map((p) => (
+              <li key={p.id}>
+                <a href={p.href}>{p.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
 
       <div className="hero-bg">
         <img src="/figma/landing-bg.webp" alt="" />
