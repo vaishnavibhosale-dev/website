@@ -48,7 +48,7 @@ const IdCard = forwardRef<HTMLDivElement>(function IdCard(_, ref) {
       <div style={left(191, 810.5)}>NAME</div>
       <div style={left(191, 844.5)}>FOCUS</div>
       <div style={left(191, 878.5)}>NUMBER</div>
-      <div style={left(191, 912.5, { fontSize: 10, letterSpacing: 0.4 })}>EMAIL</div>
+      <div style={left(191, 912.5)}>EMAIL</div>
 
       <div style={right(426, 810.5, 122)}>VAISHNAVI</div>
       <div style={right(425, 844.5, 122)}>FASHION DESIGN</div>
