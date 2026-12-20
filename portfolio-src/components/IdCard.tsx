@@ -54,9 +54,9 @@ const IdCard = forwardRef<HTMLDivElement>(function IdCard(_, ref) {
       <div style={right(425, 844.5, 122)}>FASHION DESIGN</div>
       <div style={right(426, 878.5, 122)}>+91 8888342999</div>
       <div style={right(426, 912.5, 159, { fontSize: 10, letterSpacing: 0.4 })}>
-        VAISHNAVIBHOSALE9826
+        WORK
         <br />
-        @GMAIL.COM
+        @VAISHNAVIBHOSALE.COM
       </div>
 
       <img src="/figma/card-line-28.svg" alt="" className="abs" style={{ left: 180, top: 625, width: 262.002, height: 1 }} />

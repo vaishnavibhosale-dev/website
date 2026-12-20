@@ -7,7 +7,7 @@ import { place } from "@/lib/place";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EMAIL = "vaishnavibhosale9826@gmail.com";
+const EMAIL = "work@vaishnavibhosale.com";
 const PHONE_DISPLAY = "+91 8888342999";
 const PHONE_TEL = "+918888342999";
 // Form backend: the owner's own API (Next.js on Vercel + Neon Postgres). Each
