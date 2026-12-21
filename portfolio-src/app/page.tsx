@@ -4,6 +4,8 @@ import Nav from "@/components/Nav";
 import ScrollPill from "@/components/ScrollPill";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
+import WorkMap from "@/components/WorkMap";
+import { HomeSkills, HomeCta } from "@/components/HomeSkills";
 
 export default function Home() {
   return (
@@ -13,6 +15,9 @@ export default function Home() {
       <ScrollPill />
       <main>
         <Experience />
+        <WorkMap />
+        <HomeSkills />
+        <HomeCta />
         <Contact />
       </main>
     </SmoothScroll>

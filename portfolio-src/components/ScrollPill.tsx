@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function ScrollPill() {
   const el = useRef<HTMLDivElement>(null);
-  const [atWork, setAtWork] = useState(false);
+  const [atWork, setAtWork] = useState(0);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -38,7 +38,10 @@ export default function ScrollPill() {
     });
     const onScroll = () => {
       const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
-      setAtWork(end > 0 && window.scrollY >= end * 0.6);
+      const work = document.getElementById("work");
+      const wTop = work ? work.getBoundingClientRect().top + window.scrollY : Infinity;
+      const y = window.scrollY;
+      setAtWork(y >= wTop - window.innerHeight * 0.4 ? 2 : end > 0 && y >= end * 0.6 ? 1 : 0);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -49,13 +52,16 @@ export default function ScrollPill() {
 
   const next = () => {
     const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
+    const work = document.getElementById("work");
+    const wTop = work ? work.getBoundingClientRect().top + window.scrollY : Infinity;
     if (window.scrollY < end - 10) scrollToTarget(end, 1.4);
+    else if (window.scrollY < wTop - 10) scrollToTarget("#work", 1.4);
     else scrollToTarget("#contact", 1.6);
   };
 
   return (
     <div ref={el} className="scroll-pill">
-      <GlassPill onClick={next}>{atWork ? "Next: Contact" : "Scroll for more ;)"}</GlassPill>
+      <GlassPill onClick={next}>{atWork === 2 ? "Next: Contact" : atWork === 1 ? "Next: Work" : "Scroll for more ;)"}</GlassPill>
     </div>
   );
 }

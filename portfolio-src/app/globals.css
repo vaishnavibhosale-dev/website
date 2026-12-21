@@ -8121,3 +8121,505 @@ html[data-np] .chapter-menu {
     font-size: 19px;
   }
 }
+
+/* =====================================================================
+   Home: the laptop opens onto a short About (components/LaptopAbout.tsx)
+   Canvas px, inside the laptop screen.
+   ===================================================================== */
+.lab {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 40px 56px 40px 40px;
+  color: #141414;
+}
+.lab-photo {
+  height: 603px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e6e0d3;
+}
+.lab-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.lab-text h2 {
+  font-size: 64px;
+  line-height: 1;
+  margin: 0 0 24px;
+}
+.lab-text p {
+  margin: 0 0 16px;
+  font: 400 23px/1.45 var(--font-dm), sans-serif;
+  color: #2a2723;
+  max-width: 30ch;
+}
+.lab-text p.lab-more {
+  color: #5a554c;
+  font-size: 19px;
+  max-width: 36ch;
+}
+.lab-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 26px;
+}
+.lab-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 27px;
+  background: #141414;
+  color: #fbf5e5;
+  font: 500 20px var(--font-inter), sans-serif;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease-out);
+}
+.lab-btn:hover {
+  background: #3a352f;
+}
+.lab-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 17px var(--font-dm), sans-serif;
+  color: #5a554c;
+}
+.lab-avail i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2f8a4a;
+}
+@media (max-aspect-ratio: 11/10) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 300px auto;
+    gap: 22px;
+    align-content: start;
+    padding: 20px 20px 24px;
+  }
+  .lab-photo {
+    height: 300px;
+  }
+  .lab-text h2 {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+  .lab-text p {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .lab-text p.lab-more {
+    font-size: 14px;
+  }
+  .lab-row {
+    margin-top: 14px;
+    gap: 12px 16px;
+  }
+  .lab-btn {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+  .lab-avail {
+    font-size: 13px;
+  }
+}
+
+/* =====================================================================
+   Home: the work, mapped (components/WorkMap.tsx)
+   Pattern paper with a running stitch from stop to stop.
+   ===================================================================== */
+.wm {
+  position: relative;
+  background: #000;
+  color: #fbf5e5;
+  padding: clamp(96px, 12vw, 160px) clamp(16px, 4vw, 48px) clamp(80px, 9vw, 120px);
+}
+.wm-head {
+  max-width: 1240px;
+  margin: 0 auto clamp(36px, 5vw, 56px);
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.wm-head h2 {
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 1;
+  margin: 0;
+}
+.wm-head p {
+  margin: 0;
+  font: 400 18px/1.5 var(--font-dm), sans-serif;
+  color: #fbf5e5b3;
+}
+.wm-filter {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  scale: var(--ns, 1);
+  transform-origin: 0 0;
+}
+.wm-filter .glass-item {
+  width: auto;
+  padding: 0 20px;
+  cursor: pointer;
+  color: #fbf5e5cc;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.wm-filter .glass-item[aria-pressed="true"] {
+  background: #fbf5e5;
+  color: #141414;
+}
+.wm-board {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  border-radius: 28px;
+  background-color: #f3ecdd;
+  /* pattern paper: a centimetre grid, every fifth line stronger */
+  background-image:
+    linear-gradient(#1211100f 1px, transparent 1px),
+    linear-gradient(90deg, #1211100f 1px, transparent 1px),
+    linear-gradient(#12111008 1px, transparent 1px),
+    linear-gradient(90deg, #12111008 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  padding: 96px clamp(24px, 4vw, 56px) 120px;
+  color: #141414;
+  overflow: hidden;
+}
+.wm-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.wm-route {
+  stroke: #141414;
+  stroke-width: 2.5;
+  stroke-dasharray: 13 9;
+  stroke-linecap: round;
+}
+.wm-needle {
+  transition: opacity 0.2s;
+}
+.wm-needle path {
+  stroke: #6d665c;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.wm-needle ellipse {
+  fill: #f3ecdd;
+  stroke: #6d665c;
+  stroke-width: 1.4;
+}
+.wm-stops {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: 56px;
+  column-gap: 24px;
+}
+.wm-stop {
+  position: relative;
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out), filter 0.3s var(--ease-out);
+}
+.wm-stop[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+.wm-stop[data-dim][data-on] {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+.wm-stop.s1 { grid-column: 1 / span 5; }
+.wm-stop.s2 { grid-column: 8 / span 5; margin-top: 150px; }
+.wm-stop.s3 { grid-column: 4 / span 5; }
+.wm-stop.s4 { grid-column: 1 / span 5; margin-top: 40px; }
+.wm-stop.s5 { grid-column: 8 / span 5; margin-top: 190px; }
+.wm-pin {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: #141414;
+  box-shadow: 0 0 0 5px #f3ecdd;
+}
+.wm-pin::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: #f3ecdd;
+}
+.wm-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 12px 22px;
+  border-radius: 22px;
+  background: #faf6ec;
+  box-shadow: 0 1px 0 #12111014, 0 18px 40px -18px #12111040;
+  text-decoration: none;
+  color: inherit;
+  transition: translate 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .wm-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 1px 0 #12111014, 0 26px 50px -20px #12111055;
+  }
+  .wm-card:hover .wm-img img {
+    scale: 1.04;
+  }
+}
+.wm-card:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 4px;
+}
+.wm-img {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e6e0d3;
+  margin-bottom: 8px;
+}
+.wm-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s var(--ease-out);
+}
+.wm-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 8px;
+  font: 400 14px var(--font-dm), sans-serif;
+  color: #5a554c;
+}
+.wm-kind {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #1211102e;
+  color: #141414;
+}
+.wm-title {
+  padding: 0 8px;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.05;
+}
+.wm-line {
+  padding: 0 8px;
+  font: 400 16px/1.5 var(--font-dm), sans-serif;
+  color: #4a463f;
+  max-width: 40ch;
+}
+@media (max-width: 760px) {
+  .wm-board {
+    padding: 72px 16px 96px;
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  }
+  .wm-stops {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 64px;
+  }
+  .wm-stop.s1,
+  .wm-stop.s2,
+  .wm-stop.s3,
+  .wm-stop.s4,
+  .wm-stop.s5 {
+    grid-column: 1;
+    margin-top: 0;
+    width: 88%;
+  }
+  .wm-stop.s2,
+  .wm-stop.s4 {
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-stop {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .wm-needle {
+    display: none;
+  }
+}
+
+/* =====================================================================
+   Home: skills, then "Have a project in mind?" (components/HomeSkills.tsx)
+   ===================================================================== */
+.hs {
+  background: #000;
+  color: #fbf5e5;
+  padding: clamp(80px, 10vw, 140px) clamp(16px, 4vw, 48px);
+}
+.hs-head {
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+.hs-head h2 {
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 1;
+  margin: 0;
+}
+.hs-head p {
+  margin: 0;
+  font: 400 18px var(--font-dm), sans-serif;
+  color: #fbf5e5b3;
+}
+.hs-ring {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 22vw, 300px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.hs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 36px;
+}
+.hs-list li {
+  display: grid;
+  gap: 4px;
+}
+.hs-list.l li {
+  text-align: right;
+  justify-items: end;
+}
+.hs-list svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #fbf5e5;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 6px;
+}
+.hs-list b {
+  font: 500 18px var(--font-dm), sans-serif;
+}
+.hs-list span {
+  font: 400 15px var(--font-dm), sans-serif;
+  color: #fbf5e5a6;
+}
+/* the look sits on a cream sheet, like a page from the line-up */
+.hs-look {
+  margin: 0;
+  aspect-ratio: 9 / 19;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f3ecdd;
+}
+.hs-look img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 24px 0;
+}
+.hc {
+  background: #f3ecdd;
+  color: #141414;
+  text-align: center;
+  padding: clamp(80px, 10vw, 128px) clamp(16px, 4vw, 48px);
+}
+.hc h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  max-width: 18ch;
+  margin: 0 auto 36px;
+  text-wrap: balance;
+}
+.hc-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hc-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 27px;
+  border: 1.5px solid #141414;
+  background: transparent;
+  color: #141414;
+  font: 500 18px var(--font-inter), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.hc-btn.dark,
+.hc-btn:hover {
+  background: #141414;
+  color: #fbf5e5;
+}
+.hc-btn.dark:hover {
+  background: transparent;
+  color: #141414;
+}
+.hc-btn:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .hs-ring {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-look {
+    order: -1;
+    width: min(240px, 70vw);
+    justify-self: center;
+  }
+  .hs-list.l li {
+    text-align: left;
+    justify-items: start;
+  }
+}
+
+/* the two ends of the route, labelled like a map */
+.wm-end {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #141414;
+  color: #f3ecdd;
+  font: 500 14px var(--font-inter), sans-serif;
+  white-space: nowrap;
+  translate: -50% -50%;
+  text-decoration: none;
+}
+a.wm-end:hover {
+  background: #3a352f;
+}

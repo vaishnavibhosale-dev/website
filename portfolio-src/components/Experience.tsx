@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import IdCard from "./IdCard";
-import ProjectCards from "./ProjectCards";
+import LaptopAbout from "./LaptopAbout";
 import { PROJECTS } from "./Wayfinding";
 import { takeGoto } from "./Nav";
 import { place } from "@/lib/place";
@@ -44,8 +44,8 @@ const SCENE = {
  * On load: name entry + card drop (Figma motion).
  * On scroll: the name lifts away and the card is pulled up on its lanyard, the
  * camera pushes into the laptop in her hand, and that laptop swings round to
- * face you, its screen lights up and the five project cards arrive.
- * Leaving it, the laptop sinks back as the contact page comes up.
+ * face you, its screen lights up and a short About arrives on it.
+ * Leaving it, the laptop sinks back as the work map comes up.
  */
 export default function Experience() {
   const root = useRef<HTMLElement>(null);
@@ -144,18 +144,18 @@ export default function Experience() {
         0.22,
       );
 
-      // 4. The screen lights up, the five cards arrive, then the hint.
+      // 4. The screen lights up, the About arrives, then the hint.
       tl.fromTo(".screen-off", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "power1.inOut" }, 0.58)
         .fromTo(
-          ".cards [data-card]",
-          { autoAlpha: 0, y: 40 },
-          { autoAlpha: 1, y: 0, stagger: 0.02, duration: 0.1, ease: "power3.out" },
+          ".lab [data-in]",
+          { autoAlpha: 0, y: 28 },
+          { autoAlpha: 1, y: 0, stagger: 0.025, duration: 0.1, ease: "power3.out" },
           0.6,
         )
         .fromTo(".laptop-hint", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.06 }, 0.84)
         .to({}, { duration: 0.08 }); // a short hold before the page moves on
 
-      // ---------- Laptop page -> contact page ----------
+      // ---------- Laptop page -> the work map ----------
       gsap.fromTo(
         ".laptop-outro",
         { y: 0, scale: 1, opacity: 1 },
@@ -164,7 +164,7 @@ export default function Experience() {
           scale: 0.86,
           opacity: 0,
           ease: "none",
-          scrollTrigger: { trigger: document.getElementById("contact"), start: "top bottom", end: "top 25%", scrub: 0.5 },
+          scrollTrigger: { trigger: document.getElementById("work"), start: "top bottom", end: "top 25%", scrub: 0.5 },
         },
       );
     });
@@ -230,7 +230,7 @@ export default function Experience() {
         />
 
         <div className="laptop-outro place" style={place({ x: 0, y: 0, w: 1795, h: 1204 }, { x: 0, y: 0, w: 450, h: 920 })}>
-          <div id="work" className="laptop-layer" style={{ opacity: 0 }}>
+          <div id="laptop" className="laptop-layer" style={{ opacity: 0 }}>
             {/* Wide screens: the laptop from Figma */}
             <img src="/figma/laptop.webp" alt="" className="abs only-land" style={{ left: 225, top: 210, width: 1345.38, height: 909 }} />
             <img src="/figma/laptop-line.svg" alt="" className="abs only-land" style={{ left: 356.55, top: 227.33, width: 1081.5, height: 1.58 }} />
@@ -238,15 +238,14 @@ export default function Experience() {
             <div className="device-bezel place only-port" style={place({}, { x: 16, y: 98, w: 418, h: 768 })} />
 
             <div className="screen place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 744 })} />
-            <ProjectCards />
+            <LaptopAbout />
             <div className="screen-off place" style={place({ x: SCREEN.x, y: SCREEN.y, w: SCREEN.w, h: SCREEN.h }, { x: 28, y: 110, w: 394, h: 744 })} />
 
             {/* a caption in the same glass pill as the rest of the page's controls; it is not a button */}
             <div className="laptop-hint place" style={place({ x: 1478, y: 366 }, { x: 240, y: 878 })}>
               <div className="glass">
                 <p className="glass-item wide">
-                  <span className="when-hover">Click a project to open it</span>
-                  <span className="when-touch">Tap a project to open it</span>
+                  Keep scrolling for the work
                 </p>
               </div>
             </div>

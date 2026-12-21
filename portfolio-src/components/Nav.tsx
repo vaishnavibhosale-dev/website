@@ -36,10 +36,7 @@ export function takeGoto() {
   const jump = () => {
     try {
       ScrollTrigger.refresh();
-      if (part === "work") {
-        const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
-        scrollToTarget(end, 0);
-      } else scrollToTarget("#contact", 0);
+      scrollToTarget(part === "work" ? "#work" : "#contact", 0);
       ScrollTrigger.update();
       // scrubbed scenes ease toward the new spot; finish that at once, out of sight
       ScrollTrigger.getAll().forEach((t) => {
@@ -83,10 +80,12 @@ export default function Nav({ page = "home" }: { page?: "home" | "about" | "proj
         }
         last = y;
         if (page !== "home") return;
-        const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
-        const contact = document.getElementById("contact");
-        const cTop = contact ? contact.getBoundingClientRect().top + y : Infinity;
-        const part = y >= cTop - window.innerHeight * 0.4 ? "Contact" : end && y >= end * 0.6 ? "Work" : "Home";
+        const top = (id: string) => {
+          const el = document.getElementById(id);
+          return el ? el.getBoundingClientRect().top + y : Infinity;
+        };
+        const edge = window.innerHeight * 0.4;
+        const part = y >= top("contact") - edge ? "Contact" : y >= top("work") - edge ? "Work" : "Home";
         setHere(part);
         const hash = part === "Home" ? "" : "#" + part.toLowerCase();
         if (location.hash !== hash) history.replaceState(history.state, "", location.pathname + hash);
@@ -119,9 +118,7 @@ export default function Nav({ page = "home" }: { page?: "home" | "about" | "proj
     }
     if (label === "Home") return scrollToTarget(0, 1.6);
     if (label === "Work") {
-      // the laptop page is the end of the pinned transition
-      const end = Number(document.getElementById("home")?.dataset.pinEnd || 0);
-      return scrollToTarget(end || "#work", 1.2);
+      return scrollToTarget("#work", 1.4);
     }
     scrollToTarget("#contact", 1.4);
   };
