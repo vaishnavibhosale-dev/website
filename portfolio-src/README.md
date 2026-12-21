@@ -54,3 +54,11 @@ There's no backend yet: `submit()` in `components/Contact.tsx` is where the send
 - Links for Home / Work / About / Connect pages and for each project card
 - A backend for the form
 - A mobile layout (right now the desktop layout scales down)
+
+## /wow: Puppet of Tech
+
+`components/PuppetOfTech.tsx` is the page; `components/PuppetCage.tsx` is the three.js scene behind it: a model of the
+bamboo lantern skirt measured off the photograph, the cut-out photo planes, and the puppet strings tied to the visitor's
+cursor. Each chapter in `CHAPTERS` carries a key (which face of the cage turns forward, where it hangs, the ground
+colour); the page blends the keys across section edges every frame and writes them into the scene's `Rig`. Images come
+from the jury review deck in `public/wow-media`; `lib/wow-dims.json` holds their sizes.

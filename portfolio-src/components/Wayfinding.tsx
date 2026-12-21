@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { goHome } from "./Nav";
 import EyeButton from "./EyeButton";
 
-/** The four projects, in the order a visitor walks through them. One name each, everywhere. */
+/** The five projects, in the order a visitor walks through them. One name each, everywhere. */
 export const PROJECTS = [
   {
     id: "casa",
@@ -37,6 +37,14 @@ export const PROJECTS = [
     line: "Two months at a bespoke menswear house, from the cutting table to the shop floor.",
     img: "/figma/card-blanco.webp",
     pos: "50% 50%",
+  },
+  {
+    id: "wow",
+    href: "/wow",
+    title: "Puppet of Tech",
+    line: "Wearable art for World of WearableArt: a bamboo cage and a halter of white cables, on strings.",
+    img: "/wow-media/photo-front.webp",
+    pos: "50% 45%",
   },
 ] as const;
 

@@ -26,7 +26,7 @@ const CARDS: Card[] = [
     body: "When Casa Batllo is mentioned, people usually think of the facade and the step well. They often forget Casa Batllo is more than that. The doors, interiors, door handles, the scales, the glass and many more details that are often overlooked.",
     img: "/figma/card-casa.webp",
     imgStyle: { left: 0, top: "-0.02%", width: "100%", height: "105.41%" },
-    slice: 233,
+    slice: 249,
     dot: { circle: "/figma/circle-casa.svg", plus: "/figma/plus-casa.svg" },
     href: "/casa",
   },
@@ -38,7 +38,7 @@ const CARDS: Card[] = [
     body: "Inspired by Shakespeare’s original text and 11th-century Scotland, the designs visually narrate her transformation, from regal dominance to psychological decay.",
     img: "/figma/card-cosplay.webp",
     imgStyle: { left: "-0.04%", top: 0, width: "99.9%", height: "100%" },
-    slice: 246,
+    slice: 262,
     dot: { circle: "/figma/circle-cosplay.svg", plus: "/figma/plus-cosplay.svg" },
     href: "/cosplay",
   },
@@ -50,7 +50,7 @@ const CARDS: Card[] = [
     body: "The collection translates circus visual drama into sensual, wearable lingerie, balancing visibility with secrecy.",
     img: "/figma/card-showtime.webp",
     imgStyle: { left: "-85.57%", top: "-25.24%", width: "308.66%", height: "146.64%" },
-    slice: 189,
+    slice: 205,
     dot: { circle: "/figma/circle-showtime.svg", plus: "/figma/plus-showtime.svg" },
     href: "/showtime",
   },
@@ -62,9 +62,21 @@ const CARDS: Card[] = [
     body: "Experience working in bespoke house, retail store and stock management.",
     img: "/figma/card-blanco.webp",
     imgStyle: { inset: 0, width: "100%", height: "100%", objectFit: "cover" },
-    slice: 104,
+    slice: 120,
     dot: { circle: "/figma/circle-blanco.svg" },
     href: "/blanco",
+  },
+  {
+    id: "wow",
+    title: "Puppet of Tech",
+    collapsedLabel: "Puppet of Tech",
+    lead: "Wearable art for the World of WearableArt Avant-garde brief.",
+    body: "A puppet appears alive and in control, yet every movement is guided by an unseen force. A lantern cage of hand painted bamboo and a halter of white cables, hung on strings.",
+    img: "/figma/card-wow.webp",
+    imgStyle: { inset: 0, width: "100%", height: "100%", objectFit: "cover" },
+    slice: 240,
+    dot: { circle: "/figma/circle-wow.svg", plus: "/figma/plus-wow.svg" },
+    href: "/wow",
   },
   {
     id: "about",
@@ -74,14 +86,14 @@ const CARDS: Card[] = [
     body: "I'm a fashion designer with a curious mind and an eye for the unexpected. Drawn to experimentation, thoughtful details and unconventional ideas, I love creating designs that tell stories, challenge perspectives and serve a purpose.",
     img: "/figma/card-about.webp",
     imgStyle: { left: 0, top: "-12.72%", width: "100%", height: "112.79%" },
-    slice: 224,
+    slice: 240,
     dot: { circle: "/figma/circle-about.svg", plus: "/figma/plus-about.svg" },
     href: "/about",
   },
 ];
 
 /**
- * Five cards on the laptop screen: the four projects, then About me. Casa, her
+ * Six cards on the laptop screen: the five projects, then About me. Casa, her
  * lead project, is open by default; hovering (or focusing) another card opens it
  * and leaving the row returns to Casa. One tap or click opens a project. Wide screens show them side by side, tall
  * screens stack them.
