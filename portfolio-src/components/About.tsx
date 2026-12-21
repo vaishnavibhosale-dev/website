@@ -88,21 +88,46 @@ export default function About() {
       const lift = tools ? Number(gsap.getProperty(tools, "y")) || 0 : 0;
       const top = (nav?.bottom ?? 0) + (portrait ? 18 : 12);
       const bottom = (low ? low.top - lift : H) - (portrait ? 22 : 12);
-      const tall = (side: number) => Math.max(...cards.filter((_, i) => i % 2 === side).map((c) => c.offsetHeight));
-      const hA = tall(0);
-      const hB = tall(1);
-      // only if the cards could not fit, set their type a little smaller (never scaled)
-      const raw = portrait ? (bottom - top - 18) / (hA + hB) : (bottom - top) / Math.max(hA, hB);
-      const fit = Number.isFinite(raw) && raw > 0 ? Math.min(1, Math.max(0.6, raw)) : 1;
+      const side = (i: number) => cards.filter((_, k) => k % 2 === i);
+      const hA = Math.max(...side(0).map((c) => c.offsetHeight));
+      const hB = Math.max(...side(1).map((c) => c.offsetHeight));
+      const wA = Math.max(...side(0).map((c) => c.offsetWidth));
+      const wB = Math.max(...side(1).map((c) => c.offsetWidth));
+      const ok = (n: number) => Number.isFinite(n) && n > 0;
+      const GAP = 16;
+      // Only if the cards could not fit is their type set a little smaller (never scaled).
+      // Tall screens stack the pair; a tall window that is too short for that (a
+      // narrow desktop window, a tablet) sets them side by side instead, so they never overlap.
+      let row = !portrait;
+      let raw = portrait ? (bottom - top - 18) / (hA + hB) : (bottom - top) / Math.max(hA, hB);
+      if (portrait && raw < 0.9) {
+        const across = Math.min((bottom - top) / Math.max(hA, hB), (W - 3 * GAP) / (wA + wB));
+        if (ok(across) && across > raw) {
+          row = true;
+          raw = across;
+        }
+      }
+      const fit = ok(raw) ? Math.min(1, Math.max(0.5, raw)) : 1;
       el.style.setProperty("--fit", fit.toFixed(3));
-      const ay = portrait ? top + (hA * fit) / 2 : Math.max(s.ay * H, top + (hA * fit) / 2);
-      const by = portrait ? bottom - (hB * fit) / 2 : Math.min(s.by * H, bottom - (hB * fit) / 2);
+      const mid = (top + bottom) / 2;
       cards.forEach((c, i) => {
         const left = i % 2 === 0;
-        const x = (left ? s.ax : s.bx) * W;
-        const y = left ? ay : by;
-        c.style.left = Math.round(x - c.offsetWidth / 2) + "px";
-        c.style.top = Math.round(y - c.offsetHeight / 2) + "px";
+        const w = c.offsetWidth;
+        const h = c.offsetHeight;
+        let x: number;
+        let y: number;
+        if (portrait && row) {
+          x = left ? GAP + (wA * fit) / 2 : W - GAP - (wB * fit) / 2;
+          y = mid;
+        } else if (portrait) {
+          x = (left ? s.ax : s.bx) * W;
+          y = left ? top + (hA * fit) / 2 : bottom - (hB * fit) / 2;
+        } else {
+          x = (left ? s.ax : s.bx) * W;
+          y = left ? Math.max(s.ay * H, top + (hA * fit) / 2) : Math.min(s.by * H, bottom - (hB * fit) / 2);
+        }
+        c.style.left = Math.round(x - w / 2) + "px";
+        c.style.top = Math.round(y - h / 2) + "px";
       });
     };
 
