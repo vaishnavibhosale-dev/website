@@ -125,7 +125,7 @@ export default function Experience() {
       //    wrapper moves, so it never fights the drop animation on the card itself).
       tl.to(".hero-name", { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.08)
         .to(".hero-work", { autoAlpha: 0, y: 16, duration: 0.08, ease: "power1.in" }, 0.02)
-        .to(".idcard-wrap", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0);
+        .to(".idcard-pull", { y: cfg.pull, duration: 0.13, ease: "power2.in" }, 0);
 
       // 2. Push into the laptop in her hand. The room dims and drifts out of focus.
       tl.to(".hero-woman", { scale: portrait ? 2.1 : 2.5, duration: 0.4, ease: "power2.in" }, 0.06)
@@ -217,7 +217,9 @@ export default function Experience() {
         </h1>
 
         <div className="place idcard-wrap" style={place({ x: 1239, y: 110, k: 1 }, { x: 274, y: 196, k: 0.3 })}>
-          <IdCard />
+          <div className="idcard-pull">
+            <IdCard />
+          </div>
         </div>
 
         <img

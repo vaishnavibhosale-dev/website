@@ -18,7 +18,9 @@ export default function ScrollPill() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(el.current, { opacity: 0, y: 20, duration: 0.8, delay: 1.4, ease: "power2.out" });
+      // Fade only: moving the corner box would make GSAP fold its CSS scale into a
+      // transform, which then stays at the old layout's size after a resize.
+      gsap.from(el.current, { opacity: 0, duration: 0.8, delay: 1.4, ease: "power2.out" });
       // Hide it once the contact page comes up. Measured after the pinned scene
       // above (refreshPriority), so the pin's extra scroll length is counted.
       gsap.to(el.current?.firstElementChild ?? null, {

@@ -636,6 +636,12 @@ button.contact-link:focus-visible {
   width: 622px;
   height: 1105px;
 }
+/* the scroll pull moves this inner box, so GSAP never touches the wrapper's
+   per-layout scale (it would bake one layout's scale in on a resize) */
+.idcard-pull {
+  position: absolute;
+  inset: 0;
+}
 
 .hero-woman {
   transform-origin: 71% 48%;
@@ -6826,9 +6832,14 @@ html[data-restoring] body > :not(#loader-root) {
 .hero-work {
   position: absolute;
   z-index: 6;
-  left: 50%;
+  /* centred with auto margins, not a CSS translate: GSAP moves this bar on
+     scroll and would fold a translate into its own transform, which then goes
+     stale when the window changes size */
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin-inline: auto;
   bottom: calc(var(--edge, 24px) + 6px + env(safe-area-inset-bottom));
-  translate: -50% 0;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -6871,8 +6882,10 @@ html[data-restoring] body > :not(#loader-root) {
   .hero-work {
     left: var(--edge, 16px);
     right: var(--edge, 16px);
-    translate: none;
-    bottom: calc(var(--edge, 16px) + 54px * var(--ps, 1) + 12px + env(safe-area-inset-bottom));
+    width: auto;
+    margin-inline: 0;
+    /* clear the whole scroll pill (its glass is 70px tall before scaling) */
+    bottom: calc(var(--edge, 16px) + 70px * var(--ps, 1) + 12px + env(safe-area-inset-bottom));
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
