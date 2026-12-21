@@ -8058,3 +8058,66 @@ html[data-np] .chapter-menu {
     max-width: 12em;
   }
 }
+
+/* the finale controls wear the nav's pill: one row, the nav's item size and padding, scaled with it */
+.pt-final-bar {
+  scale: var(--ns, 1);
+  transform-origin: 50% 100%;
+}
+.pt-final-bar .glass {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 35px;
+}
+.pt-final-bar .glass-item {
+  width: auto;
+  height: 54px;
+  padding: 0 26px;
+  font-size: 20px;
+  line-height: 26px;
+  justify-content: center;
+}
+/* on wide screens it sits at the bottom centre while the finale is on screen, mirroring the nav at the top */
+@media (min-aspect-ratio: 11/10) and (min-width: 761px) {
+  .pt-final-bar {
+    position: fixed;
+    left: 50%;
+    top: auto;
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+    width: max-content;
+    margin: 0;
+    align-items: center;
+    translate: -50% 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease-out), translate 0.4s var(--ease-out);
+    z-index: 41;
+  }
+  .pt[data-final] .pt-final-bar {
+    opacity: 1;
+    translate: -50% 0;
+    pointer-events: auto;
+  }
+  .pt-final-bar .glass-item {
+    width: auto;
+    justify-content: center;
+  }
+  .pt-epilogue {
+    max-width: none;
+    text-align: center;
+  }
+}
+/* phones: the same pill, allowed to tighten so it fits between the screen edges */
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  .pt-final-bar .glass {
+    gap: 4px;
+    padding: 8px 8px;
+  }
+  .pt-final-bar .glass-item {
+    padding: 0 13px;
+    height: 54px;
+    font-size: 19px;
+  }
+}

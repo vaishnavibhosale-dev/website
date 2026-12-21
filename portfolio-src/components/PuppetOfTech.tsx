@@ -36,7 +36,7 @@ const CHAPTERS: { id: string; label: string; key: Key }[] = [
   { id: "pt-structure", label: "Structure", key: { field: "paper", photo: 0, build: 1, organza: 0.6, face: 6, x: -1, zoom: 1.15, y: 0 } },
   { id: "pt-joint", label: "The joints", key: { field: "ox", photo: 0, build: 1, organza: 0.5, face: 7, x: 1, zoom: 1.55, y: -0.04 } },
   { id: "pt-top", label: "The top", key: { field: "ink", photo: 0, build: 1, organza: 0.8, face: 8, x: -1, zoom: 1.05, y: 0, cables: 1, sleeve: 1 } },
-  { id: "pt-final", label: "Final garment", key: { field: "ink", photo: 1, build: 1, organza: 1, face: 8, x: 0, zoom: 1.08, y: -0.03, ty: 0.17, cables: 0, sleeve: 1 } },
+  { id: "pt-final", label: "Final garment", key: { field: "ink", photo: 1, build: 1, organza: 1, face: 8, x: 0, zoom: 1.08, y: 0.05, ty: 0.17, cables: 0, sleeve: 1 } },
 ];
 const FIELDS: Record<Field, [number, number, number]> = {
   ink: [17, 23, 39],
