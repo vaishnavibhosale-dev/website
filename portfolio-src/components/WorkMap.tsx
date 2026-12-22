@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 const STOPS = [
   { id: "cosplay", href: "/cosplay", title: "Lady Macbeth", kind: "Cosplay", place: "11th-century Scotland", line: "A noblewoman's ambition, from regal dominance to psychological decay.", img: "/figma/card-cosplay.webp", pos: "50% 25%" },
   { id: "casa", href: "/casa", title: "Casa Reimagined", kind: "High fashion collection", place: "Barcelona", line: "A high fashion collection on the details of Casa Batlló that people walk past.", img: "/figma/card-casa.webp", pos: "50% 30%" },
-  { id: "wow", href: "/wow", title: "Puppet of Tech", kind: "Wearable art", place: "World of WearableArt", line: "A bamboo cage and a halter of white cables, hung on strings.", img: "/wow-media/photo-front.webp", pos: "50% 40%" },
+  { id: "wow", href: "/wow", title: "Puppet of Tech", kind: "Wearable art", place: "World of WearableArt", line: "A bamboo cage and a halter of white cables, hung on strings.", img: "/wow-media/photo-front.webp?v=2", pos: "50% 40%" },
   { id: "showtime", href: "/showtime", title: "Showtime Secrets", kind: "Lingerie", place: "With Hunkemöller", line: "Bold spectacle on stage, intimate layers beneath.", img: "/showtime-media/mood-board.webp", pos: "50% 50%" },
   { id: "blanco", href: "/blanco", title: "Blanco internship", kind: "Internship", place: "A bespoke menswear house", line: "From the cutting table to the shop floor.", img: "/figma/card-blanco.webp", pos: "50% 50%" },
 ] as const;

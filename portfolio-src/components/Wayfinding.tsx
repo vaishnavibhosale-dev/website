@@ -27,7 +27,7 @@ export const PROJECTS = [
     href: "/wow",
     title: "Puppet of Tech",
     line: "Wearable art for World of WearableArt: a bamboo cage and a halter of white cables, on strings.",
-    img: "/wow-media/photo-front.webp",
+    img: "/wow-media/photo-front.webp?v=2",
     pos: "50% 45%",
   },
   {
