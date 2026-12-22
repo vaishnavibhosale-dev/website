@@ -7,6 +7,15 @@ import { place } from "@/lib/place";
  * ones). Each block carries data-in so the scroll scene can bring them in.
  * The full story lives on /about; the work follows below the scene.
  */
+/** The software she works in; icons are the same ones the About page uses. */
+const TOOLS = [
+  { id: "photoshop", name: "Photoshop" },
+  { id: "illustrator", name: "Illustrator" },
+  { id: "indesign", name: "InDesign" },
+  { id: "figma", name: "Figma" },
+  { id: "procreate", name: "Procreate" },
+];
+
 export default function LaptopAbout() {
   return (
     <div
@@ -27,6 +36,14 @@ export default function LaptopAbout() {
           I work on experimental womenswear, sculptural silhouettes and unconventional construction, from illustration
           and draping to pattern making and tech packs.
         </p>
+        <ul className="lab-tools" data-in aria-label="Software I use">
+          {TOOLS.map((t) => (
+            <li key={t.id}>
+              <img src={`/figma/tool-${t.id}.svg`} alt="" />
+              <span>{t.name}</span>
+            </li>
+          ))}
+        </ul>
         <div className="lab-row" data-in>
           <a className="lab-btn" href="/about">
             More about me

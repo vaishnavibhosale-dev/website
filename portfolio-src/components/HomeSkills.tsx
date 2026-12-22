@@ -1,7 +1,11 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { goHomeContact } from "./homeLinks";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ICON: Record<string, string> = {
   pen: "M4 20l4-1L19 8l-3-3L5 16z M14 7l3 3",
@@ -30,81 +34,79 @@ const RIGHT: Skill[] = [
 ];
 const ALL = [...LEFT, ...RIGHT];
 
-function List({ items, side, at, pick }: { items: Skill[]; side: "l" | "r"; at: number; pick: (n: number) => void }) {
-  const base = side === "l" ? 0 : LEFT.length;
-  return (
-    <ul className={`hs-list ${side}`}>
-      {items.map((s, k) => (
-        <li key={s.t}>
-          <button
-            type="button"
-            aria-pressed={at === base + k}
-            data-on={at === base + k ? "" : undefined}
-            onPointerEnter={(e) => e.pointerType === "mouse" && pick(base + k)}
-            onFocus={() => pick(base + k)}
-            onClick={() => pick(base + k)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path d={ICON[s.i]} />
-            </svg>
-            <b>{s.t}</b>
-            <span>{s.d}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function HomeSkills() {
-  const [at, setAt] = useState(0);
-  const touched = useRef(false);
   const root = useRef<HTMLElement>(null);
-  const pick = (n: number) => {
-    touched.current = true;
-    setAt(n);
-  };
+  const track = useRef<HTMLOListElement>(null);
+  const bar = useRef<HTMLElement>(null);
 
-  // While the section is on screen and nobody has picked a skill, step through them slowly.
+  // On wide screens the section pins and scrolling down moves the cards sideways.
+  // On phones and with reduced motion the row is a normal swipeable strip.
   useEffect(() => {
-    const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer = 0;
-    const io = new IntersectionObserver(([e]) => {
-      window.clearInterval(timer);
-      if (e.isIntersecting)
-        timer = window.setInterval(() => {
-          if (!touched.current) setAt((n) => (n + 1) % ALL.length);
-        }, 3200);
-    }, { threshold: 0.35 });
-    io.observe(el);
+    const sec = root.current, row = track.current;
+    if (!sec || !row) return;
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+      sec.dataset.pinned = "";
+      const dist = () => Math.max(0, row.scrollWidth - sec.clientWidth);
+      const tw = gsap.to(row, {
+        x: () => -dist(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: sec,
+          start: "top top",
+          end: () => "+=" + dist(),
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          onUpdate: (st) => bar.current?.style.setProperty("--p", String(st.progress)),
+        },
+      });
+      return () => {
+        tw.scrollTrigger?.kill();
+        tw.kill();
+        delete sec.dataset.pinned;
+      };
+    });
+    const onScroll = () => {
+      if (sec.dataset.pinned === undefined) {
+        const max = row.scrollWidth - row.clientWidth;
+        bar.current?.style.setProperty("--p", String(max > 0 ? row.scrollLeft / max : 0));
+      }
+    };
+    row.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      io.disconnect();
-      window.clearInterval(timer);
+      mm.revert();
+      row.removeEventListener("scroll", onScroll);
     };
   }, []);
 
-  const cur = ALL[at];
   return (
     <section id="skills" className="hs" ref={root}>
       <header className="hs-head">
         <h2 className="cal">What I bring</h2>
-        <p>The design and technical skills behind every look. Pick one to see it in my work.</p>
+        <p>The design and technical skills behind every look, each shown in my own work.</p>
       </header>
-      <div className="hs-ring">
-        <List items={LEFT} side="l" at={at} pick={pick} />
-        <figure className="hs-look" aria-live="polite">
-          <div className="hs-stage">
-            {ALL.map((s, n) => (
-              <img key={s.t} src={s.img} alt={n === at ? s.alt : ""} aria-hidden={n !== at} data-on={n === at ? "" : undefined} data-fill={s.fill ? "" : undefined} loading="lazy" />
-            ))}
-          </div>
-          <figcaption>
-            <span>{cur.t}</span>
-            <a href={cur.href}>From {cur.from}</a>
-          </figcaption>
-        </figure>
-        <List items={RIGHT} side="r" at={at} pick={pick} />
+      <ol className="hs-track" ref={track}>
+        {ALL.map((s) => (
+          <li key={s.t} className="hs-card">
+            <a href={s.href} aria-label={`${s.t}, from ${s.from}`}>
+              <figure className="hs-pic">
+                <img src={s.img} alt={s.alt} data-fill={s.fill ? "" : undefined} loading="lazy" />
+              </figure>
+              <div className="hs-body">
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <path d={ICON[s.i]} />
+                </svg>
+                <b>{s.t}</b>
+                <span>{s.d}</span>
+                <em>From {s.from}</em>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div className="hs-progress" aria-hidden>
+        <i ref={bar} />
       </div>
     </section>
   );
