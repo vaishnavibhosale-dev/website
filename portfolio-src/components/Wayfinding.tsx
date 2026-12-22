@@ -7,19 +7,19 @@ import EyeButton from "./EyeButton";
 /** The five projects, in the order a visitor walks through them. One name each, everywhere. */
 export const PROJECTS = [
   {
-    id: "casa",
-    href: "/casa",
-    title: "Casa Reimagined",
-    line: "A high fashion collection on the details of Casa Batlló that people walk past.",
-    img: "/figma/card-casa.webp",
-    pos: "50% 30%",
-  },
-  {
     id: "cosplay",
     href: "/cosplay",
     title: "Lady Macbeth",
     line: "Fashion cosplay: a noblewoman's ambition, from regal dominance to psychological decay.",
     img: "/figma/card-cosplay.webp",
+    pos: "50% 30%",
+  },
+  {
+    id: "casa",
+    href: "/casa",
+    title: "Casa Reimagined",
+    line: "A high fashion collection on the details of Casa Batlló that people walk past.",
+    img: "/figma/card-casa.webp",
     pos: "50% 30%",
   },
   {
