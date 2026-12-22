@@ -200,6 +200,7 @@ export default function PuppetOfTech() {
   const [gl, setGl] = useState<boolean | null>(null);
   const [turned, setTurned] = useState(false);
   const [cut, setCut] = useState<"" | "cutting" | "restrung">("");
+  const heroFall = useRef({ n: 0, t: 0, down: false });
   const open = useCallback((set: Shot[], i: number) => setBox({ set, i }), []);
   const turnRef = useRef(0);
 
@@ -310,6 +311,17 @@ export default function PuppetOfTech() {
       CHAPTERS.forEach((c, i) =>
         ScrollTrigger.create({ trigger: "#" + c.id, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && setChapter(i) }),
       );
+      // a puppet dropped in the hero is strung up again once the visitor scrolls on
+      ScrollTrigger.create({
+        start: () => window.innerHeight * 0.35,
+        end: "max",
+        onEnter: () => {
+          if (!heroFall.current.down) return;
+          heroFall.current.down = false;
+          const r = rig.current;
+          gsap.to(r, { cut: 0, duration: reduce ? 0 : 1.2, ease: "power3.out", overwrite: true });
+        },
+      });
       ScrollTrigger.create({
         trigger: "#pt-final",
         start: "top 40%",
@@ -380,6 +392,19 @@ export default function PuppetOfTech() {
     setTurned(half % 2 !== 0);
     gsap.to(turnRef, { current: half * Math.PI, duration: 0.9, ease: "power3.out" });
   };
+  /* three clicks in the hero cut the strings: the puppet drops, and stays down until the visitor scrolls on */
+  const onHeroClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    const f = heroFall.current;
+    if (f.down) return;
+    const now = performance.now();
+    f.n = now - f.t < 900 ? f.n + 1 : 1;
+    f.t = now;
+    if (f.n < 3) return;
+    f.n = 0;
+    f.down = true;
+    gsap.to(rig.current, { cut: 1, duration: 1.1, ease: "power2.in", overwrite: true });
+  };
   const cutStrings = () => {
     if (cut === "cutting") return;
     setCut("cutting");
@@ -410,7 +435,7 @@ export default function PuppetOfTech() {
       </nav>
 
       {/* ---------- the puppet on its strings ---------- */}
-      <section id="pt-hero" className="pt-hero" data-field="ink">
+      <section id="pt-hero" className="pt-hero" data-field="ink" onClick={onHeroClick}>
         <h1 className="pt-title" aria-label="Puppet of Tech">
           <span className="pt-rise">Puppet</span>
           <span className="pt-rise">of Tech</span>
