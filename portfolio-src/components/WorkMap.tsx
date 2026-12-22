@@ -124,7 +124,7 @@ export default function WorkMap() {
   return (
     <section id="work" ref={root} className="wm">
       <header className="wm-head">
-        <h2 className="cal">The work, mapped</h2>
+        <h2 className="cal">Projects, mapped ;)</h2>
         <p>Five stops, one thread. Follow it, or jump to a project.</p>
         <div className="glass wm-filter" role="group" aria-label="Show projects by kind">
           {KINDS.map((k) => (
