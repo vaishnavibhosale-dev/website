@@ -29,13 +29,13 @@ type Key = Partial<Rig> & { field: Field; ty?: number };
 const CHAPTERS: { id: string; label: string; key: Key }[] = [
   { id: "pt-hero", label: "Puppet of Tech", key: { field: "ink", photo: 1, build: 0, organza: 0, face: 0, x: 0, zoom: 0.98, y: -0.02, ty: -0.02 } },
   { id: "pt-brief", label: "The brief", key: { field: "navy", photo: 0, build: 1, organza: 1, face: 1, x: 1, zoom: 1.02 } },
-  { id: "pt-concept", label: "The concept", key: { field: "ink", photo: 0, build: 1, organza: 1, face: 2, x: -1, zoom: 1, cables: 0.55 } },
+  { id: "pt-concept", label: "The concept", key: { field: "ink", photo: 0, build: 1, organza: 1, face: 2, x: -1, zoom: 1, cables: 0 } },
   { id: "pt-mood", label: "Mood and palette", key: { field: "slate", photo: 0, build: 1, organza: 1, face: 3, x: 1, zoom: 1, cables: 0 } },
   { id: "pt-boards", label: "Silhouette and material", key: { field: "navy", photo: 0, build: 1, organza: 1, face: 4, x: -1, zoom: 1 } },
   { id: "pt-sketch", label: "Sketches", key: { field: "paper", photo: 0, build: 1, organza: 0.7, face: 5, x: 1, zoom: 0.45, y: 0.33, ty: 0.3 } },
   { id: "pt-structure", label: "Structure", key: { field: "paper", photo: 0, build: 1, organza: 0.6, face: 6, x: -1, zoom: 1.15, y: 0 } },
   { id: "pt-joint", label: "The joints", key: { field: "ox", photo: 0, build: 1, organza: 0.5, face: 7, x: 1, zoom: 1.55, y: -0.04 } },
-  { id: "pt-top", label: "The top", key: { field: "ink", photo: 0, build: 1, organza: 0.8, face: 8, x: -1, zoom: 1.05, y: 0, cables: 1, sleeve: 1 } },
+  { id: "pt-top", label: "The top", key: { field: "ink", photo: 0, build: 1, organza: 0.8, face: 8, x: -1, zoom: 1.05, y: 0, cables: 0, sleeve: 1 } },
   { id: "pt-shoot", label: "Photoshoot", key: { field: "stage", photo: 0, build: 1, organza: 1, face: 8, x: 0, zoom: 1, y: 1.25, ty: 1.25, cables: 0, sleeve: 1 } },
   { id: "pt-final", label: "Final garment", key: { field: "ink", photo: 1, build: 1, organza: 1, face: 8, x: 0, zoom: 1.08, y: 0.05, ty: 0.17, cables: 0, sleeve: 1 } },
 ];

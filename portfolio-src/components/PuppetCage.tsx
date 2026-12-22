@@ -424,8 +424,11 @@ export default function PuppetCage({ rig, onReady }: { rig: React.MutableRefObje
         const front = cur.photo * (1 - fade);
         if (front > 0.001) v1.z = THREE.MathUtils.lerp(v1.z, Math.max(v1.z, puppet.position.z + 0.35), front);
         if (keep < 1) v1.lerp(v2, 1 - keep);
+        // the bare cage needs only its four strings: the head and shoulder strings draw up out of frame
+        const spare = i < 3 ? THREE.MathUtils.smoothstep(1 - cur.photo, 0.35, 0.9) : 0;
+        if (spare > 0) v1.lerp(v2, spare);
         writeString(sBuf, i, v1, v2, swing * 0.4, 1);
-        m4.compose(v1, q.identity(), tmp.setScalar(keep > 0.5 ? 1 : 0));
+        m4.compose(v1, q.identity(), tmp.setScalar(keep > 0.5 && spare < 0.5 ? 1 : 0));
         knots.setMatrixAt(i, m4);
       });
       knots.instanceMatrix.needsUpdate = true;
