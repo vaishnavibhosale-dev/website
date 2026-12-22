@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T17:21:12+00:00",
+  "title": "Design System: Vaishnavi Bhosale, Fashion Designer",
+  "extensions": {
+    "colorMeta": {
+      "ground-black": {
+        "role": "neutral",
+        "displayName": "Ground Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Bone Cream",
+        "canonical": "#fbf5e5",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464237",
+          "#666154",
+          "#878275",
+          "#a9a599",
+          "#cdc9be",
+          "#f2eee5"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "cream-glass-text": {
+        "role": "neutral",
+        "displayName": "Bone Cream (glass label)",
+        "canonical": "#fbf5e5f0",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464237",
+          "#666154",
+          "#878275",
+          "#a9a599",
+          "#cdc9be",
+          "#f2eee5"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "cream-solid": {
+        "role": "neutral",
+        "displayName": "Cream Solid",
+        "canonical": "#f9f3e5",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251e",
+          "#464239",
+          "#666156",
+          "#878276",
+          "#a9a59a",
+          "#cdc9bf",
+          "#f1eee6"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "cream-gradient-end": {
+        "role": "neutral",
+        "displayName": "Parchment Shade",
+        "canonical": "#ccc0a5",
+        "tonalRamp": [
+          "#0f0a02",
+          "#2b2416",
+          "#49412e",
+          "#6a6049",
+          "#8c816a",
+          "#aea48f",
+          "#d1c8b6",
+          "#f5eede"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "cream-muted": {
+        "role": "neutral",
+        "displayName": "Muted Cream",
+        "canonical": "#fbf5e5b3",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464237",
+          "#666154",
+          "#878275",
+          "#a9a599",
+          "#cdc9be",
+          "#f2eee5"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "glass-fill": {
+        "role": "neutral",
+        "displayName": "Smoked Glass",
+        "canonical": "#39332c8a",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282420",
+          "#46413b",
+          "#666059",
+          "#88817a",
+          "#aaa49d",
+          "#cdc8c2",
+          "#f2eee9"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "glass-border": {
+        "role": "neutral",
+        "displayName": "Glass Rim",
+        "canonical": "#fffcf436",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#85827b",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ],
+        "scope": "site frame (:root)"
+      },
+      "casa-umber": {
+        "role": "secondary",
+        "displayName": "Bustier Umber",
+        "canonical": "#47220f",
+        "tonalRamp": [
+          "#170601",
+          "#371e12",
+          "#59392a",
+          "#7e5744",
+          "#a17864",
+          "#c19c8a",
+          "#e3c1b2",
+          "#feeae0"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-amber": {
+        "role": "secondary",
+        "displayName": "Studio Amber",
+        "canonical": "#7a4a22",
+        "tonalRamp": [
+          "#160700",
+          "#3a1d03",
+          "#5d3819",
+          "#835531",
+          "#a77651",
+          "#c79b7a",
+          "#e7c0a4",
+          "#feeadc"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-stone": {
+        "role": "secondary",
+        "displayName": "Limestone Board",
+        "canonical": "#e6dccb",
+        "tonalRamp": [
+          "#0e0b05",
+          "#29241b",
+          "#484136",
+          "#686052",
+          "#8a8173",
+          "#aca497",
+          "#cfc8bd",
+          "#f3eee4"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-cobalt-light": {
+        "role": "secondary",
+        "displayName": "Material Cobalt (top)",
+        "canonical": "#2c5590",
+        "tonalRamp": [
+          "#000a21",
+          "#0b2448",
+          "#224270",
+          "#3b629a",
+          "#5b83be",
+          "#83a7dc",
+          "#abcbfa",
+          "#e5efff"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-cobalt": {
+        "role": "secondary",
+        "displayName": "Material Cobalt",
+        "canonical": "#1d355f",
+        "tonalRamp": [
+          "#020a1e",
+          "#152540",
+          "#2e4265",
+          "#48618c",
+          "#6983b0",
+          "#8ea6cf",
+          "#b5caee",
+          "#e6effe"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-sand": {
+        "role": "secondary",
+        "displayName": "Line-up Sand",
+        "canonical": "#efe5d4",
+        "tonalRamp": [
+          "#0e0b05",
+          "#29241c",
+          "#484136",
+          "#686052",
+          "#8a8173",
+          "#aca497",
+          "#cfc8bd",
+          "#f3eee4"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-sage": {
+        "role": "secondary",
+        "displayName": "Sage Panel",
+        "canonical": "#7f8d78",
+        "tonalRamp": [
+          "#080d05",
+          "#20281c",
+          "#3c4636",
+          "#596653",
+          "#7a8774",
+          "#9ea998",
+          "#c3cdbd",
+          "#e9f2e5"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-studio": {
+        "role": "secondary",
+        "displayName": "Studio Brown",
+        "canonical": "#5a381c",
+        "tonalRamp": [
+          "#160700",
+          "#351f0e",
+          "#573b25",
+          "#7b593e",
+          "#9e7a5f",
+          "#be9e85",
+          "#e0c3ae",
+          "#feeadc"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-hem": {
+        "role": "secondary",
+        "displayName": "Cobalt Hem",
+        "canonical": "#182b52",
+        "tonalRamp": [
+          "#030a1d",
+          "#17243e",
+          "#314263",
+          "#4c618a",
+          "#6c82ad",
+          "#91a5cc",
+          "#b8caec",
+          "#e7effe"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-ink": {
+        "role": "neutral",
+        "displayName": "Workroom Ink",
+        "canonical": "#2a1a10",
+        "tonalRamp": [
+          "#110905",
+          "#2e221b",
+          "#4d3e36",
+          "#6f5d52",
+          "#917e72",
+          "#b3a197",
+          "#d5c6bd",
+          "#f9ece4"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-ink-soft": {
+        "role": "neutral",
+        "displayName": "Workroom Ink (secondary)",
+        "canonical": "#2a1a10b8",
+        "tonalRamp": [
+          "#110905",
+          "#2e221b",
+          "#4d3e36",
+          "#6f5d52",
+          "#917e72",
+          "#b3a197",
+          "#d5c6bd",
+          "#f9ece4"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-cream-soft": {
+        "role": "neutral",
+        "displayName": "Soft Cream",
+        "canonical": "#fbf5e5c7",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464237",
+          "#666154",
+          "#878275",
+          "#a9a599",
+          "#cdc9be",
+          "#f2eee5"
+        ],
+        "scope": "/casa (.cr)"
+      },
+      "casa-terracotta": {
+        "role": "tertiary",
+        "displayName": "Terracotta",
+        "canonical": "#c27a4e",
+        "tonalRamp": [
+          "#180600",
+          "#3e1901",
+          "#66320d",
+          "#8e4e25",
+          "#b27047",
+          "#d29572",
+          "#f1bc9d",
+          "#feeadf"
+        ],
+        "scope": "/casa (.cr)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Site-wide Cal Sans class (.cal) for every heading in the frame."
+      },
+      "casa-hero": {
+        "displayName": "Casa Hero",
+        "purpose": "Casa title over the film, lower left."
+      },
+      "casa-headline": {
+        "displayName": "Casa Headline",
+        "purpose": "One chapter heading per Casa field."
+      },
+      "casa-closing": {
+        "displayName": "Casa Closing",
+        "purpose": "The single centred line in the hem field."
+      },
+      "casa-title": {
+        "displayName": "Casa Title",
+        "purpose": "Garment tier names in the tier explorer; 22px on tall screens."
+      },
+      "casa-statement": {
+        "displayName": "Casa Statement",
+        "purpose": "The concept note's quoted idea."
+      },
+      "casa-lede": {
+        "displayName": "Casa Lede",
+        "purpose": "The hero's one line under the title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All chapter copy, in the field's secondary text colour."
+      },
+      "casa-label": {
+        "displayName": "Casa Label",
+        "purpose": "Tags, marker labels, swatch names."
+      },
+      "glass-label": {
+        "displayName": "Glass Label",
+        "purpose": "Nav items and glass pills only."
+      },
+      "index-label": {
+        "displayName": "Index Label",
+        "purpose": "Chapter index names, revealed on hover."
+      },
+      "footer": {
+        "displayName": "Footer",
+        "purpose": "Copyright line."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-lift",
+        "value": "drop-shadow(0 8px 11px #0000008c); inset 0 1px 2px #fffcf42e",
+        "purpose": "The glass bar (filter drop-shadow plus inset rim light)."
+      },
+      {
+        "name": "glass-item-hover",
+        "value": "0 5px 4.5px #00000094, inset 0 -2px 3px #00000033, inset 0 1px 2px #fffcf46b",
+        "purpose": "Glass item on hover/focus, with translateY(-2px) scale(1.08)."
+      },
+      {
+        "name": "board-lift",
+        "value": "0 24px 60px #0000004d",
+        "purpose": "Wide Casa boards resting on a field (#0000002e on sage)."
+      },
+      {
+        "name": "plate-hover",
+        "value": "0 18px 40px #00000040",
+        "purpose": "Clickable Casa plate or shot on hover, with translateY(-4px)."
+      },
+      {
+        "name": "marker",
+        "value": "0 2px 10px #0000008c",
+        "purpose": "Tier marker ring on the garment photograph."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Plate lift (0.5s) and tier marker glide (0.6s)."
+      },
+      {
+        "name": "ease-pop",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Glass item hover pop (0.45s)."
+      },
+      {
+        "name": "casa-rise",
+        "value": "GSAP from opacity 0, y 28, 1s power3.out, stagger 0.1",
+        "purpose": "Hero title, lede and chapter links entering; skipped under reduced motion."
+      },
+      {
+        "name": "pill-exit",
+        "value": "opacity 0, translateY(16px), 0.45s ease",
+        "purpose": "Scroll pill leaving at the end of a page."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis",
+        "purpose": "Site-wide smooth scrolling (SmoothScroll)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tall",
+        "value": "(max-aspect-ratio: 11/10)",
+        "purpose": "Tall 450 x 920 canvas and portrait layouts."
+      },
+      {
+        "name": "narrow",
+        "value": "(max-width: 900px)",
+        "purpose": "Casa columns and the chapter index collapse."
+      },
+      {
+        "name": "hover",
+        "value": "(hover: hover)",
+        "purpose": "Hover lifts only where a pointer can hover."
+      }
+    ],
+    "pageWorlds": [
+      {
+        "route": "/casa",
+        "scope": ".cr",
+        "summary": "The page is the garment: tier-colour fields joined by scalloped edges; Cal Sans and DM Sans."
+      },
+      {
+        "route": "/cosplay",
+        "scope": ".cos",
+        "summary": "Lady Macbeth prompt book: black with oxblood and cream paper, Cormorant for the Shakespearean voice."
+      },
+      {
+        "route": "/showtime",
+        "scope": ".sh",
+        "summary": "Cabaret playbill: velvet wine, programme paper, Limelight titles, Cormorant text."
+      },
+      {
+        "route": "/blanco",
+        "scope": ".bl",
+        "summary": "Internship: black with koi indigo and shirt-cream paper, Cal Sans headings."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Glass Navigation Bar",
+      "kind": "nav",
+      "refersTo": "glass-bar",
+      "description": "The site's one piece of chrome: fixed, centred glass pill with Home, Work, About, Contact.",
+      "html": "<div class=\"ds-stage\"><nav class=\"ds-glass\" aria-label=\"Main\"><button class=\"ds-glass-item\">Home</button><button class=\"ds-glass-item\">Work</button><button class=\"ds-glass-item\">About</button><button class=\"ds-glass-item\">Contact</button></nav></div>",
+      "css": ".ds-stage{background:#000;padding:24px;font-family:var(--font-dm),'DM Sans',system-ui,sans-serif}.ds-glass{position:relative;display:inline-flex;gap:4px;padding:8px;border-radius:35px;border:1px solid var(--glass-border,#fffcf436);background:var(--glass-bg,#39332c8a);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);filter:drop-shadow(0 8px 11px #0000008c);box-shadow:inset 0 1px 2px #fffcf42e}.ds-glass-item{display:flex;align-items:center;justify-content:center;height:54px;width:112px;border-radius:27px;border:1px solid #fffcf40d;background:#fffcf40a;font-family:var(--font-inter),Inter,sans-serif;font-weight:500;font-size:20px;line-height:26px;color:var(--cream,#fbf5e5f0);white-space:nowrap;cursor:pointer;transition:transform .45s cubic-bezier(0.34,1.56,0.64,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease}.ds-glass-item:hover,.ds-glass-item:focus-visible{background:#fffcf433;border-color:#fffcf43b;color:#fbf5e5;text-shadow:0 1px 2px #00000073;box-shadow:0 5px 4.5px #00000094,inset 0 -2px 3px #00000033,inset 0 1px 2px #fffcf46b;transform:translateY(-2px) scale(1.08);outline:none}.ds-glass-item:active{background:#fffcf433;transform:scale(.96)}.ds-glass-item:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.ds-glass-item.ds-wide{width:306px}"
+    },
+    {
+      "name": "Glass Item",
+      "kind": "button",
+      "refersTo": "glass-item",
+      "description": "One glass nav item with hover pop, press and disabled states.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-glass\"><button class=\"ds-glass-item\">Work</button><button class=\"ds-glass-item\" disabled>About</button></div></div>",
+      "css": ".ds-stage{background:#000;padding:24px;font-family:var(--font-dm),'DM Sans',system-ui,sans-serif}.ds-glass{position:relative;display:inline-flex;gap:4px;padding:8px;border-radius:35px;border:1px solid var(--glass-border,#fffcf436);background:var(--glass-bg,#39332c8a);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);filter:drop-shadow(0 8px 11px #0000008c);box-shadow:inset 0 1px 2px #fffcf42e}.ds-glass-item{display:flex;align-items:center;justify-content:center;height:54px;width:112px;border-radius:27px;border:1px solid #fffcf40d;background:#fffcf40a;font-family:var(--font-inter),Inter,sans-serif;font-weight:500;font-size:20px;line-height:26px;color:var(--cream,#fbf5e5f0);white-space:nowrap;cursor:pointer;transition:transform .45s cubic-bezier(0.34,1.56,0.64,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease}.ds-glass-item:hover,.ds-glass-item:focus-visible{background:#fffcf433;border-color:#fffcf43b;color:#fbf5e5;text-shadow:0 1px 2px #00000073;box-shadow:0 5px 4.5px #00000094,inset 0 -2px 3px #00000033,inset 0 1px 2px #fffcf46b;transform:translateY(-2px) scale(1.08);outline:none}.ds-glass-item:active{background:#fffcf433;transform:scale(.96)}.ds-glass-item:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.ds-glass-item.ds-wide{width:306px}"
+    },
+    {
+      "name": "Glass Pill",
+      "kind": "button",
+      "refersTo": "glass-item-wide",
+      "description": "Single wide glass item: Scroll for more ;) bottom-left, Back to all work at the end of each project page.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-glass\"><button class=\"ds-glass-item ds-wide\">Scroll for more ;)</button></div></div>",
+      "css": ".ds-stage{background:#000;padding:24px;font-family:var(--font-dm),'DM Sans',system-ui,sans-serif}.ds-glass{position:relative;display:inline-flex;gap:4px;padding:8px;border-radius:35px;border:1px solid var(--glass-border,#fffcf436);background:var(--glass-bg,#39332c8a);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);filter:drop-shadow(0 8px 11px #0000008c);box-shadow:inset 0 1px 2px #fffcf42e}.ds-glass-item{display:flex;align-items:center;justify-content:center;height:54px;width:112px;border-radius:27px;border:1px solid #fffcf40d;background:#fffcf40a;font-family:var(--font-inter),Inter,sans-serif;font-weight:500;font-size:20px;line-height:26px;color:var(--cream,#fbf5e5f0);white-space:nowrap;cursor:pointer;transition:transform .45s cubic-bezier(0.34,1.56,0.64,1),background-color .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease}.ds-glass-item:hover,.ds-glass-item:focus-visible{background:#fffcf433;border-color:#fffcf43b;color:#fbf5e5;text-shadow:0 1px 2px #00000073;box-shadow:0 5px 4.5px #00000094,inset 0 -2px 3px #00000033,inset 0 1px 2px #fffcf46b;transform:translateY(-2px) scale(1.08);outline:none}.ds-glass-item:active{background:#fffcf433;transform:scale(.96)}.ds-glass-item:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.ds-glass-item.ds-wide{width:306px}"
+    },
+    {
+      "name": "Chapter Index",
+      "kind": "nav",
+      "refersTo": "index-label",
+      "description": "Fixed right-edge dot index shared by project pages; difference blend reads on any field.",
+      "html": "<div class=\"ds-stage\" style=\"background:#47220f\"><nav class=\"ds-index\"><button aria-current=\"true\"><span class=\"ds-dot\"></span><span class=\"ds-lbl\">Concept note</span></button><button><span class=\"ds-dot\"></span><span class=\"ds-lbl\">Mood &amp; silhouette</span></button><button><span class=\"ds-dot\"></span><span class=\"ds-lbl\">Materials</span></button></nav></div>",
+      "css": ".ds-stage{background:#000;padding:24px;font-family:var(--font-dm),'DM Sans',system-ui,sans-serif}.ds-index{display:inline-flex;flex-direction:column;gap:2px;mix-blend-mode:difference}.ds-index button{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;padding:6px;color:#fff;background:none;border:0;cursor:pointer;font:inherit}.ds-dot{width:7px;height:7px;border-radius:50%;border:1px solid #fff;transition:background .3s,transform .3s}.ds-index button[aria-current] .ds-dot{background:#fff;transform:scale(1.35)}.ds-lbl{font-family:var(--font-inter),Inter,sans-serif;font-size:12px;letter-spacing:.06em;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap}.ds-index button:hover .ds-lbl,.ds-index button:focus-visible .ds-lbl{opacity:1;transform:none}"
+    },
+    {
+      "name": "Casa Scalloped Field Edge",
+      "kind": "custom",
+      "refersTo": "casa-umber",
+      "description": "The /casa signature: one tier-colour field hanging into the next on a row of scallops.",
+      "html": "<div><section class=\"ds-field ds-umber\"><h2 class=\"ds-h\">Concept note</h2></section><div class=\"ds-scallop\"></div><section class=\"ds-field ds-stone\"><h2 class=\"ds-h\">Silhouette</h2><p class=\"ds-p\">Soft structure, modern femininity, layered and sculptural.</p></section></div>",
+      "css": ".ds-field{position:relative;padding:56px 32px 40px;font-family:var(--font-dm),'DM Sans',sans-serif}.ds-umber{background:#47220f;color:#fbf5e5}.ds-stone{background:#e6dccb;color:#2a1a10}.ds-scallop{position:relative;z-index:2;height:24px;margin-bottom:-24px;background:#47220f;-webkit-mask:radial-gradient(24px at 50% 0,#000 97%,transparent) 0 0/48px 100% repeat-x;mask:radial-gradient(24px at 50% 0,#000 97%,transparent) 0 0/48px 100% repeat-x}.ds-h{font-family:var(--font-cal),'Cal Sans',sans-serif;font-weight:400;font-size:40px;line-height:1;margin:0}.ds-p{margin:12px 0 0;font-size:17px;line-height:1.6;max-width:36em;color:#2a1a10b8}"
+    },
+    {
+      "name": "Casa Plate",
+      "kind": "card",
+      "refersTo": "casa-plate",
+      "description": "A board or photograph as a button opening the lightbox; lifts on hover.",
+      "html": "<div class=\"ds-field ds-stone\" style=\"background:#e6dccb\"><button class=\"ds-plate\"><span class=\"ds-img\"></span></button></div>",
+      "css": ".ds-field{padding:32px}.ds-plate{display:block;width:260px;padding:0;border:0;overflow:hidden;border-radius:12px;cursor:pointer;transition:transform .5s cubic-bezier(0.22,1,0.36,1),box-shadow .5s cubic-bezier(0.22,1,0.36,1)}.ds-img{display:block;aspect-ratio:3/2;background:linear-gradient(135deg,#5a381c,#c6980d 45%,#41748d)}.ds-plate:hover,.ds-plate:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px #00000040}.ds-plate:focus-visible{outline:2px solid #2a1a10;outline-offset:4px}"
+    },
+    {
+      "name": "Casa Silhouette Tag",
+      "kind": "chip",
+      "refersTo": "casa-tag",
+      "description": "Cobalt pill naming a silhouette quality.",
+      "html": "<ul class=\"ds-tags\"><li>Soft structure</li><li>Modern femininity</li><li>Layered</li><li>Sculptural</li></ul>",
+      "css": ".ds-tags{list-style:none;margin:0;padding:24px;background:#e6dccb;display:flex;flex-wrap:wrap;gap:8px}.ds-tags li{padding:8px 16px;border-radius:20px;background:#1d355f;color:#fbf5e5;font-family:var(--font-dm),'DM Sans',sans-serif;font-size:16px}"
+    },
+    {
+      "name": "Casa Tier Marker",
+      "kind": "custom",
+      "refersTo": "casa-marker-label",
+      "description": "Cream ring with an ink label that glides to the garment tier being read.",
+      "html": "<div class=\"ds-photo\"><span class=\"ds-mark\"><b>Paneled skirt</b></span></div>",
+      "css": ".ds-photo{position:relative;width:200px;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(180deg,#47220f,#7f8d78 55%,#182b52)}.ds-mark{position:absolute;left:45%;top:66%;width:28px;height:28px;translate:-50% -50%;border-radius:50%;border:2px solid #fbf5e5;box-shadow:0 2px 10px #0000008c;transition:left .6s cubic-bezier(0.22,1,0.36,1),top .6s cubic-bezier(0.22,1,0.36,1)}.ds-mark b{position:absolute;left:calc(100% + 12px);top:50%;translate:0 -50%;white-space:nowrap;font-family:var(--font-dm),'DM Sans',sans-serif;font-weight:500;font-size:15px;padding:4px 12px;border-radius:14px;background:#2e1b10d9;color:#fbf5e5}"
+    },
+    {
+      "name": "Site Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Black copyright strip at the end of About and project pages.",
+      "html": "<footer class=\"ds-foot\"><p>&copy; 2026 Vaishnavi Bhosale. All rights reserved.</p></footer>",
+      "css": ".ds-foot{display:flex;align-items:center;justify-content:center;height:64px;background:#000;border-top:1px solid #fbf5e51a}.ds-foot p{margin:0;font-family:var(--font-dm),'DM Sans',sans-serif;font-size:13px;letter-spacing:.04em;color:#fbf5e5b3}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One Frame, Many Garments",
+    "overview": "**Creative North Star: \"One Frame, Many Garments\"**\n\nThe site is a black room with a glass rail. The frame (black ground, cream type, Cal Sans display, liquid-glass nav and pills) is identical on every page and stays quiet so the work can lead. Inside that frame each project page builds its own world from its own garment: Lady Macbeth's oxblood prompt book (`/cosplay`), Showtime Secrets' wine-and-programme-paper playbill (`/showtime`), Blanco's koi indigo on shirt-cream paper (`/blanco`), and Casa Reimagined, where the page is the garment (`/casa`). Page worlds are scoped under their own root class (`.cos`, `.sh`, `.bl`, `.cr`) and never leak tokens into the frame or into each other.\n\nCasa Reimagined is the most fully realised page world and is recorded here in depth. Scrolling walks House of Masks and Bones from its scalloped umber bustier to its cobalt hem: every chapter is a full-width field in the colour of one tier, and each field hangs into the next on a row of scallops. It rejects the category default of a black gallery with white captions; only the glass chrome stays black-and-cream.",
+    "keyCharacteristics": [
+      "Black ground and cream type for the shared frame; glass only for chrome.",
+      "Cal Sans for every heading, DM Sans for reading text, Inter only inside the glass.",
+      "Each project page is a scoped world drawn from its subject, never a shared template.",
+      "On /casa: one colour field per garment tier, joined by scalloped edges.",
+      "Soft, lifted plates; no hard edges, no offset shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Field Pairs Rule",
+        "body": "Dark fields (umber, cobalt, studio, hem) carry cream text; light fields (stone, sand, sage) carry Workroom Ink. A field never mixes the two for running text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tier Order Rule",
+        "body": "On /casa the fields run in the garment's own order, umber at the top to cobalt hem at the bottom; a new chapter takes the colour of the tier it describes, never an arbitrary accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scoped World Rule",
+        "body": "Project palettes live on the page's root class (`--cr-*`, `--cos`'s `--ox`, `.sh`'s `--wine`, `.bl`'s `--koi`); only the frame tokens on `:root` are shared.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Faces Rule",
+        "body": "Cal Sans speaks, DM Sans explains, Inter lives only inside glass. Headings are never set in DM Sans, and Inter never appears outside chrome.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glass Is Chrome Rule",
+        "body": "Backdrop blur and glass fills belong to navigation, pills and the film control. Content plates are never glass.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Scallop Rule",
+        "body": "On /casa the scalloped edge is the one signature: a row of half-circles of radius clamp(18px, 2.2vw, 32px), drawn by a radial-gradient mask in the colour of the field above, hanging into the field below. Consecutive edges alternate phase (`.flip`). It appears only between Casa fields and at the foot of the hero, and nowhere else on the site.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep the frame identical on every page: black ground, glass nav, \"Scroll for more ;)\" bottom-left, \"Back to all work\" at the end, the same footer.",
+      "**Do** build each project page's palette and texture from its own garment and boards, scoped under the page's root class.",
+      "**Do** set headings in Cal Sans 400 and reading text in DM Sans; keep Inter inside glass.",
+      "**Do** on /casa give each chapter the colour of the next garment tier and join fields with the scalloped edge (radius clamp(18px, 2.2vw, 32px)).",
+      "**Do** pair cream text with dark fields and Workroom Ink (#2a1a10) with light fields.",
+      "**Do** honour `prefers-reduced-motion`: pause the film, skip entrance and map animations, drop plate and marker transitions."
+    ],
+    "donts": [
+      "**Don't** use glass, blur or the black ground for content plates; glass is chrome only.",
+      "**Don't** turn a page into a black gallery with white captions; that is the category default each page world refuses.",
+      "**Don't** reuse one page world's tokens or signature on another page (no scallops outside /casa, no playbill type outside /showtime).",
+      "**Don't** use hard offset shadows, sharp corners, or eyebrow labels above headings.",
+      "**Don't** put reduced-alpha text on the sage field; on #7f8d78 only full Workroom Ink reaches body contrast."
+    ]
+  }
+}

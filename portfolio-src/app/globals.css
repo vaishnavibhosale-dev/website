@@ -8472,9 +8472,14 @@ html[data-np] .chapter-menu {
    Home: skills, then "Have a project in mind?" (components/HomeSkills.tsx)
    ===================================================================== */
 .hs {
+  position: relative;
   background: #000;
   color: #fbf5e5;
   padding: clamp(80px, 10vw, 140px) clamp(16px, 4vw, 48px);
+  /* faint pattern-paper grid, like the board above */
+  background-image: linear-gradient(#fbf5e50a 1px, transparent 1px), linear-gradient(90deg, #fbf5e50a 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
 }
 .hs-head {
   text-align: center;
@@ -8488,16 +8493,18 @@ html[data-np] .chapter-menu {
   margin: 0;
 }
 .hs-head p {
-  margin: 0;
-  font: 400 18px var(--font-dm), sans-serif;
+  margin: 0 auto;
+  max-width: 44ch;
+  font: 400 18px/1.45 var(--font-dm), sans-serif;
   color: #fbf5e5b3;
+  text-wrap: balance;
 }
 .hs-ring {
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 22vw, 300px) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 36vw, 520px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px);
   align-items: center;
 }
 .hs-list {
@@ -8505,46 +8512,141 @@ html[data-np] .chapter-menu {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 36px;
+  gap: 8px;
 }
-.hs-list li {
+.hs-list button {
+  position: relative;
+  width: 100%;
   display: grid;
   gap: 4px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #fbf5e599;
+  text-align: inherit;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
-.hs-list.l li {
+.hs-list.l button {
   text-align: right;
   justify-items: end;
 }
+.hs-list.r button {
+  text-align: left;
+  justify-items: start;
+}
+/* a callout line from the chosen skill to the page it points at */
+.hs-list button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(12px, 2.4vw, 40px);
+  border-top: 1.5px dashed #fbf5e5;
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 0.25s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.hs-list.l button::after {
+  left: 100%;
+  transform-origin: left;
+}
+.hs-list.r button::after {
+  right: 100%;
+  transform-origin: right;
+}
+.hs-list button[data-on] {
+  background: #fbf5e512;
+  color: #fbf5e5;
+}
+.hs-list button[data-on]::after {
+  opacity: 0.7;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hs-list button:hover {
+    color: #fbf5e5;
+  }
+}
+.hs-list button:focus-visible {
+  outline: 2px solid #fbf5e5;
+  outline-offset: 2px;
+}
 .hs-list svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   fill: none;
-  stroke: #fbf5e5;
+  stroke: currentColor;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .hs-list b {
   font: 500 18px var(--font-dm), sans-serif;
+  color: #fbf5e5;
 }
 .hs-list span {
   font: 400 15px var(--font-dm), sans-serif;
-  color: #fbf5e5a6;
 }
-/* the look sits on a cream sheet, like a page from the line-up */
+/* the proof: a cream sheet that turns to the page showing the chosen skill */
 .hs-look {
   margin: 0;
-  aspect-ratio: 9 / 19;
   border-radius: 24px;
   overflow: hidden;
   background: #f3ecdd;
+  color: #141414;
+  display: grid;
 }
-.hs-look img {
+.hs-stage {
+  position: relative;
+  aspect-ratio: 1;
+}
+.hs-stage img {
+  position: absolute;
+  inset: 20px;
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.97);
+  filter: blur(4px);
+  transition: opacity 0.45s var(--ease-out), transform 0.6s var(--ease-out), filter 0.45s var(--ease-out);
+}
+/* photos and boards fill the sheet; drawings and flats sit on it whole */
+.hs-stage img[data-fill] {
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 24px 0;
+  object-fit: cover;
+}
+.hs-stage img[data-on] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.hs-look figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid #1414141a;
+  font: 500 15px var(--font-dm), sans-serif;
+}
+.hs-look figcaption a {
+  color: #141414;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-stage img {
+    transform: none;
+    filter: none;
+    transition: opacity 0.2s ease;
+  }
 }
 .hc {
   background: #f3ecdd;
@@ -8592,18 +8694,34 @@ html[data-np] .chapter-menu {
   outline: 2px solid #141414;
   outline-offset: 3px;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .hs-ring {
     grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
   }
+  /* on phones the sheet stays pinned while the skills scroll under it */
   .hs-look {
     order: -1;
-    width: min(240px, 70vw);
-    justify-self: center;
+    position: sticky;
+    top: 80px;
+    z-index: 1;
+    box-shadow: 0 12px 32px #0009;
   }
-  .hs-list.l li {
+  .hs-stage {
+    aspect-ratio: 4 / 3;
+  }
+  .hs-list {
+    gap: 4px;
+  }
+  .hs-list.l button {
     text-align: left;
     justify-items: start;
+  }
+  .hs-list button::after {
+    display: none;
+  }
+  .hs-list svg {
+    display: none;
   }
 }
 
