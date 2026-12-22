@@ -24,7 +24,7 @@ const wh = (k: string) => {
 /* ---------- the chapters, and what the puppet does in each ----------
    face: which of the cage's eight faces turns to the visitor. x: where the puppet hangs
    (-1 left, 1 right); the text takes the other side. field: the ground. */
-type Field = "ink" | "navy" | "slate" | "paper" | "ox";
+type Field = "ink" | "navy" | "slate" | "paper" | "ox" | "stage";
 type Key = Partial<Rig> & { field: Field; ty?: number };
 const CHAPTERS: { id: string; label: string; key: Key }[] = [
   { id: "pt-hero", label: "Puppet of Tech", key: { field: "ink", photo: 1, build: 0, organza: 0, face: 0, x: 0, zoom: 0.98, y: -0.02, ty: -0.02 } },
@@ -36,6 +36,7 @@ const CHAPTERS: { id: string; label: string; key: Key }[] = [
   { id: "pt-structure", label: "Structure", key: { field: "paper", photo: 0, build: 1, organza: 0.6, face: 6, x: -1, zoom: 1.15, y: 0 } },
   { id: "pt-joint", label: "The joints", key: { field: "ox", photo: 0, build: 1, organza: 0.5, face: 7, x: 1, zoom: 1.55, y: -0.04 } },
   { id: "pt-top", label: "The top", key: { field: "ink", photo: 0, build: 1, organza: 0.8, face: 8, x: -1, zoom: 1.05, y: 0, cables: 1, sleeve: 1 } },
+  { id: "pt-shoot", label: "Photoshoot", key: { field: "stage", photo: 0, build: 1, organza: 1, face: 8, x: 0, zoom: 1, y: 1.25, ty: 1.25, cables: 0, sleeve: 1 } },
   { id: "pt-final", label: "Final garment", key: { field: "ink", photo: 1, build: 1, organza: 1, face: 8, x: 0, zoom: 1.08, y: 0.05, ty: 0.17, cables: 0, sleeve: 1 } },
 ];
 const FIELDS: Record<Field, [number, number, number]> = {
@@ -44,6 +45,7 @@ const FIELDS: Record<Field, [number, number, number]> = {
   slate: [72, 82, 103],
   paper: [236, 237, 232],
   ox: [139, 0, 39],
+  stage: [36, 40, 48],
 };
 const NUM = ["photo", "build", "organza", "cables", "sleeve", "face", "x", "y", "zoom", "ty"] as const;
 /** ty: on phones and portrait tablets the puppet hangs higher, in the space above the text */
@@ -102,6 +104,13 @@ const PANTS: Shot[] = [
   shot("pants", "The grey denim shorts on the dress form", "And the pants, the bottom underneath"),
   shot("pants-front", "Grey denim shorts, front", "Front"),
   shot("pants-back", "Grey denim shorts, back", "Back"),
+];
+/* the photoshoot: the trio first, then each look hung on its own string */
+const SHOOT_TRIO = shot("shoot-trio", "Three models in Puppet of Tech hang on marionette strings before a dark curtained stage, each in a different pose");
+const SHOOT: Shot[] = [
+  shot("shoot-reach", "A model in Puppet of Tech leans forward on strings, one arm reaching ahead, the other trailing"),
+  shot("shoot-front", "A model in Puppet of Tech hangs facing front, arms held out by strings at the wrists, head tipped back"),
+  shot("shoot-arch", "A model in Puppet of Tech arches back on strings, one arm curved over her head"),
 ];
 const FINAL: Shot[] = [
   shot("photo-front", "Puppet of Tech, front: a cable halter, grey corset and organza-covered bamboo lantern skirt", "Final garment, front"),
@@ -627,7 +636,23 @@ export default function PuppetOfTech() {
         </div>
       </section>
 
-      {/* ---------- 9. the final garment ---------- */}
+      {/* ---------- 9. the photoshoot: the puppeteer lifts the cage away and the garment is worn ---------- */}
+      <section id="pt-shoot" className="pt-shoot" data-field="stage">
+        <div className="pt-shoot-head">
+          <h2 className="pt-h pt-drop">Photoshoot</h2>
+          <p className="pt-note pt-drop">The garment worn, on strings.</p>
+        </div>
+        <Plate s={SHOOT_TRIO} onOpen={() => open([SHOOT_TRIO, ...SHOOT], 0)} className="pt-shoot-trio pt-drop" sizes="(max-width: 760px) 100vw, 90vw" />
+        <ul className="pt-shoot-row" aria-label="Photoshoot looks">
+          {SHOOT.map((s, i) => (
+            <li key={s.src} className="pt-shoot-hang" style={{ "--d": `${i * 0.7}s`, "--l": `${[70, 150, 40][i]}px` } as React.CSSProperties}>
+              <Plate s={s} onOpen={() => open([SHOOT_TRIO, ...SHOOT], i + 1)} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- 10. the final garment ---------- */}
       <section id="pt-final" className="pt-final" data-field="ink">
         <h2 className="pt-h">Final garment</h2>
         <div

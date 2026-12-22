@@ -7330,6 +7330,7 @@ html[data-np] .chapter-menu {
   --pt-slate: #485267;
   --pt-paper: #ecede8;
   --pt-ox: #8b0027;
+  --pt-stage: #242830;
   --pt-cable: #f3f1ea;
   --pt-bamboo: #8fa1b6;
   --pt-organza: #bcd0de;
@@ -7352,6 +7353,7 @@ html[data-np] .chapter-menu {
 .pt [data-field="navy"] { --f: var(--pt-navy); }
 .pt [data-field="slate"] { --f: var(--pt-slate); }
 .pt [data-field="ox"] { --f: var(--pt-ox); }
+.pt [data-field="stage"] { --f: var(--pt-stage); }
 .pt [data-field="paper"] {
   --f: var(--pt-paper);
   color: var(--pt-graphite);
@@ -8724,4 +8726,102 @@ html[data-np] .chapter-menu {
 }
 a.wm-end:hover {
   background: #3a352f;
+/* ---------- the photoshoot: the cage is lifted away, the garment is worn on stage ---------- */
+.pt-shoot {
+  position: relative;
+  z-index: 2;
+  padding: clamp(120px, 16vh, 190px) var(--pt-gut) clamp(100px, 14vh, 170px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.4vw, 56px);
+}
+.pt-shoot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+}
+.pt-shoot-head .pt-note {
+  margin: 0;
+  font-family: var(--font-hand), cursive;
+  font-size: clamp(28px, 2.4vw, 40px);
+  color: var(--pt-organza);
+}
+.pt-shoot-trio {
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+}
+.pt-shoot-trio button {
+  border-radius: 14px;
+  box-shadow: 0 30px 70px #00000073;
+}
+.pt-shoot .pt-plate figcaption {
+  display: none;
+}
+/* the three looks hang from one rail, each on its own string, swaying a little out of step */
+.pt-shoot-row {
+  list-style: none;
+  margin: clamp(40px, 6vw, 100px) auto 0;
+  padding: 0;
+  max-width: 1500px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 40px);
+  align-items: start;
+  border-top: 1.5px solid #f3f1ea59;
+}
+.pt-shoot-hang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: pt-sway 6s ease-in-out var(--d) infinite alternate;
+  min-width: 0;
+}
+.pt-shoot-hang::before {
+  content: "";
+  width: 1.5px;
+  height: var(--l);
+  background: #f3f1ea8c;
+}
+.pt-shoot-hang .pt-plate {
+  width: 100%;
+}
+.pt-shoot-hang:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-shoot-hang {
+    animation: none;
+  }
+}
+/* phones and tall screens: the looks run sideways on the rail, one at a time */
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  .pt-shoot {
+    background: var(--f);
+  }
+  .pt-shoot-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--pt-gut) * -1);
+    padding: 0 var(--pt-gut) 24px;
+    width: auto;
+    scrollbar-width: none;
+  }
+  .pt-shoot-hang {
+    flex: 0 0 72vw;
+    scroll-snap-align: center;
+  }
+}
+
+/* body copy keeps its last word company */
+.pt p {
+  text-wrap: pretty;
 }
