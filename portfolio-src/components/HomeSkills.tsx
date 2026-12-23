@@ -19,7 +19,7 @@ const ICON: Record<string, string> = {
 };
 
 /** Her skills, from the About page. Each one points at a page of her own work that shows it. */
-type Skill = { i: string; t: string; d: string; img: string; alt: string; from: string; href: string; fill?: boolean };
+type Skill = { i: string; t: string; d: string; img: string; alt: string; from: string; href: string; fill?: boolean; pos?: string };
 const LEFT: Skill[] = [
   { i: "pen", t: "Fashion illustration", d: "Collections drawn out by hand", img: "/showtime-media/look-1.webp?v=3", alt: "Look 1 from Showtime Secrets, drawn by hand", from: "Showtime Secrets", href: "/showtime" },
   { i: "bulb", t: "Concept development", d: "A clear idea behind every look", img: "/showtime-media/concept-board.webp", alt: "Concept board for Showtime Secrets", from: "Showtime Secrets", href: "/showtime", fill: true },
@@ -30,7 +30,7 @@ const RIGHT: Skill[] = [
   { i: "drape", t: "Draping", d: "Shaping fabric on the form", img: "/casa-media/process.webp", alt: "Casa Reimagined pieces draped on the form", from: "Casa Reimagined", href: "/casa", fill: true },
   { i: "cut", t: "Pattern making", d: "From block to final pattern", img: "/blanco-media/flats.webp", alt: "Shirt patterns and flats from the Blanco internship", from: "Blanco internship", href: "/blanco", fill: true },
   { i: "needle", t: "Garment construction", d: "Toiles through to the finished piece", img: "/casa-media/garment.webp", alt: "The finished Casa Reimagined garment", from: "Casa Reimagined", href: "/casa" },
-  { i: "doc", t: "Technical flats and tech packs", d: "Ready for sampling", img: "/casa-media/flats.webp", alt: "Annotated technical flats for Casa Reimagined", from: "Casa Reimagined", href: "/casa" },
+  { i: "doc", t: "Technical flats and tech packs", d: "Ready for sampling", img: "/lady-macbeth/tech-2.webp", alt: "Tech pack for the Lady Macbeth corset top, centre front", from: "Lady Macbeth", href: "/cosplay", fill: true, pos: "50% 62%" },
 ];
 const ALL = [...LEFT, ...RIGHT];
 
@@ -91,7 +91,7 @@ export function HomeSkills() {
           <li key={s.t} className="hs-card">
             <a href={s.href} aria-label={`${s.t}, from ${s.from}`}>
               <figure className="hs-pic">
-                <img src={s.img} alt={s.alt} data-fill={s.fill ? "" : undefined} loading="lazy" />
+                <img src={s.img} alt={s.alt} data-fill={s.fill ? "" : undefined} style={s.pos ? { objectPosition: s.pos } : undefined} loading="lazy" />
               </figure>
               <div className="hs-body">
                 <svg viewBox="0 0 24 24" aria-hidden>
