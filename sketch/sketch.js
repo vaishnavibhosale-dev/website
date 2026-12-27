@@ -8,29 +8,54 @@
   if (window.__sketch) return; window.__sketch = 1;
   const d = document, html = d.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FACES = ['neutral', 'happy', 'wow', 'content', 'thinking', 'surprised', 'angry', 'sleepy', 'calm', 'sly', 'smug', 'bored', 'sad', 'laugh'];
+  // Her faces are drawn one per line she says (Vaishnavi's sheet, numbered like it).
+  // A line picks its own face; the mood names are only for moments without words.
+  const BY_WORDS = {
+    '!': '1', 'hehe': '2', 'that tickles': '3', 'again?': '4', 'okay, okay': '5', 'you like that, huh': '6',
+    'hehe, stop': '7', 'one more and I\u2019ll get mad': '8', 'hey!! stop it': '9', 'hmph': '10',
+    'so much drama in that one': '11', 'Gaud\u00ed made me do it': '12', 'those strings took forever': '13',
+    'a little cheeky, this one': '14', 'my first internship!': '15', 'my favourite part': '16', 'a bit about me': '17',
+    'say hi?': '18', 'form, function...': '19', 'ooh, look at that': '21', 'look closer': '22', 'I love this bit': '23',
+    'that took a while': '24', 'this one!': '25', 'oh, hi': '26', 'ooh, a message?': '27', 'hmm?': '28',
+    'yay! talk soon': '29', 'oh no': '30', 'she likes you': '31', 'hi...': '32', 'come back...': '33',
+    'you came back!': '35', 'zzz': '36', 'oh!': '37', 'whoa, slow down': '38', 'you made it to the end!': '39',
+  };
+  const MOOD = { neutral: '26', bored: '34', sleepy: '36', calm: '32', happy: '2', content: '16', thinking: '19', wow: '21', sad: '30', laugh: '29', sly: '14', smug: '10', angry: '9', surprised: '1' };
+  const faceFor = (n, words) => (words && (BY_WORDS[words] || (words.startsWith('ooh, ') && '20'))) || MOOD[n] || n;
   const buddy = d.getElementById('buddy');
   if (!buddy) return;
   const heroBtn = d.getElementById('heroGirl');
   const isHome = !!heroBtn;
   if (isHome) html.setAttribute('data-ready', '');
 
-  function build(btn) {
-    const face = btn.querySelector('.k-face'), imgs = {};
-    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp?v=1798411908`; face.appendChild(im); imgs[n] = im; });
-    return { btn, face, imgs };
+  // faces load when first needed (and quietly in the background once the page has settled)
+  function img(v, k) {
+    if (!v.imgs[k]) { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/f-${k}.webp?v=1798414174`; v.face.appendChild(im); v.imgs[k] = im; }
+    return v.imgs[k];
   }
+  function build(btn) { return { btn, face: btn.querySelector('.k-face'), imgs: {} }; }
   const views = [build(d.getElementById('buddyGirl'))];
   if (heroBtn) views.unshift(build(heroBtn));
   const heroSay = d.getElementById('heroSay'), budSay = d.getElementById('buddySay');
 
   // ---- the face and the words ----
   let mood = null, hold = 0, sayT, seq = 0, lastSaid = 0;
-  function setFace(n) {
-    if (mood === n) return; mood = n;
-    views.forEach((v) => Object.entries(v.imgs).forEach(([k, im]) => im.classList.toggle('on', k === n)));
+  let shown = null;
+  function setFace(n, words) {
+    const k = faceFor(n, words);
+    mood = n; if (shown === k) { look(); return; } shown = k;
+    views.forEach((v) => {
+      const im = img(v, k);
+      const swap = () => { if (shown !== k) return; Object.entries(v.imgs).forEach(([kk, x]) => x.classList.toggle('on', kk === k)); };
+      im.complete ? swap() : im.addEventListener('load', swap, { once: true });
+    });
     look();
   }
+  addEventListener('load', () => setTimeout(() => {
+    const all = [...new Set([...Object.values(BY_WORDS), ...Object.values(MOOD), '20'])];
+    const step = () => { const k = all.shift(); if (!k) return; views.forEach((v) => img(v, k)); setTimeout(step, 150); };
+    step();
+  }, 2500));
   function say(text, ms = 2000) {
     const el = !heroSay || buddy.classList.contains('up') ? budSay : heroSay;
     [heroSay, budSay].forEach((s) => s && s.classList.remove('on'));
@@ -40,20 +65,16 @@
   // react: a face held for ms; words are optional. Small remarks are skipped if she spoke a moment ago.
   // on the work pages she keeps one calm face while she looks around; only her words change
   const STEADY = !isHome;
-  function remark(words, ms) {
-    const now = performance.now();
-    if (now < hold || !words || now - lastSaid < 6000) return false;
-    say(words, Math.min(ms + 500, 3000)); return true;
-  }
   function react(n, ms, words, force, look) {
-    if (STEADY && look) return remark(words, ms);
     const now = performance.now();
+    // on the work pages, looking around changes her at most once every 6 seconds, and the face stays a while
+    if (STEADY && look) { if (now < hold || !words || now - lastSaid < 6000) return false; ms = Math.max(ms, 3200); }
     if (!force && now < hold) return false;
-    seq++; setFace(n); hold = now + ms;
-    if (words && (force || now - lastSaid > 3500)) say(words, Math.min(ms + 500, 3000));
+    seq++; setFace(n, words); hold = now + ms;
+    if (words && (force || now - lastSaid > 3500)) say(words, Math.max(ms, 1400) + 300);
     return true;
   }
-  const settle = (after = 0) => { const s = seq; setTimeout(() => { if (s === seq && performance.now() >= hold) setFace('neutral'); }, after); };
+  const settle = (after = 0) => { const s = seq; const go = () => { if (s !== seq) return; const w = hold - performance.now(); if (w > 0) setTimeout(go, w + 20); else { setFace('neutral'); [heroSay, budSay].forEach((x) => x && x.classList.remove('on')); } }; setTimeout(go, after); };
 
   // ---- where she looks: only the plain face turns, and only once the cursor has stayed on one side ----
   let px = innerWidth / 2, sideT;
@@ -90,7 +111,7 @@
   setInterval(() => {
     if (performance.now() < hold) return;
     const idle = performance.now() - last;
-    if (idle > 30000) { if (mood !== 'sleepy') { setFace('sleepy'); say('zzz', 2400); } }
+    if (idle > 30000) { if (mood !== 'sleepy') { setFace('sleepy', 'zzz'); say('zzz', 2400); } }
     else if (idle > 15000) { if (mood !== 'bored') setFace('bored'); }
   }, 1000);
 
