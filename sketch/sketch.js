@@ -17,7 +17,7 @@
 
   function build(btn) {
     const face = btn.querySelector('.k-face'), imgs = {};
-    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp`; face.appendChild(im); imgs[n] = im; });
+    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp?v=1798409474`; face.appendChild(im); imgs[n] = im; });
     return { btn, face, imgs };
   }
   const views = [build(d.getElementById('buddyGirl'))];
@@ -190,13 +190,15 @@
   }), { rootMargin: '-40% 0px -40% 0px' });
   heads.forEach((h) => hio.observe(h));
 
-  let lastY = scrollY, lastS = performance.now(), ended = false;
+  let lastY = scrollY, lastS = performance.now(), ended = false, tapped = 0;
+  d.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a, button')) tapped = performance.now(); }, true);
   addEventListener('scroll', () => {
     const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(1, now - lastS) * 1000;
     lastY = scrollY; lastS = now; last = now;
     if (mood === 'sleepy' || mood === 'bored') { react('surprised', 700, 'oh!', true); settle(800); }
-    if (v > 5000) { if (react('wow', 1000, 'whoa, slow down')) settle(1100); }
+    if (v > 9000 && now - tapped > 2000) { if (react('wow', 1000, 'whoa, slow down')) settle(1100); }
     const end = scrollY + innerHeight > html.scrollHeight - 40;
+    buddy.classList.toggle('end', end);
     if (end && !ended) { ended = true; react('laugh', 2400, 'you made it to the end!', true); settle(2500); }
     if (!end) ended = false;
   }, { passive: true });
