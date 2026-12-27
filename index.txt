@@ -3,7 +3,7 @@ a:"/_next/static/chunks/3-gkfb79yplgw.js"
 b:I[68027,["$a"],"default",1]
 :HL["/_next/static/chunks/1ve84sd-2qq43.css","style"]
 :HL["/_next/static/chunks/0bbmkqwmuguxb.css","style"]
-:HL["/_next/static/chunks/15hr9b9bnzrmo.css","style"]
+:HL["/_next/static/chunks/18i-p53svc-9l.css","style"]
 :HL["/_next/static/media/01c94cf8fbf681f0-s.p.0mh0q1hdow45z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/0419842a3170bddd-s.p.0hv5pa9fvdldx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/0590fcc808dfad70-s.p.2rtd4_em2kmrp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -140,7 +140,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){s.f
 window.addEventListener('load',function(){s.dom=s.load=1;check();});
 setTimeout(finish,8000);
 })()</script>7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
-0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ve84sd-2qq43.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0bbmkqwmuguxb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/15hr9b9bnzrmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3-gkfb79yplgw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"eosBYq_variable _7c4RXG_variable JEYfIq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc","$Ld","$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"OyWtR3FJ9CIQghuf-3-fx"}
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ve84sd-2qq43.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0bbmkqwmuguxb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/18i-p53svc-9l.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3-gkfb79yplgw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"eosBYq_variable _7c4RXG_variable JEYfIq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc","$Ld","$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"JtznFRetOcbnP4bxNQOhh"}
 f:I[39756,["$a"],"default"]
 10:I[37457,["$a"],"default"]
 11:I[79520,["$a"],""]
@@ -264,7 +264,7 @@ f:I[39756,["$a"],"default"]
 9:["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":"$L1e"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
 c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ve84sd-2qq43.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 d:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0bbmkqwmuguxb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-e:["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/15hr9b9bnzrmo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+e:["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/18i-p53svc-9l.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 1f:I[97367,["$a"],"OutletBoundary"]
 15:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<footer class=\"k-foot\"><div class=\"k-wrap\">\n  <img class=\"k-ink k-rack\" src=\"/sketch/pose-rack.webp?v=1798410881\" alt=\"\" loading=\"lazy\" width=\"765\" height=\"778\">\n  <div><span>&copy; 2026 Vaishnavi Bhosale, fashion designer</span><span>Drawn in pencil, stitched together on the web</span></div>\n</div></footer>"}}]
 16:["$","script","script-0",{"src":"/_next/static/chunks/2xyax1vk8xiii.js","async":true,"nonce":"$undefined"}]
