@@ -8,7 +8,7 @@ e:"MetadataBoundary"
 f:I[97367,["$3"],"$e"]
 10:"$Sreact.suspense"
 11:I[27201,["$3"],"IconMark"]
-6:T1e2a,
+6:T1ee0,
 <div class="k-wrap">
   <section class="k-hero">
     <div>
@@ -48,19 +48,19 @@ f:I[97367,["$3"],"$e"]
     <ol class="k-grid">
       <li class="k-card k-reveal" data-react="Lady Macbeth"><a href="/cosplay">
         <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/mac0.webp?v=1798410881" alt="Lady Macbeth costume illustration on a staircase" loading="lazy"></figure></div>
-        <div class="k-cap"><h3>Lady Macbeth</h3><span class="k-no">no. 1</span></div></a></li>
+        <div class="k-cap"><h3>Lady Macbeth</h3><span class="k-no">no. 1</span></div><p class="k-kind">Cosplay</p></a></li>
       <li class="k-card k-reveal" data-react="Casa Reimagined"><a href="/casa">
         <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/casa0.webp?v=1798410881" alt="Casa Reimagined mood image of a curved ceiling and stained glass" loading="lazy"></figure></div>
-        <div class="k-cap"><h3>Casa Reimagined</h3><span class="k-no">no. 2</span></div></a></li>
+        <div class="k-cap"><h3>Casa Reimagined</h3><span class="k-no">no. 2</span></div><p class="k-kind">Fashion collection</p></a></li>
       <li class="k-card k-reveal" data-react="Puppet of Tech"><a href="/wow">
         <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/wow0.webp?v=1798410881" alt="Puppet of Tech garment on a model suspended by strings" loading="lazy"></figure></div>
-        <div class="k-cap"><h3>Puppet of Tech</h3><span class="k-no">no. 3</span></div></a></li>
+        <div class="k-cap"><h3>Puppet of Tech</h3><span class="k-no">no. 3</span></div><p class="k-kind">Wearable art</p></a></li>
       <li class="k-card k-reveal" data-react="Showtime Secrets"><a href="/showtime">
         <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/show0.webp?v=1798410881" alt="Showtime Secrets concept board" loading="lazy" style="object-position:28% 50%"></figure></div>
-        <div class="k-cap"><h3>Showtime Secrets</h3><span class="k-no">no. 4</span></div></a></li>
+        <div class="k-cap"><h3>Showtime Secrets</h3><span class="k-no">no. 4</span></div><p class="k-kind">Hunkem&ouml;ller lingerie</p></a></li>
       <li class="k-card k-reveal" data-react="Blanco internship"><a href="/blanco">
         <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/bl0.webp?v=1798410881" alt="Blanco store front" loading="lazy"></figure></div>
-        <div class="k-cap"><h3>Blanco internship</h3><span class="k-no">no. 5</span></div></a></li>
+        <div class="k-cap"><h3>Blanco internship</h3><span class="k-no">no. 5</span></div><p class="k-kind">Internship</p></a></li>
     </ol>
   </div>
 </section>
@@ -116,7 +116,7 @@ f:I[97367,["$3"],"$e"]
 </section>
 b:X
 1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[[["$","$L5",null,{}],["$","main",null,{"className":"sk-home","id":"top","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$6"}}],"$L7"],["$L8"],"$L9"]}],"p":"$@a","v":null,"s":"$b"}}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Ld",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Vaishnavi Bhosale | Fashion Designer"}],["$","meta","1",{"name":"description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer with a curious mind and an eye for the unexpected."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L11","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@12","v":null,"s":"$b"}},"u":"$@13","b":"JtznFRetOcbnP4bxNQOhh"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Ld",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Vaishnavi Bhosale | Fashion Designer"}],["$","meta","1",{"name":"description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer with a curious mind and an eye for the unexpected."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L11","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@12","v":null,"s":"$b"}},"u":"$@13","b":"42NMJnS4mxIBkFdT4y6lx"}
 14:I[97367,["$3"],"OutletBoundary"]
 7:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<footer class=\"k-foot\"><div class=\"k-wrap\">\n  <img class=\"k-ink k-rack\" src=\"/sketch/pose-rack.webp?v=1798410881\" alt=\"\" loading=\"lazy\" width=\"765\" height=\"778\">\n  <div><span>&copy; 2026 Vaishnavi Bhosale, fashion designer</span><span>Drawn in pencil, stitched together on the web</span></div>\n</div></footer>"}}]
 8:["$","script","script-0",{"src":"/_next/static/chunks/2xyax1vk8xiii.js","async":true}]
