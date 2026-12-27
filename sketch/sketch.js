@@ -1,14 +1,14 @@
-// Brings Vaishnavi's drawing to life on every page: she looks toward the cursor,
-// laughs when poked, gets cross when poked too much, sulks when you leave, dozes
-// off when you idle, and says "ooh" at the work. On the home page there is a big
-// drawing in the hero and a contact form; everywhere else she sits in the corner.
+// Brings Vaishnavi's drawing to life on every page. She does not twitch on a
+// timer: she reacts to what the visitor is actually doing. Resting on a project
+// gets a remark about that project, reaching a new part of a page gets a word
+// about it, coming close makes her shy, poking makes her laugh (and, too much,
+// cross), leaving makes her sad, idling makes her doze. Every face holds long
+// enough to read, and she only looks the other way once the cursor has settled.
 (() => {
   if (window.__sketch) return; window.__sketch = 1;
   const d = document, html = d.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FACES = ['neutral', 'happy', 'wow', 'content', 'thinking', 'surprised', 'curious', 'angry', 'sleepy', 'calm', 'sly', 'smug', 'bored', 'sad', 'laugh'];
-  // which way each drawing looks: 1 = to its right, -1 = to its left
-  const GAZE = { neutral: 1, content: 1, curious: 1, sly: -1, smug: -1 };
   const buddy = d.getElementById('buddy');
   if (!buddy) return;
   const heroBtn = d.getElementById('heroGirl');
@@ -17,149 +17,187 @@
 
   function build(btn) {
     const face = btn.querySelector('.k-face'), imgs = {};
-    FACES.forEach((n, i) => {
-      const im = new Image(); im.alt = ''; im.decoding = 'async';
-      im.src = `/sketch/face-${n}.webp`; if (i > 0) im.loading = 'eager';
-      face.appendChild(im); imgs[n] = im;
-    });
+    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp`; face.appendChild(im); imgs[n] = im; });
     return { btn, face, imgs };
   }
   const views = [build(d.getElementById('buddyGirl'))];
   if (heroBtn) views.unshift(build(heroBtn));
   const heroSay = d.getElementById('heroSay'), budSay = d.getElementById('buddySay');
 
-  let mood = null, hold = 0, sayT, seq = 0;
+  // ---- the face and the words ----
+  let mood = null, hold = 0, sayT, seq = 0, lastSaid = 0;
   function setFace(n) {
     if (mood === n) return; mood = n;
     views.forEach((v) => Object.entries(v.imgs).forEach(([k, im]) => im.classList.toggle('on', k === n)));
-    aim();
+    look();
   }
-  function say(text, ms = 1600) {
+  function say(text, ms = 2000) {
     const el = !heroSay || buddy.classList.contains('up') ? budSay : heroSay;
     [heroSay, budSay].forEach((s) => s && s.classList.remove('on'));
-    el.textContent = text; el.classList.add('on');
+    el.textContent = text; el.classList.add('on'); lastSaid = performance.now();
     clearTimeout(sayT); sayT = setTimeout(() => el.classList.remove('on'), ms);
   }
-  function react(n, ms, words) { seq++; setFace(n); hold = performance.now() + ms; if (words) say(words, Math.min(ms + 400, 2600)); }
-  const free = () => performance.now() > hold;
+  // react: a face held for ms; words are optional. Small remarks are skipped if she spoke a moment ago.
+  function react(n, ms, words, force) {
+    const now = performance.now();
+    if (!force && now < hold) return false;
+    seq++; setFace(n); hold = now + ms;
+    if (words && (force || now - lastSaid > 3500)) say(words, Math.min(ms + 500, 3000));
+    return true;
+  }
+  const settle = (after = 0) => { const s = seq; setTimeout(() => { if (s === seq && performance.now() >= hold) setFace('neutral'); }, after); };
 
-  let px = innerWidth / 2;
+  // ---- where she looks: only the plain face turns, and only once the cursor has stayed on one side ----
+  let px = innerWidth / 2, sideT;
+  function look() {
+    views.forEach((v) => v.face.classList.toggle('flip', mood === 'neutral' && v.btn.dataset.side === '-1'));
+  }
   function aim() {
-    views.forEach((v) => {
-      const r = v.btn.getBoundingClientRect(), cx = r.left + r.width / 2;
-      const g = GAZE[mood] || 0, want = px < cx ? -1 : 1;
-      v.face.classList.toggle('flip', g !== 0 && g !== want);
-    });
+    clearTimeout(sideT);
+    sideT = setTimeout(() => {
+      views.forEach((v) => { const r = v.btn.getBoundingClientRect(); v.btn.dataset.side = px < r.left + r.width / 2 ? '-1' : '1'; });
+      look();
+    }, 1200);
   }
   setFace('neutral');
 
-  // idle, away, back
-  let last = performance.now(), away = false, hoverCard = null, thinking = false;
+  // ---- presence: near, away, back, idle ----
+  let last = performance.now(), away = false, near = false;
   addEventListener('pointermove', (e) => {
-    px = e.clientX; last = performance.now();
-    if (away) { away = false; react('happy', 1400, 'you came back!'); }
-    else if (free() && (mood === 'bored' || mood === 'sleepy')) react('surprised', 500);
-    aim();
+    px = e.clientX; last = performance.now(); aim();
+    if (away) { away = false; react('happy', 1800, 'you came back!', true); settle(1900); return; }
+    if (mood === 'sleepy' || mood === 'bored') { react('surprised', 700, 'oh!', true); settle(800); }
+    // the cursor coming close to her
+    const v = views.find((x) => { const r = x.btn.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; });
+    if (v) {
+      const r = v.btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const isNear = Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.9;
+      if (isNear && !near) { if (react('calm', 1600, 'hi...')) settle(1700); }
+      near = isNear;
+    }
   }, { passive: true });
-  html.addEventListener('pointerleave', () => { away = true; react('sad', 60000, 'come back...'); });
+  html.addEventListener('pointerleave', () => { away = true; react('sad', 60000, 'come back...', true); });
   d.addEventListener('visibilitychange', () => { if (d.hidden) { away = true; setFace('sad'); hold = performance.now() + 60000; } });
   setInterval(() => {
-    if (!free()) return;
+    if (performance.now() < hold) return;
     const idle = performance.now() - last;
-    if (idle > 22000) { if (mood !== 'sleepy') { setFace('sleepy'); say('zzz', 2200); } }
-    else if (idle > 11000) setFace('bored');
-    else if (hoverCard) setFace('curious');
-    else if (thinking) setFace('thinking');
-    else setFace('neutral');
-  }, 400);
+    if (idle > 30000) { if (mood !== 'sleepy') { setFace('sleepy'); say('zzz', 2400); } }
+    else if (idle > 15000) { if (mood !== 'bored') setFace('bored'); }
+  }, 1000);
 
-  // poke
+  // ---- poke ----
   let pokes = [];
   function poke(v) {
-    const now = performance.now(); pokes = pokes.filter((t) => now - t < 2200); pokes.push(now); last = now; away = false;
-    if (!reduce) v.btn.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.06,.9)' }, { transform: 'scale(.97,1.04)' }, { transform: 'scale(1,1)' }],
-      { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
-    if (pokes.length >= 5) { react('angry', 1800, 'hey!!'); pokes = []; const s = seq; setTimeout(() => { if (s === seq) react('smug', 1500, 'hmph'); }, 1900); }
-    else if (pokes.length === 1) { react('surprised', 450, '!'); const s = seq; setTimeout(() => { if (s === seq) react('happy', 1100, 'hehe'); }, 460); }
-    else if (pokes.length === 2) react('laugh', 1000, 'hehe');
-    else react('sly', 1000, 'again?');
+    const now = performance.now(); pokes = pokes.filter((t) => now - t < 2500); pokes.push(now); last = now; away = false;
+    if (!reduce) v.btn.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.06,.9)' }, { transform: 'scale(.97,1.04)' }, { transform: 'scale(1,1)' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
+    const n = pokes.length;
+    if (n >= 5) { react('angry', 2200, 'hey!! stop it', true); pokes = []; const s = seq; setTimeout(() => { if (s === seq) { react('smug', 1800, 'hmph', true); settle(1900); } }, 2300); }
+    else if (n === 1) { react('surprised', 500, '!', true); const s = seq; setTimeout(() => { if (s === seq) { react('happy', 1400, 'hehe', true); settle(1500); } }, 520); }
+    else if (n === 2) { react('laugh', 1400, 'that tickles', true); settle(1500); }
+    else { react('sly', 1400, n === 3 ? 'again?' : 'okay, okay', true); settle(1500); }
   }
   views.forEach((v) => v.btn.addEventListener('click', () => poke(v)));
 
-  // the work: on the home page the cards, elsewhere the pictures of the work
-  const lookables = d.querySelectorAll('[data-react], main img:not(.k-ink), main video, main figure');
-  let lastOoh = 0;
-  lookables.forEach((c) => {
-    c.addEventListener('pointerenter', () => {
-      hoverCard = c;
-      const now = performance.now();
-      if (free() && now - lastOoh > 2500) { lastOoh = now; react(Math.random() < .5 ? 'curious' : 'wow', 700, Math.random() < .5 ? 'ooh' : 'pretty'); }
+  // ---- what the visitor rests on ----
+  // A remark only after the cursor has stayed a moment, never on a quick pass.
+  const LINES = {
+    'Lady Macbeth': ['curious', 'so much drama in that one'],
+    'Casa Reimagined': ['content', 'Gaud\u00ed made me do it'],
+    'Puppet of Tech': ['wow', 'those strings took forever'],
+    'Showtime Secrets': ['sly', 'a little cheeky, this one'],
+    'Blanco internship': ['happy', 'my first internship!'],
+  };
+  function dwell(el, ms, fn) {
+    let t;
+    el.addEventListener('pointerenter', () => { clearTimeout(t); t = setTimeout(fn, ms); });
+    el.addEventListener('pointerleave', () => { clearTimeout(t); if (performance.now() < hold && (mood === 'curious' || mood === 'wow' || mood === 'content')) { hold = 0; settle(400); } });
+    el.addEventListener('focusin', () => fn());
+  }
+  d.querySelectorAll('[data-react]').forEach((c) => {
+    const [face, line] = LINES[c.dataset.react] || ['curious', 'ooh'];
+    dwell(c, 450, () => { react(face, 2600, line, true); });
+  });
+  // on the project pages: pictures of the work, but only a few remarks, and not twice for the same one
+  if (!isHome) {
+    const seen = new WeakSet(); let count = 0;
+    const PIC = [['wow', 'ooh, look at that'], ['curious', 'look closer'], ['content', 'I love this bit'], ['thinking', 'that took a while'], ['happy', 'this one!']];
+    d.querySelectorAll('main img:not(.k-ink), main video').forEach((im) => {
+      const r = im.getBoundingClientRect(); if (r.width < 160) return;
+      dwell(im, 900, () => {
+        if (seen.has(im)) return; seen.add(im);
+        const [f, w] = PIC[count++ % PIC.length];
+        if (react(f, 1800, w)) settle(1900);
+      });
     });
-    c.addEventListener('pointerleave', () => { if (hoverCard === c) hoverCard = null; });
-  });
-  d.querySelectorAll('[data-react] a').forEach((a) => a.addEventListener('focus', () => react('curious', 900, 'ooh')));
-  d.querySelectorAll('[data-think]').forEach((el) => {
-    el.addEventListener('pointerenter', () => { thinking = true; });
-    el.addEventListener('pointerleave', () => { thinking = false; });
-  });
-  d.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach((a) => {
-    a.addEventListener('pointerenter', () => react('calm', 1400, 'oh, hi'));
-    a.addEventListener('focus', () => react('calm', 1400, 'oh, hi'));
-  });
-  d.querySelectorAll('a[href="/#work"], a[href="/"]').forEach((a) => a.addEventListener('pointerenter', () => { if (free() && !isHome) react('content', 900); }));
+  }
+  d.querySelectorAll('[data-think]').forEach((el) => dwell(el, 1200, () => { if (react('thinking', 2200, 'form, function...')) settle(2300); }));
+  d.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach((a) => dwell(a, 250, () => { if (react('calm', 1800, 'oh, hi', true)) settle(1900); }));
 
-  // the cat
+  // ---- the cat ----
   const cat = d.getElementById('cat');
   if (cat) {
     const heart = cat.querySelector('.k-heart');
     cat.addEventListener('click', () => {
-      react('happy', 1400, 'she likes you');
-      heart.animate([{ opacity: 0, transform: 'translateY(6px) scale(.8)' }, { opacity: 1, transform: 'translateY(-10px) scale(1.1)', offset: .4 }, { opacity: 0, transform: 'translateY(-26px) scale(1)' }],
-        { duration: reduce ? 400 : 1100, easing: 'cubic-bezier(.23,1,.32,1)' });
+      react('happy', 1800, 'she likes you', true); settle(1900);
+      heart.animate([{ opacity: 0, transform: 'translateY(6px) scale(.8)' }, { opacity: 1, transform: 'translateY(-10px) scale(1.1)', offset: .4 }, { opacity: 0, transform: 'translateY(-26px) scale(1)' }], { duration: reduce ? 400 : 1100, easing: 'cubic-bezier(.23,1,.32,1)' });
     });
   }
 
-  // the contact form, to the same inbox as before
+  // ---- the contact form, to the same inbox as before ----
   const form = d.getElementById('kForm');
   if (form) {
     const status = d.getElementById('kStatus'), btn = form.querySelector('button');
-    form.addEventListener('focusin', () => { if (free()) react('content', 1200); });
+    let typed = false;
+    form.addEventListener('input', () => { if (!typed) { typed = true; if (react('content', 2000, 'ooh, a message?')) settle(2100); } });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form).entries());
       Object.keys(f).forEach((k) => { f[k] = String(f[k]).trim(); });
       if (!f.first || !f.last || !f.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
-        status.textContent = 'fill in all four, with a real email'; react('thinking', 1800, 'hmm?'); return;
+        status.textContent = 'fill in all four, with a real email'; react('thinking', 2000, 'hmm?', true); settle(2100); return;
       }
       if (f.website) { form.reset(); return; }
       btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = '';
       try {
-        const res = await fetch('https://inbox.vaishnavibhosale.com/api/contact', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ first: f.first, last: f.last, email: f.email, message: f.message, website: '' }),
-        });
+        const res = await fetch('https://inbox.vaishnavibhosale.com/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ first: f.first, last: f.last, email: f.email, message: f.message, website: '' }) });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error();
-        status.textContent = `thanks ${f.first} ;)`; react('laugh', 2400, 'yay!'); form.reset();
+        status.textContent = `thanks ${f.first} ;)`; react('laugh', 3000, 'yay! talk soon', true); settle(3100); form.reset(); typed = false;
       } catch {
-        status.textContent = 'that didn\u2019t go through, try my email above'; react('sad', 2400, 'oh no');
+        status.textContent = 'that didn\u2019t go through, try my email above'; react('sad', 2600, 'oh no', true); settle(2700);
       } finally { btn.disabled = false; btn.textContent = 'Send message'; }
     });
   }
 
-  // scroll: reveal sections; the corner buddy comes up once the big drawing has gone
+  // ---- reading the page ----
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   d.querySelectorAll('.k-reveal').forEach((el) => io.observe(el));
   const stage = d.querySelector('.k-stage');
-  if (stage) new IntersectionObserver((es) => { buddy.classList.toggle('up', !es[0].isIntersecting); aim(); }).observe(stage);
+  if (stage) new IntersectionObserver((es) => buddy.classList.toggle('up', !es[0].isIntersecting)).observe(stage);
   else setTimeout(() => buddy.classList.add('up'), 900);
+
+  // when a new part of the page reaches the middle of the screen, she notices it (once each)
+  const SECT = { work: ['content', 'my favourite part'], about: ['thinking', 'a bit about me'], contact: ['happy', 'say hi?'] };
+  const met = new Set();
+  const heads = isHome ? [...d.querySelectorAll('.k-sec[id]')] : [...d.querySelectorAll('main h2')].slice(0, 14);
+  const hio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting || met.has(e.target)) return; met.add(e.target);
+    if (performance.now() - last > 4000 && !isHome) return;
+    let f = 'curious', w;
+    if (isHome) [f, w] = SECT[e.target.id] || ['content'];
+    else { const t = (e.target.textContent || '').trim().toLowerCase(); if (t && t.length < 34) w = `ooh, ${t.replace(/[.!?]+$/, '')}`; f = met.size % 2 ? 'curious' : 'content'; }
+    if (react(f, 2000, w)) settle(2100);
+  }), { rootMargin: '-40% 0px -40% 0px' });
+  heads.forEach((h) => hio.observe(h));
+
   let lastY = scrollY, lastS = performance.now(), ended = false;
   addEventListener('scroll', () => {
     const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(1, now - lastS) * 1000;
     lastY = scrollY; lastS = now; last = now;
-    if (v > 4500 && free()) react('wow', 600, 'whoa');
+    if (mood === 'sleepy' || mood === 'bored') { react('surprised', 700, 'oh!', true); settle(800); }
+    if (v > 5000) { if (react('wow', 1000, 'whoa, slow down')) settle(1100); }
     const end = scrollY + innerHeight > html.scrollHeight - 40;
-    if (end && !ended) { ended = true; react('laugh', 1800, 'you made it!'); }
+    if (end && !ended) { ended = true; react('laugh', 2400, 'you made it to the end!', true); settle(2500); }
     if (!end) ended = false;
   }, { passive: true });
 })();
