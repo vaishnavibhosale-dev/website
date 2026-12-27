@@ -8,7 +8,7 @@
   if (window.__sketch) return; window.__sketch = 1;
   const d = document, html = d.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FACES = ['neutral', 'happy', 'wow', 'content', 'thinking', 'surprised', 'curious', 'angry', 'sleepy', 'calm', 'sly', 'smug', 'bored', 'sad', 'laugh'];
+  const FACES = ['neutral', 'happy', 'wow', 'content', 'thinking', 'surprised', 'angry', 'sleepy', 'calm', 'sly', 'smug', 'bored', 'sad', 'laugh'];
   const buddy = d.getElementById('buddy');
   if (!buddy) return;
   const heroBtn = d.getElementById('heroGirl');
@@ -17,7 +17,7 @@
 
   function build(btn) {
     const face = btn.querySelector('.k-face'), imgs = {};
-    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp?v=1798409474`; face.appendChild(im); imgs[n] = im; });
+    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp?v=1798410881`; face.appendChild(im); imgs[n] = im; });
     return { btn, face, imgs };
   }
   const views = [build(d.getElementById('buddyGirl'))];
@@ -38,7 +38,15 @@
     clearTimeout(sayT); sayT = setTimeout(() => el.classList.remove('on'), ms);
   }
   // react: a face held for ms; words are optional. Small remarks are skipped if she spoke a moment ago.
-  function react(n, ms, words, force) {
+  // on the work pages she keeps one calm face while she looks around; only her words change
+  const STEADY = !isHome;
+  function remark(words, ms) {
+    const now = performance.now();
+    if (now < hold || !words || now - lastSaid < 6000) return false;
+    say(words, Math.min(ms + 500, 3000)); return true;
+  }
+  function react(n, ms, words, force, look) {
+    if (STEADY && look) return remark(words, ms);
     const now = performance.now();
     if (!force && now < hold) return false;
     seq++; setFace(n); hold = now + ms;
@@ -50,7 +58,7 @@
   // ---- where she looks: only the plain face turns, and only once the cursor has stayed on one side ----
   let px = innerWidth / 2, sideT;
   function look() {
-    views.forEach((v) => v.face.classList.toggle('flip', mood === 'neutral' && v.btn.dataset.side === '-1'));
+    views.forEach((v) => v.face.classList.toggle('flip', !STEADY && mood === 'neutral' && v.btn.dataset.side === '-1'));
   }
   function aim() {
     clearTimeout(sideT);
@@ -72,7 +80,7 @@
     if (v) {
       const r = v.btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
       const isNear = Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.9;
-      if (isNear && !near) { if (react('calm', 1600, 'hi...')) settle(1700); }
+      if (isNear && !near) { if (react('calm', 1600, 'hi...', false, true)) settle(1700); }
       near = isNear;
     }
   }, { passive: true });
@@ -101,7 +109,7 @@
   // ---- what the visitor rests on ----
   // A remark only after the cursor has stayed a moment, never on a quick pass.
   const LINES = {
-    'Lady Macbeth': ['curious', 'so much drama in that one'],
+    'Lady Macbeth': ['content', 'so much drama in that one'],
     'Casa Reimagined': ['content', 'Gaud\u00ed made me do it'],
     'Puppet of Tech': ['wow', 'those strings took forever'],
     'Showtime Secrets': ['sly', 'a little cheeky, this one'],
@@ -110,27 +118,27 @@
   function dwell(el, ms, fn) {
     let t;
     el.addEventListener('pointerenter', () => { clearTimeout(t); t = setTimeout(fn, ms); });
-    el.addEventListener('pointerleave', () => { clearTimeout(t); if (performance.now() < hold && (mood === 'curious' || mood === 'wow' || mood === 'content')) { hold = 0; settle(400); } });
+    el.addEventListener('pointerleave', () => { clearTimeout(t); if (performance.now() < hold && (mood === 'content' || mood === 'wow' || mood === 'content')) { hold = 0; settle(400); } });
     el.addEventListener('focusin', () => fn());
   }
   d.querySelectorAll('[data-react]').forEach((c) => {
-    const [face, line] = LINES[c.dataset.react] || ['curious', 'ooh'];
+    const [face, line] = LINES[c.dataset.react] || ['content', 'ooh'];
     dwell(c, 450, () => { react(face, 2600, line, true); });
   });
   // on the project pages: pictures of the work, but only a few remarks, and not twice for the same one
   if (!isHome) {
     const seen = new WeakSet(); let count = 0;
-    const PIC = [['wow', 'ooh, look at that'], ['curious', 'look closer'], ['content', 'I love this bit'], ['thinking', 'that took a while'], ['happy', 'this one!']];
+    const PIC = [['wow', 'ooh, look at that'], ['content', 'look closer'], ['content', 'I love this bit'], ['thinking', 'that took a while'], ['happy', 'this one!']];
     d.querySelectorAll('main img:not(.k-ink), main video').forEach((im) => {
       const r = im.getBoundingClientRect(); if (r.width < 160) return;
       dwell(im, 900, () => {
         if (seen.has(im)) return; seen.add(im);
         const [f, w] = PIC[count++ % PIC.length];
-        if (react(f, 1800, w)) settle(1900);
+        if (react(f, 1800, w, false, true)) settle(1900);
       });
     });
   }
-  d.querySelectorAll('[data-think]').forEach((el) => dwell(el, 1200, () => { if (react('thinking', 2200, 'form, function...')) settle(2300); }));
+  d.querySelectorAll('[data-think]').forEach((el) => dwell(el, 1200, () => { if (react('thinking', 2200, 'form, function...', false, true)) settle(2300); }));
   d.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach((a) => dwell(a, 250, () => { if (react('calm', 1800, 'oh, hi', true)) settle(1900); }));
 
   // ---- the cat ----
@@ -183,10 +191,10 @@
   const hio = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting || met.has(e.target)) return; met.add(e.target);
     if (performance.now() - last > 4000 && !isHome) return;
-    let f = 'curious', w;
+    let f = 'content', w;
     if (isHome) [f, w] = SECT[e.target.id] || ['content'];
-    else { const t = (e.target.textContent || '').trim().toLowerCase(); if (t && t.length < 34) w = `ooh, ${t.replace(/[.!?]+$/, '')}`; f = met.size % 2 ? 'curious' : 'content'; }
-    if (react(f, 2000, w)) settle(2100);
+    else { const t = (e.target.textContent || '').trim().toLowerCase(); if (t && t.length < 34) w = `ooh, ${t.replace(/[.!?]+$/, '')}`; f = met.size % 2 ? 'content' : 'content'; }
+    if (react(f, 2000, w, false, true)) settle(2100);
   }), { rootMargin: '-40% 0px -40% 0px' });
   heads.forEach((h) => hio.observe(h));
 
@@ -196,7 +204,7 @@
     const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(1, now - lastS) * 1000;
     lastY = scrollY; lastS = now; last = now;
     if (mood === 'sleepy' || mood === 'bored') { react('surprised', 700, 'oh!', true); settle(800); }
-    if (v > 9000 && now - tapped > 2000) { if (react('wow', 1000, 'whoa, slow down')) settle(1100); }
+    if (v > 9000 && now - tapped > 2000) { if (react('wow', 1000, 'whoa, slow down', false, true)) settle(1100); }
     const end = scrollY + innerHeight > html.scrollHeight - 40;
     buddy.classList.toggle('end', end);
     if (end && !ended) { ended = true; react('laugh', 2400, 'you made it to the end!', true); settle(2500); }
