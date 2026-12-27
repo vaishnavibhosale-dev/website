@@ -1,29 +1,129 @@
 2:"$Sreact.fragment"
-3:"/_next/static/chunks/12zzghlqdi8c5.js"
-4:"/_next/static/chunks/1f3zy1_ajpnav.js"
-5:"/_next/static/chunks/3uk0ixx2cxe8x.js"
-6:I[47420,["$3","$4","$5"],"default"]
-7:I[49668,["$3","$4","$5"],"default"]
-8:I[42724,["$3","$4","$5"],"default"]
-9:I[34464,["$3","$4","$5"],"default"]
-a:I[8128,["$3","$4","$5"],"default"]
-b:I[48865,["$3","$4","$5"],"default"]
-c:I[35607,["$3","$4","$5"],"HomeSkills"]
-d:I[35607,["$3","$4","$5"],"HomeCta"]
-e:I[63971,["$3","$4","$5"],"default"]
-f:I[97367,["$3"],"OutletBoundary"]
+3:"/_next/static/chunks/3-gkfb79yplgw.js"
+4:"/_next/static/chunks/443xar15xi-9n.js"
+5:I[42724,["$3","$4"],"default"]
+c:"ViewportBoundary"
+d:I[97367,["$3"],"$c"]
+e:"MetadataBoundary"
+f:I[97367,["$3"],"$e"]
 10:"$Sreact.suspense"
-14:"ViewportBoundary"
-15:I[97367,["$3"],"$14"]
-16:"MetadataBoundary"
-17:I[97367,["$3"],"$16"]
-18:I[27201,["$3"],"IconMark"]
-13:X
-1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[["$","$L6",null,{"children":[["$","$L7",null,{}],["$","$L8",null,{}],["$","$L9",null,{}],["$","main",null,{"children":[["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1f3zy1_ajpnav.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3uk0ixx2cxe8x.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$13"}}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Vaishnavi Bhosale | Fashion Designer"}],["$","meta","1",{"name":"description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer with a curious mind and an eye for the unexpected."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$13"}},"u":"$@1a","b":"Uw6kk0I8m6GZt78vykzoG"}
-11:null
-1a:true
-13:300
-13:C
-19:"$undefined"
+11:I[27201,["$3"],"IconMark"]
+6:T1d40,
+<div class="k-wrap">
+  <section class="k-hero">
+    <div>
+      <p class="k-label">Fashion design portfolio</p>
+      <h1 class="k-h1">Hi, I&rsquo;m Vaishnavi.</h1>
+      <p class="k-lede">A fashion designer interested in the relationship between form, function, material and storytelling.</p>
+      <p class="k-lede">Experimental womenswear, sculptural silhouettes and unconventional construction, from illustration and draping to pattern making and tech packs.</p>
+      <div class="k-cta">
+        <a class="k-btn" href="#work">See the work</a>
+        <span class="k-avail"><i aria-hidden="true"></i>Open to work from January 2027</span>
+      </div>
+    </div>
+    <div class="k-stage">
+      <button class="k-girl k-bob" id="heroGirl" aria-label="Poke the drawing of Vaishnavi"><span class="k-face"></span></button>
+      <span class="k-say" id="heroSay" aria-live="polite"></span>
+      <div class="k-notes" aria-hidden="true">
+        <span class="k-note k-n1">poke her
+          <svg width="70" height="40" viewBox="0 0 70 40"><path d="M2 36 C 20 34, 40 26, 62 6"/><path d="M52 6 L 63 5 L 61 16"/></svg></span>
+        <span class="k-note k-n2">curious,<br>a little chaotic
+          <svg width="50" height="44" viewBox="0 0 50 44"><path d="M46 42 C 40 26, 28 12, 6 4"/><path d="M14 2 L 5 4 L 10 12"/></svg></span>
+      </div>
+      <div class="k-swatches" aria-hidden="true"><i style="background:#F2E6D4"></i><i style="background:#8E2226"></i><i style="background:#2B2724"></i></div>
+    </div>
+  </section>
+</div>
+
+<section class="k-sec" id="work">
+  <div class="k-wrap">
+    <div class="k-head k-reveal">
+      <div>
+        <p class="k-label">Work</p>
+        <h2 class="k-h2">Things I&rsquo;ve made</h2>
+        <svg class="k-uline" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8 C 30 3, 60 11, 90 6 S 130 3, 147 7"/></svg>
+      </div>
+      <img class="k-pose k-work-pose k-ink" src="/sketch/pose-lying.webp" alt="" width="1000" height="785">
+    </div>
+    <ol class="k-grid">
+      <li class="k-card k-reveal" data-react="Lady Macbeth"><a href="/cosplay">
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/mac0.webp" alt="Lady Macbeth costume illustration on a staircase" loading="lazy"></figure></div>
+        <div class="k-cap"><h3>Lady Macbeth</h3><span class="k-no">no. 1</span></div></a></li>
+      <li class="k-card k-reveal" data-react="Casa Reimagined"><a href="/casa">
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/casa0.webp" alt="Casa Reimagined mood image of a curved ceiling and stained glass" loading="lazy"></figure></div>
+        <div class="k-cap"><h3>Casa Reimagined</h3><span class="k-no">no. 2</span></div></a></li>
+      <li class="k-card k-reveal" data-react="Puppet of Tech"><a href="/wow">
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/wow0.webp" alt="Puppet of Tech garment on a model suspended by strings" loading="lazy"></figure></div>
+        <div class="k-cap"><h3>Puppet of Tech</h3><span class="k-no">no. 3</span></div></a></li>
+      <li class="k-card k-reveal" data-react="Showtime Secrets"><a href="/showtime">
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/show0.webp" alt="Showtime Secrets concept board" loading="lazy" style="object-position:28% 50%"></figure></div>
+        <div class="k-cap"><h3>Showtime Secrets</h3><span class="k-no">no. 4</span></div></a></li>
+      <li class="k-card k-reveal" data-react="Blanco internship"><a href="/blanco">
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/bl0.webp" alt="Blanco store front" loading="lazy"></figure></div>
+        <div class="k-cap"><h3>Blanco internship</h3><span class="k-no">no. 5</span></div></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="k-sec" id="about">
+  <div class="k-wrap k-about k-reveal" data-think>
+    <img class="k-pose k-ink k-about-pose" src="/sketch/pose-blazer.webp" alt="Vaishnavi in a black blazer, looking pleased with herself" width="643" height="885">
+    <div>
+      <p class="k-label">About</p>
+      <h2 class="k-h2">Form, function, material, story</h2>
+      <svg class="k-uline" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 7 C 34 10, 62 2, 96 7 S 132 9, 147 5"/></svg>
+      <p>I work on experimental womenswear, sculptural silhouettes and unconventional construction. I like translating unexpected references into garments, and moving a design from an idea to a thing you can wear.</p>
+      <a class="k-link" href="/about">More about me, my experience and skills</a>
+    </div>
+  </div>
+  <div class="k-wrap">
+    <ul class="k-does k-reveal" aria-label="What I do">
+      <li><img class="k-ink" src="/sketch/pose-easel.webp" alt="Drawing a dress at the easel" loading="lazy"><span>illustration</span></li>
+      <li><img class="k-ink" src="/sketch/pose-drape.webp" alt="Draping cloth on a dress form" loading="lazy"><span>draping</span></li>
+      <li><img class="k-ink" src="/sketch/pose-cut.webp" alt="Cutting red tulle with big scissors" loading="lazy"><span>pattern making</span></li>
+      <li><img class="k-ink" src="/sketch/pose-sketch.webp" alt="Sitting among flat sketches" loading="lazy"><span>tech packs</span></li>
+    </ul>
+    <ul class="k-tools k-reveal" aria-label="Software I use">
+      <li><img class="k-ink" src="/sketch/tool-photoshop.svg" alt="">Photoshop</li><li><img class="k-ink" src="/sketch/tool-illustrator.svg" alt="">Illustrator</li><li><img class="k-ink" src="/sketch/tool-indesign.svg" alt="">InDesign</li><li><img class="k-ink" src="/sketch/tool-figma.svg" alt="">Figma</li><li><img class="k-ink" src="/sketch/tool-procreate.svg" alt="">Procreate</li>
+    </ul>
+  </div>
+</section>
+
+<section class="k-sec" id="contact">
+  <div class="k-wrap k-contact k-reveal">
+    <div>
+      <p class="k-label">Contact</p>
+      <h2 class="k-h2 k-big">Say hello</h2>
+      <span class="k-avail"><i aria-hidden="true"></i>Open to work from January 2027</span>
+      <p class="k-reach"><a class="k-mail" id="mail" href="mailto:work@vaishnavibhosale.com">work@vaishnavibhosale.com<svg class="squig" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 18 1, 30 8, 48 4 S 80 1, 98 5"/></svg></a></p>
+      <p class="k-phone"><a href="tel:+918888342999">+91 8888342999</a></p>
+      <form class="k-form" id="kForm" novalidate>
+        <div class="k-two">
+          <label>First name<input name="first" autocomplete="given-name" required></label>
+          <label>Last name<input name="last" autocomplete="family-name" required></label>
+        </div>
+        <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <input name="website" class="k-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="k-send"><button class="k-btn" type="submit">Send message</button><span class="k-status" id="kStatus" role="status"></span></div>
+      </form>
+    </div>
+    <div class="k-poses-end">
+      <img class="k-pose k-walk k-ink" src="/sketch/pose-carry.webp" alt="" width="708" height="870">
+      <button class="k-cat" id="cat" aria-label="Pet the cat"><img class="k-pose k-ink" src="/sketch/pose-cat.webp" alt="" width="900" height="778"><span class="k-heart" aria-hidden="true">&#9829;</span></button>
+    </div>
+  </div>
+</section>
+b:X
+1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[[["$","$L5",null,{}],["$","main",null,{"className":"sk-home","id":"top","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$6"}}],"$L7"],["$L8"],"$L9"]}],"p":"$@a","v":null,"s":"$b"}}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Ld",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Vaishnavi Bhosale | Fashion Designer"}],["$","meta","1",{"name":"description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer with a curious mind and an eye for the unexpected."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L11","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@12","v":null,"s":"$b"}},"u":"$@13","b":"5ZjtFrpdrvgbs5UrE-O6D"}
+14:I[97367,["$3"],"OutletBoundary"]
+7:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<footer class=\"k-foot\"><div class=\"k-wrap\">\n  <img class=\"k-ink k-rack\" src=\"/sketch/pose-rack.webp\" alt=\"\" loading=\"lazy\" width=\"765\" height=\"778\">\n  <div><span>&copy; 2026 Vaishnavi Bhosale, fashion designer</span><span>Drawn in pencil, stitched together on the web</span></div>\n</div></footer>"}}]
+8:["$","script","script-0",{"src":"/_next/static/chunks/443xar15xi-9n.js","async":true}]
+9:["$","$L14",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]
+13:true
+15:null
+b:300
+b:C
 12:"$undefined"
+a:"$undefined"
