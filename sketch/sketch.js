@@ -17,7 +17,7 @@
 
   function build(btn) {
     const face = btn.querySelector('.k-face'), imgs = {};
-    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp?v=1798410881`; face.appendChild(im); imgs[n] = im; });
+    FACES.forEach((n) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/face-${n}.webp?v=1798411908`; face.appendChild(im); imgs[n] = im; });
     return { btn, face, imgs };
   }
   const views = [build(d.getElementById('buddyGirl'))];
@@ -72,6 +72,7 @@
   // ---- presence: near, away, back, idle ----
   let last = performance.now(), away = false, near = false;
   addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') { last = performance.now(); return; }
     px = e.clientX; last = performance.now(); aim();
     if (away) { away = false; react('happy', 1800, 'you came back!', true); settle(1900); return; }
     if (mood === 'sleepy' || mood === 'bored') { react('surprised', 700, 'oh!', true); settle(800); }
@@ -84,7 +85,7 @@
       near = isNear;
     }
   }, { passive: true });
-  html.addEventListener('pointerleave', () => { away = true; react('sad', 60000, 'come back...', true); });
+  html.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; away = true; react('sad', 60000, 'come back...', true); });
   d.addEventListener('visibilitychange', () => { if (d.hidden) { away = true; setFace('sad'); hold = performance.now() + 60000; } });
   setInterval(() => {
     if (performance.now() < hold) return;
@@ -95,14 +96,18 @@
 
   // ---- poke ----
   let pokes = [];
+  let lastPoke = 0, teaseI = 0;
+  const TEASE = ['again?', 'okay, okay', 'you like that, huh', 'hehe, stop', 'one more and I\u2019ll get mad'];
   function poke(v) {
-    const now = performance.now(); pokes = pokes.filter((t) => now - t < 2500); pokes.push(now); last = now; away = false;
+    const now = performance.now();
+    if (now - lastPoke < 300) return; // a single tap on a touch screen can arrive twice
+    lastPoke = now; pokes = pokes.filter((t) => now - t < 2500); pokes.push(now); last = now; away = false;
     if (!reduce) v.btn.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.06,.9)' }, { transform: 'scale(.97,1.04)' }, { transform: 'scale(1,1)' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
     const n = pokes.length;
     if (n >= 5) { react('angry', 2200, 'hey!! stop it', true); pokes = []; const s = seq; setTimeout(() => { if (s === seq) { react('smug', 1800, 'hmph', true); settle(1900); } }, 2300); }
     else if (n === 1) { react('surprised', 500, '!', true); const s = seq; setTimeout(() => { if (s === seq) { react('happy', 1400, 'hehe', true); settle(1500); } }, 520); }
     else if (n === 2) { react('laugh', 1400, 'that tickles', true); settle(1500); }
-    else { react('sly', 1400, n === 3 ? 'again?' : 'okay, okay', true); settle(1500); }
+    else { react('sly', 1400, TEASE[teaseI++ % TEASE.length], true); settle(1500); }
   }
   views.forEach((v) => v.btn.addEventListener('click', () => poke(v)));
 
