@@ -1,21 +1,110 @@
 1:"$Sreact.fragment"
-b:"/_next/static/chunks/12zzghlqdi8c5.js"
-c:I[68027,["$b"],"default",1]
-:HL["/_next/static/chunks/0lkhbeq2fe4k8.css","style"]
-:HL["/_next/static/chunks/2ng7ttxlid2ss.css","style"]
-:HL["/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/73d7caa89eb7ad55.p.2ybwd62is8lz5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/9f546ef83d92a8fe-s.p.0wv_63afy57i_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/a161139b1ee0bf2e-s.p.3dxr-tv525r79.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/1ggh_bdw5j9h1.css","style"]
-2:T9aa,(function(){
+d:"/_next/static/chunks/3-gkfb79yplgw.js"
+e:I[68027,["$d"],"default",1]
+:HL["/_next/static/chunks/3pbzsekoa6h50.css","style"]
+:HL["/_next/static/chunks/3tgxruig8lisj.css","style"]
+:HL["/_next/static/chunks/0d68gkdwybr3f.css","style"]
+:HL["/_next/static/media/01c94cf8fbf681f0-s.p.0mh0q1hdow45z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/0419842a3170bddd-s.p.0hv5pa9fvdldx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/0590fcc808dfad70-s.p.2rtd4_em2kmrp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/082ee41ee36c6cb9-s.p.3f42frf00l82t.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/08e6f22ea8511917-s.p.1jwaqtabaz-m1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/0d2531bcf6cfbf76-s.p.1rtq36x7rz84k.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/110296e4c98ff059-s.p.30w83po6pjqte.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/11d27e0c6b020d1b-s.p.2aq_x5zo8qukl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/120f12904f2aeafb-s.p.06c_m0aisupbr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/1345402045f4e758-s.p.0sein3sbia7yl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/14625ca9e46993d2-s.p.1oto7bq1wstw1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/14a5c659edb230d3-s.p.36zhr-3iyc0t_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/181e2ea9dd1cefd4-s.p.1a-mlleribx4n.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/1ae9cfa90734a055-s.p.1nbpk8-73d_oc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/1b6089ed2dd4e0d2-s.p.40j30xrne1tay.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/1e6a143ba203c2f5-s.p.3dgdp7v1qvdfw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/2471ddaadae4661f-s.p.3ud9gf32vyxjr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/25c782887ad5a1a0-s.p.3mcuhpjyi5m-5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/261206555d327f62-s.p.071i-7zxz9gi2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/271ba38786d61b9c-s.p.0c49pac54i1ry.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/2a6baea1be9f2924-s.p.2vrfifoe5swj7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/2acf3f76aa14004b-s.p.3axi0fmzhcr48.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/2cce69c81309544d-s.p.0apishbt6ot2x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/33a1a8e5ddadb03c-s.p.1j8bi-_bymyuh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/3ca1d62312b959e4-s.p.0c_kz8whdv8or.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/3fcc03853280f51d-s.p.39i7gisshnir0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/409f8423089d4e42-s.p.2bggcmk0jzdee.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/42b1282c9e0df921-s.p.141x3jy_o2s_c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/43d1c2e90a851281-s.p.2bbg-70eaudbk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/448ee14272ae09b3-s.p.3hmujwi2x_d30.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/47368bbbae51ef4a-s.p.3eb2uesbhz9fa.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/496e0469152bdaec-s.p.1iu-ph6b7b-4t.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/4b0ee21dc0c664b9-s.p.17cwfm6qvzrcp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/4e0e6a0de078a741-s.p.00eqib7ed9sjx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/55890b680808a3c8-s.p.3h4ut7jubgzyn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/5821f53d5eea294c-s.p.26av2_jsbqw2v.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/595759c230bb7007-s.p.0kjbuy1fntxbt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/5e449244076a586f-s.p.30ah9lebvhxwf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/5eaac0f537510a1f-s.p.2u7ia6dg59fw9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/5ed5d4aba87b0c25-s.p.0er-mb7ckf2du.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/5fe2a8508591700b-s.p.2ocgn5f1t_rbs.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/617d09a93cb7456f-s.p.2nleos27rd6dz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/6266fa0e4bb471b8-s.p.23jkk6rr0_8fk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/62fa43726d043064-s.p.3s8bii8asllhp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/676f70e20be099a1-s.p.3gedjnv4zpaja.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/689cf2c51bb5f377-s.p.1hzfxwe0g_4r6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/69e5d2902ee63729-s.p.44z_7ancu-y5w.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/7033e8073364e97f-s.p.3fholbloho3ce.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/71779e2ed4fefeef-s.p.40ou3re1-vfex.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/72992606aa1eff32-s.p.16kneh1k30jk1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/742fb10c13ce15d1-s.p.2qbe9lbhqfc7x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/7519f57e6e9a51cf-s.p.3b52kuw3s317p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/75b6663aac909b01-s.p.008y3w7hox3jm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/79fae0d7d3a1219a-s.p.3p1t1rei93fh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/7cf54209961acc98-s.p.1ew488432_xl1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/7e407ccab38b34c6-s.p.2z06xqu30airl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/7e5f8ae53fcfeedf-s.p.2w3jr8on308z4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/81b237579443385c-s.p.34hb9edh362c2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/827213864f470dc8-s.p.04cq_wu1aeppn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/8a81bcf445cfe4f5-s.p.1tz91wep1x4gt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/8c562389aaed00d3-s.p.30j5qaj7faer7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/9a9f1fde2fd98b71-s.p.2213uwbx3dwca.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/9c69cb991abf5e46-s.p.0q-k4db4rpss1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/9cba3f82c85d2cb7-s.p.16wdtjxottyq5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/9d4960ca372884be-s.p.18v5fvstyihp3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/9f42920a8fd20c82-s.p.17w4vje8-ipgt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ae3f87d5b253c387-s.p.3e9hq8x9jcw5f.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/b1a73396b6fc488b-s.p.2pxhm5vwfw62e.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/b2df8823f08e6e68-s.p.3m5ws44fh70q_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/b4a7bba880f1b60b-s.p.2hn01u8byatk2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/c6105ccd7e392e0c-s.p.3wwjw6hl4fb2d.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/c6c6a87bf9eec2de-s.p.1x-bwd_pke8d1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/cccbfe5fe147e7e9-s.p.3bu5-yd8kl91o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ce7f1e0b797c84cd-s.p.44vfzu3s8d0o-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d209cd80b71371cc-s.p.099ncwluo1pwv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d2ba195be2b29614-s.p.1s9qu896-qyi0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d382ef182e7a699f-s.p.0v1eac1x8dybe.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d5d24d76f75e2625-s.p.1sj2vuw194_rx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d88ccb22fd1d957f-s.p.2d4wovlvb57bc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d934495f0b7b510d-s.p.1l7dnuyk6zhsk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d9477995a157a5c2-s.p.1-31cv4hlnr44.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/e270a6bcba659bd0-s.p.2brx1eskz0krx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/e2916ec5df29830e-s.p.1otlbanmpt5tq.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ed377fb27a3e5b03-s.p.0ha4tyojtkydt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/eeb0da60cc1e7831-s.p.3ij7sxvma5f83.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ef41811ae03aa2c1-s.p.23t_b7b8id_jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ef55db968128c3f4-s.p.3br1yix7oid_s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/f686c2d2bbc266c6-s.p.434e-nz-wzhqd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/f872f3d966eabbf6-s.p.3k92o99w2r654.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/fe11330d7288a9ae-s.p.08unp-5_f1nmc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/fe2707e01f0385c2-s.p.0rzafts9fhw6x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/sketch/f-26.webp?v=1798494819","image",{"fetchPriority":"high"}]
+2:T8fc,(function(){
 var d=document.documentElement;
-try{if('scrollRestoration' in history)history.scrollRestoration='manual';var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],nt=nv?nv.type:'';var back=nt==='reload'||nt==='back_forward'||/[?&]fresh=/.test(location.search);var hh=location.hash.slice(1),home=location.pathname==='/'||location.pathname==='/index.html';if(home&&!back&&(hh==='work'||hh==='contact'))sessionStorage.setItem('goto',hh);if((location.hash&&!(home&&(hh==='work'||hh==='contact')))||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname+(home&&(hh==='work'||hh==='contact')&&!/[?&]fresh=/.test(location.search)?'#'+hh:''));window.scrollTo(0,0);var sv=back&&JSON.parse(sessionStorage.getItem('scroll:'+location.pathname)||'null');if(sv&&sv.y>2){window.__restoreScroll=sv;d.setAttribute('data-restoring','');setTimeout(function(){d.removeAttribute('data-restoring')},2500);}}catch(e){}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],nt=nv?nv.type:'';var back=nt==='reload'||nt==='back_forward'||/[?&]fresh=/.test(location.search);var hh=location.hash.slice(1),home=location.pathname==='/'||location.pathname==='/index.html';if((location.hash&&!home)||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname+(home&&(hh==='work'||hh==='contact')&&!/[?&]fresh=/.test(location.search)?'#'+hh:''));if(!(home&&location.hash))window.scrollTo(0,0);var sv=back&&JSON.parse(sessionStorage.getItem('scroll:'+location.pathname)||'null');if(sv&&sv.y>2){window.__restoreScroll=sv;d.setAttribute('data-restoring','');setTimeout(function(){d.removeAttribute('data-restoring')},2500);}}catch(e){}
 window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/')>-1){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());}}catch(x){}}},true);
 window.addEventListener('load',function(){setTimeout(function(){
 if(!d.hasAttribute('data-ready')){try{if(!sessionStorage.getItem('chunk-reload')){sessionStorage.setItem('chunk-reload','1');location.replace(location.pathname+'?fresh='+Date.now());return;}}catch(x){}}
 setTimeout(function(){try{sessionStorage.removeItem('chunk-reload')}catch(x){}},10000);},4000)});
-try{if((location.pathname==='/'||location.pathname==='/index.html')&&sessionStorage.getItem('goto')){d.setAttribute('data-goto','');setTimeout(function(){d.removeAttribute('data-goto')},5000);var st=document.createElement('style');st.textContent='html[data-goto] body>:not(#loader-root){opacity:0!important}';document.head.appendChild(st);}}catch(e){}
+try{if(false){d.setAttribute('data-goto','');setTimeout(function(){d.removeAttribute('data-goto')},5000);var st=document.createElement('style');st.textContent='html[data-goto] body>:not(#loader-root){opacity:0!important}';document.head.appendChild(st);}}catch(e){}
 d.setAttribute('data-intro','');setTimeout(function(){d.removeAttribute('data-intro')},3000);
 })();(function(){
 var d=document.documentElement,w=window.innerWidth,h=window.innerHeight;
@@ -23,17 +112,17 @@ var p=window.matchMedia('(max-aspect-ratio: 11/10)').matches;
 var s=p?Math.min(w/450,h/920):Math.min(w/1795,h/1204);
 var ns=p?Math.min(1,(w-24)/506):Math.min(1,Math.max(s,0.62));
 d.style.setProperty('--s',String(s));d.style.setProperty('--cs',String(Math.min(w/1795,1.25)));d.style.setProperty('--ns',String(ns));
-})()3:T94d,<div class="loader" aria-hidden="false">
+})()3:T943,<div class="loader" aria-hidden="false">
 <p class="ld-name">Vaishnavi Bhosale</p>
 <div class="ld-tape" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 <div class="ld-ticks"></div><div class="ld-ticks ld-fill"></div>
-<span style="left:16.667%">10</span><span style="left:33.333%">20</span><span style="left:50%">30</span><span style="left:66.667%">40</span><span style="left:83.333%">50</span>
+<span style="left:20%">20</span><span style="left:40%">40</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span>
 </div>
 </div>
 <script>(function(){
 var R=document.getElementById('loader-root'),L=R&&R.firstElementChild,d=document.documentElement;if(!L)return;
 var path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/',home=path==='/'||path==='/index';
-var N={'/casa':'Casa Reimagined','/cosplay':'Lady Macbeth','/showtime':'Showtime Secrets','/blanco':'Blanco internship','/about':'About'};
+var N={'/casa':'Casa Reimagined','/jewellery':'Objects of Ornament','/cosplay':'Lady Macbeth','/blanco':'Blanco internship','/about':'About'};
 L.querySelector('.ld-name').textContent=N[path]||'Vaishnavi Bhosale';
 var bar=L.querySelector('.ld-tape'),s={dom:0,fonts:0,ready:0,load:0},done=false;
 function set(){var v=Math.round((s.dom*.15+s.fonts*.2+s.ready*.3+s.load*.35)*100);L.style.setProperty('--p',v+'%');bar.setAttribute('aria-valuenow',v);}
@@ -51,34 +140,39 @@ document.addEventListener('DOMContentLoaded',function(){s.dom=1;check();});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){s.fonts=1;check();});else s.fonts=1;
 window.addEventListener('load',function(){s.dom=s.load=1;check();});
 setTimeout(finish,8000);
-})()</script>7:X
-8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
-5:[["children",{"s":"wow","h":512,"d":{"r":"$L6","p":false,"v":"$7"},"c":"$Q8"}]]
-0:{"P":null,"c":["","wow"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0lkhbeq2fe4k8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2ng7ttxlid2ss.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"_821E0G_variable SvHnJW_variable MTCFnW_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld","$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ppCFXY9dRd002bJ_NGh9S"}
-f:I[39756,["$b"],"default"]
-10:I[37457,["$b"],"default"]
-11:"/_next/static/chunks/117ro10rn5b7l.js"
-12:"/_next/static/chunks/1po1fyy3sbbhx.js"
-13:"/_next/static/chunks/3uk0ixx2cxe8x.js"
-14:"/_next/static/chunks/0vav36qajs5fd.js"
-15:I[47420,["$b","$11","$12","$13","$14"],"default"]
-16:I[49668,["$b","$11","$12","$13","$14"],"default"]
-17:I[42724,["$b","$11","$12","$13","$14"],"default"]
-18:I[16627,["$b","$11","$12","$13","$14"],"default"]
-19:I[97367,["$b"],"OutletBoundary"]
-1a:"$Sreact.suspense"
-1c:"ViewportBoundary"
-1d:I[97367,["$b"],"$1c"]
-1f:"MetadataBoundary"
-20:I[97367,["$b"],"$1f"]
-4:["$","$Lf",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L10",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]
-6:["$","$1","c",{"children":[null,["$","$Lf",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L10",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-9:["$","$1","c",{"children":[["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{"page":"project"}],["$","main",null,{"className":"OWaewG_variable","children":["$","$L18",null,{}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ggh_bdw5j9h1.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/117ro10rn5b7l.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1po1fyy3sbbhx.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/3uk0ixx2cxe8x.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/0vav36qajs5fd.js","async":true,"nonce":"$undefined"}]],["$","$L19",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]]}]
-a:["$","$1","h",{"children":[null,["$","$L1d",null,{"children":"$L1e"}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":"$L21"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
-d:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0lkhbeq2fe4k8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-e:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2ng7ttxlid2ss.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-7:C
-1e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
-22:I[27201,["$b"],"IconMark"]
-1b:null
-21:[["$","title","0",{"children":"Puppet of Tech | Wearable Art for WOW | Vaishnavi Bhosale"}],["$","meta","1",{"name":"description","content":"Puppet of Tech, a work of wearable art by Vaishnavi Bhosale for the World of WearableArt Avant-garde brief: a lantern cage of hand painted bamboo joined with heat shrink tubes, a halter of white cables, and the idea that AI is the new puppeteer."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L22","3",{}]]
+})()</script>9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lb","p":false,"v":null}}]]
+7:[["children",{"s":"wow","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","wow"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3tgxruig8lisj.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0d68gkdwybr3f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3-gkfb79yplgw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"eosBYq_variable _7c4RXG_variable JEYfIq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","link",null,{"rel":"preload","as":"image","href":"/sketch/f-26.webp?v=1798494819","fetchPriority":"high"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Lc","p":false,"v":null}},"m":"$undefined","G":["$e",["$Lf","$L10","$L11"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"d3nb6WdwCykB0Qg8JX2n1"}
+12:I[39756,["$d"],"default"]
+13:I[37457,["$d"],"default"]
+14:I[79520,["$d"],""]
+15:"/_next/static/chunks/2b4dznpazstsu.js"
+16:"/_next/static/chunks/02zzn_qpwuv-_.js"
+17:"/_next/static/chunks/05dx-gffr75sx.js"
+18:"/_next/static/chunks/2xyax1vk8xiii.js"
+19:"/_next/static/chunks/3o538vp15it0e.js"
+1a:I[47420,["$d","$15","$16","$17","$18","$19"],"default"]
+1b:I[49668,["$d","$15","$16","$17","$18","$19"],"default"]
+1c:I[42724,["$d","$15","$16","$17","$18","$19"],"default"]
+1d:I[16627,["$d","$15","$16","$17","$18","$19"],"default"]
+1e:I[97367,["$d"],"OutletBoundary"]
+1f:"$Sreact.suspense"
+21:"ViewportBoundary"
+22:I[97367,["$d"],"$21"]
+24:"MetadataBoundary"
+25:I[97367,["$d"],"$24"]
+4:["$","$L12",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L13",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]
+5:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<div class=\"k-buddy\" id=\"buddy\" aria-hidden=\"true\">\n  <span class=\"k-say\" id=\"buddySay\"></span>\n  <button class=\"k-girl k-bob\" id=\"buddyGirl\" tabindex=\"-1\" aria-label=\"Poke\"><span class=\"k-face\"></span></button>\n</div>"}}]
+6:["$","$L14",null,{"src":"/sketch/sketch.js?v=1798494819","strategy":"afterInteractive"}]
+8:["$","$1","c",{"children":[null,["$","$L12",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L13",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[["$","$L1a",null,{"children":[["$","$L1b",null,{}],["$","$L1c",null,{"page":"project"}],["$","main",null,{"children":["$","$L1d",null,{}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2b4dznpazstsu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/02zzn_qpwuv-_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/05dx-gffr75sx.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/2xyax1vk8xiii.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/3o538vp15it0e.js","async":true,"nonce":"$undefined"}]],["$","$L1e",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]]}]
+c:["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":"$L26"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+10:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3tgxruig8lisj.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+11:["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0d68gkdwybr3f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+9:C
+23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
+27:I[27201,["$d"],"IconMark"]
+20:null
+26:[["$","title","0",{"children":"Puppet of Tech | Avant-Garde Wearable Art by Vaishnavi Bhosale"}],["$","meta","1",{"name":"description","content":"Puppet of Tech, a work of wearable art by Vaishnavi Bhosale for the World of WearableArt Avant-garde brief: a lantern cage of hand painted bamboo joined with heat shrink tubes, a halter of white cables, and the idea that AI is the new puppeteer."}],["$","link","2",{"rel":"canonical","href":"https://vaishnavibhosale.com/wow"}],["$","meta","3",{"property":"og:title","content":"Puppet of Tech | Avant-Garde Wearable Art by Vaishnavi Bhosale"}],["$","meta","4",{"property":"og:description","content":"Puppet of Tech, a work of wearable art by Vaishnavi Bhosale for the World of WearableArt Avant-garde brief: a lantern cage of hand painted bamboo joined with heat shrink tubes, a halter of white cables, and the idea that AI is the new puppeteer."}],["$","meta","5",{"property":"og:url","content":"https://vaishnavibhosale.com/wow"}],["$","meta","6",{"property":"og:site_name","content":"Vaishnavi Bhosale"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://vaishnavibhosale.com/og/wow.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Puppet of Tech | Avant-Garde Wearable Art by Vaishnavi Bhosale"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Puppet of Tech | Avant-Garde Wearable Art by Vaishnavi Bhosale"}],["$","meta","15",{"name":"twitter:description","content":"Puppet of Tech, a work of wearable art by Vaishnavi Bhosale for the World of WearableArt Avant-garde brief: a lantern cage of hand painted bamboo joined with heat shrink tubes, a halter of white cables, and the idea that AI is the new puppeteer."}],["$","meta","16",{"name":"twitter:image","content":"https://vaishnavibhosale.com/og/wow.jpg"}],["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L27","18",{}]]
