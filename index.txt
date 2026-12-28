@@ -2,8 +2,8 @@
 a:"/_next/static/chunks/3-gkfb79yplgw.js"
 b:I[68027,["$a"],"default",1]
 :HL["/_next/static/chunks/3pbzsekoa6h50.css","style"]
-:HL["/_next/static/chunks/12lbq9i13k6i4.css","style"]
-:HL["/_next/static/chunks/0w4ns2yli0-x0.css","style"]
+:HL["/_next/static/chunks/2fnkmesj8hrs0.css","style"]
+:HL["/_next/static/chunks/0d68gkdwybr3f.css","style"]
 :HL["/_next/static/media/01c94cf8fbf681f0-s.p.0mh0q1hdow45z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/0419842a3170bddd-s.p.0hv5pa9fvdldx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/0590fcc808dfad70-s.p.2rtd4_em2kmrp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -96,6 +96,7 @@ b:I[68027,["$a"],"default",1]
 :HL["/_next/static/media/f872f3d966eabbf6-s.p.3k92o99w2r654.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fe11330d7288a9ae-s.p.08unp-5_f1nmc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fe2707e01f0385c2-s.p.0rzafts9fhw6x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/sketch/f-26.webp?v=1798494819","image",{"fetchPriority":"high"}]
 2:T8fc,(function(){
 var d=document.documentElement;
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],nt=nv?nv.type:'';var back=nt==='reload'||nt==='back_forward'||/[?&]fresh=/.test(location.search);var hh=location.hash.slice(1),home=location.pathname==='/'||location.pathname==='/index.html';if((location.hash&&!home)||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname+(home&&(hh==='work'||hh==='contact')&&!/[?&]fresh=/.test(location.search)?'#'+hh:''));if(!(home&&location.hash))window.scrollTo(0,0);var sv=back&&JSON.parse(sessionStorage.getItem('scroll:'+location.pathname)||'null');if(sv&&sv.y>2){window.__restoreScroll=sv;d.setAttribute('data-restoring','');setTimeout(function(){d.removeAttribute('data-restoring')},2500);}}catch(e){}
@@ -111,7 +112,7 @@ var p=window.matchMedia('(max-aspect-ratio: 11/10)').matches;
 var s=p?Math.min(w/450,h/920):Math.min(w/1795,h/1204);
 var ns=p?Math.min(1,(w-24)/506):Math.min(1,Math.max(s,0.62));
 d.style.setProperty('--s',String(s));d.style.setProperty('--cs',String(Math.min(w/1795,1.25)));d.style.setProperty('--ns',String(ns));
-})()3:T943,<div class="loader" aria-hidden="false">
+})()3:T93f,<div class="loader" aria-hidden="false">
 <p class="ld-name">Vaishnavi Bhosale</p>
 <div class="ld-tape" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 <div class="ld-ticks"></div><div class="ld-ticks ld-fill"></div>
@@ -121,7 +122,7 @@ d.style.setProperty('--s',String(s));d.style.setProperty('--cs',String(Math.min(
 <script>(function(){
 var R=document.getElementById('loader-root'),L=R&&R.firstElementChild,d=document.documentElement;if(!L)return;
 var path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/',home=path==='/'||path==='/index';
-var N={'/casa':'Casa Reimagined','/jewellery':'Objects of Ornament','/cosplay':'Lady Macbeth','/blanco':'Blanco internship','/about':'About'};
+var N={'/casa':'Casa Reimagined','/jewellery':'Jewellery in 3D','/cosplay':'Lady Macbeth','/blanco':'Blanco internship','/about':'About'};
 L.querySelector('.ld-name').textContent=N[path]||'Vaishnavi Bhosale';
 var bar=L.querySelector('.ld-tape'),s={dom:0,fonts:0,ready:0,load:0},done=false;
 function set(){var v=Math.round((s.dom*.15+s.fonts*.2+s.ready*.3+s.load*.35)*100);L.style.setProperty('--p',v+'%');bar.setAttribute('aria-valuenow',v);}
@@ -140,11 +141,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){s.f
 window.addEventListener('load',function(){s.dom=s.load=1;check();});
 setTimeout(finish,8000);
 })()</script>7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
-0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/12lbq9i13k6i4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0w4ns2yli0-x0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3-gkfb79yplgw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"eosBYq_variable _7c4RXG_variable JEYfIq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc","$Ld","$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"X4-zjE46m36JtD-scQ8FQ"}
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2fnkmesj8hrs0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0d68gkdwybr3f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3-gkfb79yplgw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"eosBYq_variable _7c4RXG_variable JEYfIq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","link",null,{"rel":"preload","as":"image","href":"/sketch/f-26.webp?v=1798494819","fetchPriority":"high"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc","$Ld","$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"p1D-9XhdujRMncX8V46VB"}
 f:I[39756,["$a"],"default"]
 10:I[37457,["$a"],"default"]
 11:I[79520,["$a"],""]
-12:"/_next/static/chunks/3931hhwiyy3f3.js"
+12:"/_next/static/chunks/2xyax1vk8xiii.js"
 13:I[42724,["$a","$12"],"default"]
 18:"ViewportBoundary"
 19:I[97367,["$a"],"$18"]
@@ -153,8 +154,8 @@ f:I[39756,["$a"],"default"]
 1d:"$Sreact.suspense"
 4:["$","$Lf",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L10",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]
 5:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<div class=\"k-buddy\" id=\"buddy\" aria-hidden=\"true\">\n  <span class=\"k-say\" id=\"buddySay\"></span>\n  <button class=\"k-girl k-bob\" id=\"buddyGirl\" tabindex=\"-1\" aria-label=\"Poke\"><span class=\"k-face\"></span></button>\n</div>"}}]
-6:["$","$L11",null,{"src":"/sketch/sketch.js?v=1798493400","strategy":"afterInteractive"}]
-14:T2399,
+6:["$","$L11",null,{"src":"/sketch/sketch.js?v=1798494819","strategy":"afterInteractive"}]
+14:T2619,
 <div class="k-wrap">
   <section class="k-hero">
     <div>
@@ -189,31 +190,31 @@ f:I[39756,["$a"],"default"]
         <h2 class="k-h2">Things I&rsquo;ve made</h2>
         <svg class="k-uline" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8 C 30 3, 60 11, 90 6 S 130 3, 147 7"/></svg>
       </div>
-      <img class="k-pose k-work-pose k-ink" src="/sketch/pose-lying.webp?v=1798489569" alt="" width="1200" height="944">
+      <img loading="lazy" decoding="async" class="k-pose k-work-pose k-ink" src="/sketch/pose-lying.webp?v=1798494819" alt="" width="1200" height="944">
     </div>
     <ol class="k-grid">
       <li class="k-card k-reveal" data-react="Lady Macbeth"><a href="/cosplay">
-        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/mac0.webp?v=1798489569" alt="The final Lady Macbeth garment from the photoshoot: a red and black corseted gown" loading="lazy"></figure></div>
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/mac0.webp?v=1798494819" alt="The final Lady Macbeth garment from the photoshoot: a red and black corseted gown" loading="lazy"></figure></div>
         <div class="k-cap"><div class="k-top"><h3>Lady Macbeth</h3><span class="k-no">no. 1</span></div><p class="k-meta"><span class="k-kind">Narrative Fashion Collection</span><span class="k-year">2025</span></p><p class="k-concept">A noblewoman&rsquo;s ambition, from regal dominance to psychological decay.</p></div></a></li>
       <li class="k-card k-reveal" data-react="Casa Reimagined"><a href="/casa">
-        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/casa0.webp?v=1798489569" alt="The final Casa Reimagined garment, worn full length" loading="lazy"></figure></div>
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/casa0.webp?v=1798494819" alt="The final Casa Reimagined garment, worn full length" loading="lazy"></figure></div>
         <div class="k-cap"><div class="k-top"><h3>Casa Reimagined</h3><span class="k-no">no. 2</span></div><p class="k-meta"><span class="k-kind">High Fashion Collection</span><span class="k-year">2026</span></p><p class="k-concept">A high fashion collection on the details of Casa Batll&oacute; that people walk past.</p></div></a></li>
       <li class="k-card k-reveal" data-react="Puppet of Tech"><a href="/wow">
-        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/wow0.webp?v=1798489569" alt="Puppet of Tech garment on a model suspended by strings" loading="lazy"></figure></div>
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/wow0.webp?v=1798494819" alt="Puppet of Tech garment on a model suspended by strings" loading="lazy"></figure></div>
         <div class="k-cap"><div class="k-top"><h3>Puppet of Tech</h3><span class="k-no">no. 3</span></div><p class="k-meta"><span class="k-kind">Avant-Garde Wearable Art</span><span class="k-year">2026</span></p><p class="k-concept">Wearable art for World of WearableArt: a bamboo cage and a halter of white cables, on strings.</p></div></a></li>
       <li class="k-card k-reveal" data-react="Blanco internship"><a href="/blanco">
-        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/bl0.webp?v=1798489569" alt="The embroidered raglan shirt from the Blanco internship, with beaded koi embroidery across the shoulders" loading="lazy"></figure></div>
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/bl0.webp?v=1798494819" alt="The embroidered raglan shirt from the Blanco internship, with beaded koi embroidery across the shoulders" loading="lazy"></figure></div>
         <div class="k-cap"><div class="k-top"><h3>Blanco internship</h3><span class="k-no">no. 4</span></div><p class="k-meta"><span class="k-kind">Fashion Design &amp; Retail Experience</span><span class="k-year">2026</span></p><p class="k-concept">Two months at a bespoke menswear house, from the cutting table to the shop floor.</p></div></a></li>
-      <li class="k-card k-reveal" data-react="Casa Reimagined: Objects of Ornament"><a href="/jewellery">
-        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/jewel0.webp?v=1798489569" alt="A gold ring, drop earrings and a ginkgo hair comb, modelled in 3D" loading="lazy"></figure></div>
-        <div class="k-cap"><div class="k-top"><h3>Casa Reimagined: Objects of Ornament</h3><span class="k-no">no. 5</span></div><p class="k-meta"><span class="k-kind">3D Accessories &amp; Product Design</span><span class="k-year">2026</span></p><p class="k-concept">An exploration of architecture translated into wearable accessories through 3D modelling.</p></div></a></li>
+      <li class="k-card k-reveal" data-react="Jewellery in 3D"><a href="/jewellery">
+        <div class="k-sheet"><span class="k-tape"></span><figure><img src="/sketch/jewel0.webp?v=1798494819" alt="A gold ring, drop earrings and a ginkgo hair comb, modelled in 3D" loading="lazy"></figure></div>
+        <div class="k-cap"><div class="k-top"><h3>Jewellery in 3D</h3><span class="k-no">no. 5</span></div><p class="k-meta"><span class="k-kind">3D Accessories &amp; Product Design</span><span class="k-year">2026</span></p><p class="k-concept">A ring, drop earrings and a hair comb, modelled in Blender to go with Casa Reimagined.</p></div></a></li>
     </ol>
   </div>
 </section>
 
 <section class="k-sec" id="about">
   <div class="k-wrap k-about k-reveal" data-think>
-    <img class="k-pose k-ink k-about-pose" src="/sketch/pose-blazer.webp?v=1798489569" alt="Vaishnavi in a black blazer, looking pleased with herself" width="643" height="885">
+    <img loading="lazy" decoding="async" class="k-pose k-ink k-about-pose" src="/sketch/pose-blazer.webp?v=1798494819" alt="Vaishnavi in a black blazer, looking pleased with herself" width="643" height="885">
     <div>
       <p class="k-label">About</p>
       <h2 class="k-h2">Form, function, material, story</h2>
@@ -224,13 +225,13 @@ f:I[39756,["$a"],"default"]
   </div>
   <div class="k-wrap">
     <ul class="k-does k-reveal" aria-label="What I do">
-      <li><img class="k-ink" src="/sketch/pose-easel.webp?v=1798489569" alt="Drawing a dress at the easel" loading="lazy"><span>illustration</span></li>
-      <li><img class="k-ink" src="/sketch/pose-drape.webp?v=1798489569" alt="Draping cloth on a dress form" loading="lazy"><span>draping</span></li>
-      <li><img class="k-ink" src="/sketch/pose-cut.webp?v=1798489569" alt="Cutting red tulle with big scissors" loading="lazy"><span>pattern making</span></li>
-      <li><img class="k-ink" src="/sketch/pose-sketch.webp?v=1798489569" alt="Sitting among flat sketches" loading="lazy"><span>tech packs</span></li>
+      <li><img class="k-ink" src="/sketch/pose-easel.webp?v=1798494819" alt="Drawing a dress at the easel" loading="lazy"><span>illustration</span></li>
+      <li><img class="k-ink" src="/sketch/pose-drape.webp?v=1798494819" alt="Draping cloth on a dress form" loading="lazy"><span>draping</span></li>
+      <li><img class="k-ink" src="/sketch/pose-cut.webp?v=1798494819" alt="Cutting red tulle with big scissors" loading="lazy"><span>pattern making</span></li>
+      <li><img class="k-ink" src="/sketch/pose-sketch.webp?v=1798494819" alt="Sitting among flat sketches" loading="lazy"><span>tech packs</span></li>
     </ul>
     <ul class="k-tools k-reveal" aria-label="Software I use">
-      <li><img class="k-ink" src="/sketch/tool-photoshop.svg?v=1798489569" alt="">Photoshop</li><li><img class="k-ink" src="/sketch/tool-illustrator.svg?v=1798489569" alt="">Illustrator</li><li><img class="k-ink" src="/sketch/tool-indesign.svg?v=1798489569" alt="">InDesign</li><li><img class="k-ink" src="/sketch/tool-figma.svg?v=1798489569" alt="">Figma</li><li><img class="k-ink" src="/sketch/tool-procreate.svg?v=1798489569" alt="">Procreate</li>
+      <li><img loading="lazy" decoding="async" class="k-ink" src="/sketch/tool-photoshop.svg?v=1798494819" alt="">Photoshop</li><li><img loading="lazy" decoding="async" class="k-ink" src="/sketch/tool-illustrator.svg?v=1798494819" alt="">Illustrator</li><li><img loading="lazy" decoding="async" class="k-ink" src="/sketch/tool-indesign.svg?v=1798494819" alt="">InDesign</li><li><img loading="lazy" decoding="async" class="k-ink" src="/sketch/tool-figma.svg?v=1798494819" alt="">Figma</li><li><img loading="lazy" decoding="async" class="k-ink" src="/sketch/tool-procreate.svg?v=1798494819" alt="">Procreate</li>
     </ul>
   </div>
 </section>
@@ -239,36 +240,36 @@ f:I[39756,["$a"],"default"]
   <div class="k-wrap k-contact k-reveal">
     <div>
       <h2 class="k-h2">Contact me</h2>
-      <span class="k-avail"><i aria-hidden="true"></i>Open to work from January 2027</span>
-      <p class="k-reach"><a class="k-mail" id="mail" href="mailto:work@vaishnavibhosale.com">work@vaishnavibhosale.com<svg class="squig" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 18 1, 30 8, 48 4 S 80 1, 98 5"/></svg></a></p>
-      <p class="k-phone"><a href="tel:+918888342999">+91 8888342999</a></p>
+      <span class="k-avail"><i aria-hidden="true"></i>Open to junior fashion design roles, internships and collaborations from January 2027</span>
+      <p class="k-reach"><a class="k-mail" id="mail" href="mailto:work@vaishnavibhosale.com?subject=Hello%20Vaishnavi">work@vaishnavibhosale.com<svg class="squig" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 18 1, 30 8, 48 4 S 80 1, 98 5"/></svg></a></p>
+      <p class="k-phone"><a href="tel:+918888342999">+91 8888342999</a><a class="k-wa" href="https://wa.me/918888342999?text=Hi%20Vaishnavi%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20an%20opportunity." target="_blank" rel="noopener">Message on WhatsApp</a></p>
       <form class="k-form" id="kForm" novalidate>
         <div class="k-two">
           <label>First name<input name="first" autocomplete="given-name" required></label>
           <label>Last name<input name="last" autocomplete="family-name" required></label>
         </div>
         <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
-        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <label>Tell me a little about the opportunity<textarea name="message" rows="4" required placeholder="The role, the project or the idea, and when it starts"></textarea></label>
         <input name="website" class="k-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="k-send"><button class="k-btn" type="submit">Send message</button><span class="k-status" id="kStatus" role="status"></span></div>
       </form>
     </div>
     <div class="k-poses-end">
-      <img class="k-pose k-walk k-ink" src="/sketch/pose-carry.webp?v=1798489569" alt="" width="708" height="870">
-      <button class="k-cat" id="cat" aria-label="Pet the cat"><img class="k-pose k-ink" src="/sketch/pose-cat.webp?v=1798489569" alt="" width="900" height="778"><span class="k-heart" aria-hidden="true">&#9829;</span></button>
+      <img loading="lazy" decoding="async" class="k-pose k-walk k-ink" src="/sketch/pose-carry.webp?v=1798494819" alt="" width="708" height="870">
+      <button class="k-cat" id="cat" aria-label="Pet the cat"><img loading="lazy" decoding="async" class="k-pose k-ink" src="/sketch/pose-cat.webp?v=1798494819" alt="" width="900" height="778"><span class="k-heart" aria-hidden="true">&#9829;</span></button>
     </div>
   </div>
 </section>
 8:["$","$1","c",{"children":[[["$","$L13",null,{}],["$","main",null,{"className":"sk-home","id":"top","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$14"}}],"$L15"],["$L16"],"$L17"]}]
 9:["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":"$L1e"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
 c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-d:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/12lbq9i13k6i4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-e:["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0w4ns2yli0-x0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+d:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2fnkmesj8hrs0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+e:["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0d68gkdwybr3f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 1f:I[97367,["$a"],"OutletBoundary"]
-15:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<footer class=\"k-foot\"><div class=\"k-wrap\">\n  <img class=\"k-ink k-rack\" src=\"/sketch/pose-rack.webp?v=1798489569\" alt=\"\" loading=\"lazy\" width=\"765\" height=\"778\">\n  <div><span>&copy; 2026 Vaishnavi Bhosale, fashion designer</span><a class=\"k-footcv\" href=\"/cv/Vaishnavi-Bhosale-CV.pdf\" download>Download CV &darr;</a><span>Drawn in pencil, stitched together on the web</span></div>\n</div></footer>"}}]
-16:["$","script","script-0",{"src":"/_next/static/chunks/3931hhwiyy3f3.js","async":true,"nonce":"$undefined"}]
+15:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<footer class=\"k-foot\"><div class=\"k-wrap\">\n  <img class=\"k-ink k-rack\" src=\"/sketch/pose-rack.webp?v=1798494819\" alt=\"\" loading=\"lazy\" width=\"765\" height=\"778\">\n  <div><span>&copy; 2026 Vaishnavi Bhosale, fashion designer</span><span>Drawn in pencil, stitched together on the web</span></div>\n</div></footer>"}}]
+16:["$","script","script-0",{"src":"/_next/static/chunks/2xyax1vk8xiii.js","async":true,"nonce":"$undefined"}]
 17:["$","$L1f",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
 21:I[27201,["$a"],"IconMark"]
-1e:[["$","title","0",{"children":"Vaishnavi Bhosale | Fashion Designer"}],["$","meta","1",{"name":"description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer with a curious mind and an eye for the unexpected."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L21","3",{}]]
+1e:[["$","title","0",{"children":"Vaishnavi Bhosale | Fashion Designer & Creative Portfolio"}],["$","meta","1",{"name":"description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer and illustrator: narrative and high fashion collections, wearable art, a bespoke menswear internship and jewellery modelled in 3D."}],["$","link","2",{"rel":"canonical","href":"https://vaishnavibhosale.com"}],["$","meta","3",{"property":"og:title","content":"Vaishnavi Bhosale | Fashion Designer & Creative Portfolio"}],["$","meta","4",{"property":"og:description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer and illustrator: narrative and high fashion collections, wearable art, a bespoke menswear internship and jewellery modelled in 3D."}],["$","meta","5",{"property":"og:url","content":"https://vaishnavibhosale.com"}],["$","meta","6",{"property":"og:site_name","content":"Vaishnavi Bhosale"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://vaishnavibhosale.com/og/home.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Vaishnavi Bhosale | Fashion Designer & Creative Portfolio"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Vaishnavi Bhosale | Fashion Designer & Creative Portfolio"}],["$","meta","15",{"name":"twitter:description","content":"Portfolio of Vaishnavi Bhosale, a fashion designer and illustrator: narrative and high fashion collections, wearable art, a bespoke menswear internship and jewellery modelled in 3D."}],["$","meta","16",{"name":"twitter:image","content":"https://vaishnavibhosale.com/og/home.jpg"}],["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L21","18",{}]]
 20:null
