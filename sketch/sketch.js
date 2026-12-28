@@ -30,7 +30,7 @@
 
   // faces load when first needed (and quietly in the background once the page has settled)
   function img(v, k) {
-    if (!v.imgs[k]) { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/f-${k}.webp?v=1798489068`; v.face.appendChild(im); v.imgs[k] = im; }
+    if (!v.imgs[k]) { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/f-${k}.webp?v=1798489207`; v.face.appendChild(im); v.imgs[k] = im; }
     return v.imgs[k];
   }
   function build(btn) { return { btn, face: btn.querySelector('.k-face'), imgs: {} }; }
