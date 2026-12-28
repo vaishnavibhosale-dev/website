@@ -32,9 +32,9 @@ const CHAPTERS: { id: string; label: string; key: Key }[] = [
   { id: "pt-concept", label: "The concept", key: { field: "ink", photo: 0, build: 1, organza: 1, face: 2, x: -1, zoom: 1, cables: 0 } },
   { id: "pt-mood", label: "Mood and palette", key: { field: "slate", photo: 0, build: 1, organza: 1, face: 3, x: 1, zoom: 1, cables: 0 } },
   { id: "pt-boards", label: "Silhouette and material", key: { field: "navy", photo: 0, build: 1, organza: 1, face: 4, x: -1, zoom: 1 } },
-  { id: "pt-sketch", label: "Sketches", key: { field: "paper", photo: 0, build: 1, organza: 0.7, face: 5, x: 1, zoom: 0.45, y: 0.33, ty: 0.3 } },
-  { id: "pt-structure", label: "Structure", key: { field: "paper", photo: 0, build: 1, organza: 0.6, face: 6, x: -1, zoom: 1.15, y: 0 } },
-  { id: "pt-joint", label: "The joints", key: { field: "ox", photo: 0, build: 1, organza: 0.5, face: 7, x: 1, zoom: 1.55, y: -0.04 } },
+  { id: "pt-sketch", label: "Design evolution", key: { field: "paper", photo: 0, build: 1, organza: 0.7, face: 5, x: 1, zoom: 0.45, y: 1.25, ty: 1.25 } },
+  { id: "pt-structure", label: "Sketch to garment", key: { field: "paper", photo: 0, build: 1, organza: 0.6, face: 6, x: 1, zoom: 0.45, y: 1.25, ty: 1.25 } },
+  { id: "pt-joint", label: "Engineering the cage", key: { field: "ox", photo: 0, build: 1, organza: 0.5, face: 7, x: 1, zoom: 1.55, y: -0.04 } },
   { id: "pt-top", label: "The top", key: { field: "ink", photo: 0, build: 1, organza: 0.8, face: 8, x: -1, zoom: 1.05, y: 0, cables: 0, sleeve: 1 } },
   { id: "pt-shoot", label: "Photoshoot", key: { field: "stage", photo: 0, build: 1, organza: 1, face: 8, x: 0, zoom: 1, y: 1.25, ty: 1.25, cables: 0, sleeve: 1 } },
   { id: "pt-final", label: "Final garment", key: { field: "ink", photo: 1, build: 1, organza: 1, face: 8, x: 0, zoom: 1.08, y: 0.05, ty: 0.17, cables: 0, sleeve: 1 } },
@@ -57,6 +57,7 @@ const BRIEF =
 const FLOW = ["Inspiration", "Concept and narrative", "Visual language", "Design development", "Execution"];
 const WORDS = ["Dependency", "Restricted", "Unseen", "Force", "Strings"];
 const PALETTE = ["#000000", "#313e59", "#485267", "#929a9d", "#ffffff"];
+const MATERIALS = ["Physical strings", "Sculptural bamboo cage", "Cable-built bodice"];
 const ATTEMPTS = ["Fevicol", "Fabric glue", "Wood glue", "Feviquick", "Metal wire", "Glue gun", "Wrapping the joints in glue"];
 
 const shot = (k: string, alt: string, caption?: string, paper = false): Shot => ({ src: M + k + ".webp", alt, caption, paper });
@@ -71,6 +72,58 @@ const SKETCHES: Shot[] = [
   shot("s9", "Sketch: three looks with sculpted white tiered skirts", "Sketches", true),
   shot("s10", "Sketch: three striped layered looks in black and grey", "Sketches", true),
 ];
+/* design evolution: three directions, two let go, one kept */
+type Direction = { s: Shot; name: string; why: string; kept?: boolean };
+const DIRECTIONS: Direction[] = [
+  {
+    s: shot("s1", "Direction one: a tiered white skirt with a black panel, two figures", "Soft volume", true),
+    name: "Soft volume",
+    why: "The volume came from soft tiers of fabric. Nothing in it held the body or read as control.",
+  },
+  {
+    s: shot("s8", "Direction two: a black dress inside a white lattice of strings", "Bound in strings", true),
+    name: "Bound in strings",
+    why: "The strings sat on the surface like a print. They decorated the body instead of holding it.",
+  },
+  {
+    s: shot("s6", "Direction three: a caged crinoline with a corset, front and back", "The cage", true),
+    name: "The cage",
+    why: "Kept. A structure the body moves inside, open enough to look free.",
+    kept: true,
+  },
+];
+const MORE_SKETCHES = SKETCHES.filter((x) => !DIRECTIONS.some((d) => d.s.src === x.src));
+/* sketch to garment: where each drawn idea ended up. pins are % of each image */
+const CHANGES: { name: string; drawn: string; built: string; sk: [number, number]; ph: [number, number] }[] = [
+  {
+    name: "Halter",
+    drawn: "Drawn as a halter of loose cords.",
+    built: "Built from white cables, flattened and sewn on one by one: first to the base, then the bust.",
+    sk: [27, 17],
+    ph: [50, 19],
+  },
+  {
+    name: "Corset",
+    drawn: "Drawn as a fitted corset, laced at the back.",
+    built: "Made as a grey corset, with the cables gathered at the neck and laced down the back.",
+    sk: [27, 27.5],
+    ph: [50, 34],
+  },
+  {
+    name: "Lantern skirt",
+    drawn: "Drawn as a sheer, faceted lantern.",
+    built: "Cut in paper first, rebuilt as a hand painted bamboo cage, panel by panel, joined with heat shrink tubes and covered in organza.",
+    sk: [11.5, 44],
+    ph: [14, 51],
+  },
+  {
+    name: "Base",
+    drawn: "Drawn as dark shorts under the skirt.",
+    built: "Grey denim shorts, so the cage sits on something wearable.",
+    sk: [27, 37],
+    ph: [50, 57],
+  },
+];
 const FINAL_SKETCH = shot("final-sketch", "Final sketch: the lantern skirt and cable halter, front and back", "Final sketch", true);
 const PROCESS: Shot[] = [
   shot("pattern-a", "Pattern draft for the cage panels", "Process", true),
@@ -83,7 +136,7 @@ const STRUCTURE: Shot[] = [
 ];
 const JOINTS: Shot[] = [
   shot("tubes", "Black and red heat shrinking tubes", "Heat shrinking tubes used in electricals"),
-  shot("joint", "A joint made from heat shrink tubes", "Joint made using 8mm and 5mm tubes"),
+  shot("joint", "A joint made from heat shrink tubes", "Joint made using 8 mm and 5 mm tubes"),
   shot("joint-on", "Two bamboo sticks joined with a black heat shrink joint", "Execution"),
 ];
 const BUILD: Shot[] = [
@@ -101,7 +154,7 @@ const TOP: Shot[] = [
   shot("bust", "Cables attached over the grey base on the dress form", "First attached to the base, then the bust"),
 ];
 const PANTS: Shot[] = [
-  shot("pants", "The grey denim shorts on the dress form", "And the pants, the bottom underneath"),
+  shot("pants", "The grey denim shorts on the dress form", "On the form"),
   shot("pants-front", "Grey denim shorts, front", "Front"),
   shot("pants-back", "Grey denim shorts, back", "Back"),
 ];
@@ -200,6 +253,7 @@ export default function PuppetOfTech() {
   const [gl, setGl] = useState<boolean | null>(null);
   const [turned, setTurned] = useState(false);
   const [cut, setCut] = useState<"" | "cutting" | "restrung">("");
+  const [pin, setPin] = useState<number | null>(null);
   const heroFall = useRef({ n: 0, t: 0, down: false });
   const open = useCallback((set: Shot[], i: number) => setBox({ set, i }), []);
   const turnRef = useRef(0);
@@ -210,19 +264,20 @@ export default function PuppetOfTech() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tall = window.matchMedia("(max-aspect-ratio: 11/10), (max-width: 760px)");
     let tops: number[] = [];
-    let ends: number[] = [];
     let footTop = 1e9;
+    let st = { sol: 1e9, build: 1e9, start: 1e9, end: 1e9 };
+    const docTop = (q: string) => {
+      const t = document.querySelector(q);
+      return t ? t.getBoundingClientRect().top + window.scrollY : 1e9;
+    };
     const measure = () => {
+      st = { start: docTop("#pt-joint"), sol: docTop("#pt-st-solution"), build: docTop("#pt-st-build"), end: docTop("#pt-top") };
       tops = CHAPTERS.map((c) => {
         const t = document.getElementById(c.id);
         return t ? t.getBoundingClientRect().top + window.scrollY : 0;
       });
       const ft = document.querySelector(".pt-foot");
       footTop = ft ? ft.getBoundingClientRect().top + window.scrollY : 1e9;
-      ends = CHAPTERS.map((c) => {
-        const t = document.getElementById(c.id);
-        return t ? t.getBoundingClientRect().bottom + window.scrollY : 0;
-      });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -230,6 +285,7 @@ export default function PuppetOfTech() {
 
     const val = (k: (typeof NUM)[number], i: number) => ((CHAPTERS[i].key as unknown as Record<string, number>)[k] ?? DEFAULTS[k] ?? 0) as number;
     const blended: Record<string, number> = {};
+    const rail = el.querySelector<HTMLElement>(".pt-rail i");
     let raf = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
@@ -246,11 +302,12 @@ export default function PuppetOfTech() {
         if (k !== "ty") (R as unknown as Record<string, number>)[k] = v;
       });
       // the joints: oxblood while nothing holds, then the sleeves go on as you read on
-      const j = CHAPTERS.findIndex((c) => c.id === "pt-joint");
-      const jf = (y + vh * 0.5 - tops[j]) / Math.max(1, ends[j] - tops[j]);
-      const sleeve = smooth(0.42, 0.8, jf);
+      // engineering the cage: the joints glow red through the problem and the tests, and are sleeved at the solution
+      const mid = y + vh * 0.5;
+      const sleeve = smooth(st.sol, st.build, mid);
       R.sleeve = Math.max(R.sleeve, sleeve);
-      R.red = smooth(-0.1, 0.12, jf) * (1 - sleeve);
+      R.red = smooth(st.start - vh * 0.3, st.start + vh * 0.2, mid) * (1 - sleeve);
+      if (rail) rail.style.transform = `scaleY(${Math.min(1, Math.max(0, (mid - st.start) / Math.max(1, st.end - st.start))).toFixed(4)})`;
       R.turn = turnRef.current;
       if (isTall) {
         R.x = 0;
@@ -308,6 +365,13 @@ export default function PuppetOfTech() {
           .fromTo(".pt-shrink .tube", { scaleY: 1.7 }, { scaleY: 1, ease: "power2.inOut", duration: 0.6 })
           .fromTo(".pt-shrink .heat", { opacity: 0 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 1 }, "<");
       }
+      // design evolution: two of the three strings are cut, and those directions drop away
+      ScrollTrigger.create({
+        trigger: ".pt-dirs",
+        start: "top 40%",
+        once: true,
+        onEnter: () => el.querySelector(".pt-dirs")?.setAttribute("data-cut", ""),
+      });
       CHAPTERS.forEach((c, i) =>
         ScrollTrigger.create({ trigger: "#" + c.id, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && setChapter(i) }),
       );
@@ -476,43 +540,25 @@ export default function PuppetOfTech() {
       {/* ---------- 2. the concept ---------- */}
       <section id="pt-concept" className="pt-sec side-r" data-field="ink">
         <div className="pt-col">
-          <h2 className="pt-h pt-drop">Puppet of Tech</h2>
-          <div className="pt-essay">
-            <p className="pt-drop">
-              <strong>People fought for freedom for generations, the freedom to think, choose, and live independently.</strong> Yet today, that
-              freedom is not being taken from us. We are giving it up, quietly, often without even realising it.
-            </p>
-            <p className="pt-drop">
-              With new technology arriving every day, we are slowly forgetting how to function on our own. Being constantly absorbed by screens
-              and directed by devices has become normal. We reach for technology not only for information, but for decisions. We stop and ask
-              before we think.
-            </p>
-            <p className="pt-pull pt-drop">
-              Want to write a mail or apologise? <em>The words come from AI.</em>
-            </p>
-            <p className="pt-drop">
-              Unsure what to eat, buy, or wear? Endless scrolling decides for us. Choice no longer comes from instinct or personal judgment, but
-              from recommendations, trends, and what is already approved by the system.
-            </p>
-            <p className="pt-drop">
-              This project uses the classic idea of puppetry to describe that shift.{" "}
-              <strong>A puppet appears alive and in control, yet every movement is guided by an unseen force.</strong> It does not resist the
-              strings but rather adapts to them.
-            </p>
-            <p className="pt-drop">
-              <strong>Today, artificial intelligence becomes the new puppeteer.</strong> Control operates through both tangible strings: devices,
-              screens, interfaces and intangible ones: algorithms, data, prompts, and predictions. There is no visible hand pulling us, only
-              systems quietly guiding us forward.
-            </p>
-            <p className="pt-drop">
-              We are not forced into this role. We accept it because it feels easy, efficient, and familiar. Autonomy is not removed; it is slowly
-              replaced.
-            </p>
-            <p className="pt-pull pt-drop">
-              Freedom still exists in theory, but in practice <em>survives only as an illusion.</em>
-            </p>
-            <p className="pt-drop">Slowly but steadily, we are learning how to move, think, and decide within limits designed for us.</p>
-          </div>
+          <h2 className="pt-h pt-drop">The concept</h2>
+          <p className="pt-thesis pt-drop">
+            A puppet appears to move freely, yet every movement is controlled by invisible strings.
+          </p>
+          <p className="pt-note pt-drop">
+            Puppet of Tech translates this relationship into wearable art, exploring how technology and algorithmic systems increasingly
+            influence human behaviour, choices and identity.
+          </p>
+          <p className="pt-note pt-drop">
+            The garment uses physical strings, a sculptural bamboo cage and an unconventional cable-built bodice to make invisible control
+            visible.
+          </p>
+          <ul className="pt-tags" aria-label="What makes the control visible">
+            {MATERIALS.map((m, i) => (
+              <li key={m} className="pt-drop" style={{ "--len": `${[54, 96, 70][i]}px`, "--d": `${i * 0.6}s` } as React.CSSProperties}>
+                {m}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -552,23 +598,53 @@ export default function PuppetOfTech() {
         </div>
       </section>
 
-      {/* ---------- 5. sketches ---------- */}
+      {/* ---------- 5. design evolution: three directions on strings; two strings are cut ---------- */}
       <section id="pt-sketch" className="pt-sec pt-sketch" data-field="paper">
         <div className="pt-col">
-          <h2 className="pt-h pt-drop">Sketches</h2>
-          <p className="pt-note pt-drop">Nine pages of sketches, then the final sketch: the lantern skirt and the cable halter, front and back.</p>
+          <h2 className="pt-h pt-drop">Design evolution</h2>
+          <p className="pt-note pt-drop">
+            Nine pages of sketches came down to three directions. Two were let go, one was kept and drawn out as the final sketch.
+          </p>
         </div>
-        <ul className="pt-lineup" aria-label="Sketches">
-          {SKETCHES.map((s, i) => (
-            <li key={s.src} className="pt-hang" style={{ "--d": `${(i % 4) * 0.4}s`, "--l": `${30 + ((i * 41) % 60)}px` } as React.CSSProperties}>
-              <Plate s={s} onOpen={() => open(SKETCHES, i)} />
+        <ol className="pt-dirs" aria-label="Three initial directions">
+          {DIRECTIONS.map((d, i) => (
+            <li key={d.name} className={`pt-dir ${d.kept ? "is-kept" : "is-cut"}`} style={{ "--l": `${[64, 110, 40][i]}px` } as React.CSSProperties}>
+              <span className="string" aria-hidden>
+                <i />
+                <i />
+              </span>
+              <div className="pt-dir-card">
+                <Plate s={d.s} onOpen={() => open(DIRECTIONS.map((x) => x.s), i)} />
+                <h3>
+                  <span className="n">{i + 1}</span> {d.name}
+                </h3>
+                <p className="why">
+                  <span className="verdict">{d.kept ? "Chosen" : "Let go"}</span> {d.why}
+                </p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
+        <blockquote className="pt-decision pt-drop">
+          <p>
+            The cage silhouette was chosen because it represents restricted movement, while the open structure suggests the illusion of freedom.
+          </p>
+        </blockquote>
+        <details className="pt-more">
+          <summary>See the other six sketchbook pages</summary>
+          <ul className="pt-more-grid">
+            {MORE_SKETCHES.map((m, i) => (
+              <li key={m.src}>
+                <Plate s={m} onOpen={() => open(MORE_SKETCHES, i)} />
+              </li>
+            ))}
+          </ul>
+        </details>
         <div className="pt-final-sketch">
           <Plate s={FINAL_SKETCH} onOpen={() => open([FINAL_SKETCH, ...PROCESS], 0)} className="pt-drop" />
           <div className="pt-process pt-drop">
-            <h3 className="pt-script">Process</h3>
+            <h3>The final sketch</h3>
+            <p className="pt-note">The cage direction drawn out: a cable halter and corset over a faceted lantern skirt, front and back. Then patterned.</p>
             <div className="pt-pair">
               {PROCESS.map((s, i) => (
                 <Plate key={s.src} s={s} onOpen={() => open([FINAL_SKETCH, ...PROCESS], i + 1)} />
@@ -578,10 +654,52 @@ export default function PuppetOfTech() {
         </div>
       </section>
 
-      {/* ---------- 6. structure ---------- */}
-      <section id="pt-structure" className="pt-sec side-r" data-field="paper">
+      {/* ---------- 6. sketch to garment: the drawing and the garment, pinned to each other ---------- */}
+      <section id="pt-structure" className="pt-sec pt-sketch pt-s2g" data-field="paper">
         <div className="pt-col">
-          <h2 className="pt-h pt-drop">Structure</h2>
+          <h2 className="pt-h pt-drop">From sketch to garment</h2>
+          <p className="pt-note pt-drop">Each part of the drawing, and what it became once it had to be built.</p>
+        </div>
+        <div className="pt-compare" data-pin={pin ?? undefined}>
+          <figure className="pt-pinned sk">
+            <button type="button" onClick={() => open([FINAL_SKETCH, FINAL[0]], 0)} aria-label="Open the final sketch">
+              <img src={FINAL_SKETCH.src} alt={FINAL_SKETCH.alt} {...wh("final-sketch")} loading="lazy" decoding="async" />
+            </button>
+            {CHANGES.map((c, i) => (
+              <span key={c.name} className="pin" data-on={pin === i || undefined} style={{ left: c.sk[0] + "%", top: c.sk[1] + "%" }} aria-hidden>
+                {i + 1}
+              </span>
+            ))}
+            <figcaption>Final sketch</figcaption>
+          </figure>
+          <ol className="pt-changes">
+            {CHANGES.map((c, i) => (
+              <li key={c.name} data-on={pin === i || undefined}>
+                <button type="button" onMouseEnter={() => setPin(i)} onFocus={() => setPin(i)} onMouseLeave={() => setPin(null)} onBlur={() => setPin(null)} onClick={() => setPin(pin === i ? null : i)}>
+                  <span className="n">{i + 1}</span>
+                  <span className="t">
+                    <strong>{c.name}</strong>
+                    <span className="drawn">{c.drawn}</span>
+                    <span className="built">{c.built}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <figure className="pt-pinned ph">
+            <button type="button" onClick={() => open([FINAL_SKETCH, FINAL[0]], 1)} aria-label="Open the finished garment">
+              <img src={FINAL[0].src} alt={FINAL[0].alt} {...wh("photo-front")} loading="lazy" decoding="async" />
+            </button>
+            {CHANGES.map((c, i) => (
+              <span key={c.name} className="pin" data-on={pin === i || undefined} style={{ left: c.ph[0] + "%", top: c.ph[1] + "%" }} aria-hidden>
+                {i + 1}
+              </span>
+            ))}
+            <figcaption>The garment</figcaption>
+          </figure>
+        </div>
+        <div className="pt-proto">
+          <h3 className="pt-drop">The structure, prototyped</h3>
           <p className="pt-note pt-drop">The cage was cut in paper first, taped up and fitted on the form, then rebuilt in bamboo, panel by panel.</p>
           <div className="pt-grid3">
             {STRUCTURE.map((s, i) => (
@@ -591,49 +709,73 @@ export default function PuppetOfTech() {
         </div>
       </section>
 
-      {/* ---------- 7. the joints ---------- */}
-      <section id="pt-joint" className="pt-sec side-l" data-field="ox">
+      {/* ---------- 7. engineering the cage: five stages down one bamboo stick; a tube slides down it as you read ---------- */}
+      <section id="pt-joint" className="pt-sec side-l pt-eng" data-field="ox">
         <div className="pt-col">
-          <h2 className="pt-h pt-drop">Biggest issue</h2>
-          <p className="pt-script big pt-drop">how to join the bamboo sticks???</p>
-          <ul className="pt-attempts" aria-label="What was tried">
-            {ATTEMPTS.map((a) => (
-              <li key={a} className="pt-attempt">
-                <span>{a}</span>
-                <i className="strike" aria-hidden />
-              </li>
-            ))}
-          </ul>
-          <p className="pt-shout">But nothing worked.</p>
-
-          <h3 className="pt-script big worked">What worked?</h3>
-          <p className="pt-answer">Heat shrinking tubes used in electricals.</p>
-          <figure className="pt-shrink" aria-label="A heat shrink tube slides over the joint of two bamboo sticks and shrinks onto it">
-            <svg viewBox="0 0 420 200" aria-hidden>
-              <line className="stick" x1="20" y1="150" x2="210" y2="100" />
-              <line className="stick" x1="210" y1="100" x2="400" y2="40" />
-              <line className="stick" x1="210" y1="100" x2="230" y2="190" />
-              <g className="heat">
-                <circle cx="210" cy="100" r="46" />
-              </g>
-              <g transform="translate(210 100) rotate(-15)">
-                <g className="tube">
-                  <rect x="-38" y="-11" width="76" height="22" rx="6" />
-                </g>
-              </g>
-            </svg>
-            <figcaption>Joint made using 8mm and 5mm tubes</figcaption>
-          </figure>
-          <div className="pt-grid3">
-            {JOINTS.map((s, i) => (
-              <Plate key={s.src} s={s} onOpen={() => open(JOINTS, i)} className="pt-drop" />
-            ))}
-          </div>
-          <div className="pt-grid3">
-            {BUILD.map((s, i) => (
-              <Plate key={s.src} s={s} onOpen={() => open(BUILD, i)} className="pt-drop" />
-            ))}
-          </div>
+          <h2 className="pt-h pt-drop">
+            <span className="pt-kicker">Structural Development</span>
+            Engineering the Cage
+          </h2>
+          <ol className="pt-stages">
+            <li className="pt-rail" aria-hidden>
+              <i />
+            </li>
+            <li className="pt-stage" id="pt-st-problem">
+              <h3><span className="n">1</span> Problem</h3>
+              <p className="pt-shout">Bamboo joints lacked stability.</p>
+              <p className="pt-note">The cage is a lattice of bamboo sticks, and every stick meets others at a joint. The joints would not hold.</p>
+            </li>
+            <li className="pt-stage" id="pt-st-tests">
+              <h3><span className="n">2</span> Initial tests</h3>
+              <p className="pt-note">Seven ways of joining the sticks were tried. None of them held.</p>
+              <ul className="pt-attempts" aria-label="What was tried">
+                {ATTEMPTS.map((a) => (
+                  <li key={a} className="pt-attempt">
+                    <span>{a}</span>
+                    <i className="strike" aria-hidden />
+                  </li>
+                ))}
+              </ul>
+            </li>
+            <li className="pt-stage" id="pt-st-solution">
+              <h3><span className="n">3</span> Solution</h3>
+              <p className="pt-answer">Heat shrink tubing, the kind used in electricals.</p>
+              <figure className="pt-shrink" aria-label="A heat shrink tube slides over the joint of two bamboo sticks and shrinks onto it">
+                <svg viewBox="0 0 420 200" aria-hidden>
+                  <line className="stick" x1="20" y1="150" x2="210" y2="100" />
+                  <line className="stick" x1="210" y1="100" x2="400" y2="40" />
+                  <line className="stick" x1="210" y1="100" x2="230" y2="190" />
+                  <g className="heat">
+                    <circle cx="210" cy="100" r="46" />
+                  </g>
+                  <g transform="translate(210 100) rotate(-15)">
+                    <g className="tube">
+                      <rect x="-38" y="-11" width="76" height="22" rx="6" />
+                    </g>
+                  </g>
+                </svg>
+                <figcaption>Slide it over the joint, heat it, and it shrinks tight.</figcaption>
+              </figure>
+              <Plate s={JOINTS[0]} onOpen={() => open(JOINTS, 0)} className="pt-drop pt-solo" />
+            </li>
+            <li className="pt-stage" id="pt-st-build">
+              <h3><span className="n">4</span> Implementation</h3>
+              <p className="pt-answer">5 mm and 8 mm tube combinations.</p>
+              <div className="pt-grid2">
+                {[JOINTS[1], JOINTS[2], BUILD[0], BUILD[1]].map((s, i, set) => (
+                  <Plate key={s.src} s={s} onOpen={() => open(set, i)} className="pt-drop" />
+                ))}
+              </div>
+              <p className="pt-note">The sticks were hand painted, joined with the tubes, and loose joints were secured with masking tape while the cage came together.</p>
+            </li>
+            <li className="pt-stage" id="pt-st-outcome">
+              <h3><span className="n">5</span> Final outcome</h3>
+              <p className="pt-answer">The completed bamboo cage.</p>
+              <div className="pt-outcome">
+                <Plate s={BUILD[2]} onOpen={() => open([BUILD[2]], 0)} className="pt-drop" />
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -652,7 +794,8 @@ export default function PuppetOfTech() {
               <Plate key={s.src} s={s} onOpen={() => open(TOP, i)} className={`pt-drop t${i}`} />
             ))}
           </div>
-          <h3 className="pt-script">and the pants / bottom underneath</h3>
+          <h3 className="pt-subh pt-drop">Base Garment and Wearability</h3>
+          <p className="pt-note pt-drop">Grey denim shorts sit under the cage as the base garment the whole piece is worn over.</p>
           <div className="pt-grid3">
             {PANTS.map((s, i) => (
               <Plate key={s.src} s={s} onOpen={() => open(PANTS, i)} className="pt-drop" />
