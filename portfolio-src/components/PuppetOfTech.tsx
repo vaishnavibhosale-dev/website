@@ -72,27 +72,14 @@ const SKETCHES: Shot[] = [
   shot("s9", "Sketch: three looks with sculpted white tiered skirts", "Sketches", true),
   shot("s10", "Sketch: three striped layered looks in black and grey", "Sketches", true),
 ];
-/* design evolution: three directions, two let go, one kept */
-type Direction = { s: Shot; name: string; why: string; kept?: boolean };
-const DIRECTIONS: Direction[] = [
-  {
-    s: shot("s1", "Direction one: a tiered white skirt with a black panel, two figures", "Soft volume", true),
-    name: "Soft volume",
-    why: "The volume came from soft tiers of fabric. Nothing in it held the body or read as control.",
-  },
-  {
-    s: shot("s8", "Direction two: a black dress inside a white lattice of strings", "Bound in strings", true),
-    name: "Bound in strings",
-    why: "The strings sat on the surface like a print. They decorated the body instead of holding it.",
-  },
-  {
-    s: shot("s6", "Direction three: a caged crinoline with a corset, front and back", "The cage", true),
-    name: "The cage",
-    why: "Kept. A structure the body moves inside, open enough to look free.",
-    kept: true,
-  },
+/* design evolution: four illustrations in focus, the final sketch chosen, and the rest of the sketchbook beside them */
+const FOCUS: Shot[] = [
+  shot("s2", "Illustration: a black dress crossed with cords and a flared hem, front and back", "Crossed with cords", true),
+  shot("s6", "Illustration: a caged crinoline with a navy corset and corded shoulders, front and back", "A caged crinoline", true),
+  shot("s7", "Illustration: a structured white top with a veil over a navy pleated skirt", "Veil and pleats", true),
+  shot("s8", "Illustration: a black dress inside a white lattice of strings", "A lattice of strings", true),
 ];
-const MORE_SKETCHES = SKETCHES.filter((x) => !DIRECTIONS.some((d) => d.s.src === x.src));
+const MORE_SKETCHES = SKETCHES.filter((x) => !FOCUS.some((f) => f.src === x.src));
 /* sketch to garment: where each drawn idea ended up. pins are % of each image */
 const CHANGES: { name: string; drawn: string; built: string; sk: [number, number]; ph: [number, number] }[] = [
   {
@@ -365,12 +352,12 @@ export default function PuppetOfTech() {
           .fromTo(".pt-shrink .tube", { scaleY: 1.7 }, { scaleY: 1, ease: "power2.inOut", duration: 0.6 })
           .fromTo(".pt-shrink .heat", { opacity: 0 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 1 }, "<");
       }
-      // design evolution: two of the three strings are cut, and those directions drop away
+      // design evolution: the chosen sketch is lowered in on its own string
       ScrollTrigger.create({
-        trigger: ".pt-dirs",
-        start: "top 40%",
+        trigger: ".pt-chosen",
+        start: "top 78%",
         once: true,
-        onEnter: () => el.querySelector(".pt-dirs")?.setAttribute("data-cut", ""),
+        onEnter: () => el.querySelector(".pt-chosen")?.setAttribute("data-in", ""),
       });
       CHAPTERS.forEach((c, i) =>
         ScrollTrigger.create({ trigger: "#" + c.id, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && setChapter(i) }),
@@ -603,54 +590,47 @@ export default function PuppetOfTech() {
         <div className="pt-col">
           <h2 className="pt-h pt-drop">Design evolution</h2>
           <p className="pt-note pt-drop">
-            Nine pages of sketches came down to three directions. Two were let go, one was kept and drawn out as the final sketch.
+            Nine pages of sketches. Four illustrations show where the ideas went, and the final sketch is the one that was built.
           </p>
         </div>
-        <ol className="pt-dirs" aria-label="Three initial directions">
-          {DIRECTIONS.map((d, i) => (
-            <li key={d.name} className={`pt-dir ${d.kept ? "is-kept" : "is-cut"}`} style={{ "--l": `${[64, 110, 40][i]}px` } as React.CSSProperties}>
-              <span className="string" aria-hidden>
-                <i />
-                <i />
-              </span>
-              <div className="pt-dir-card">
-                <Plate s={d.s} onOpen={() => open(DIRECTIONS.map((x) => x.s), i)} />
-                <h3>
-                  <span className="n">{i + 1}</span> {d.name}
-                </h3>
-                <p className="why">
-                  <span className="verdict">{d.kept ? "Chosen" : "Let go"}</span> {d.why}
-                </p>
-              </div>
+        <ul className="pt-focus" aria-label="Four illustrations">
+          {FOCUS.map((f, i) => (
+            <li key={f.src} className="pt-hang" style={{ "--d": `${i * 0.5}s`, "--l": `${[48, 96, 36, 74][i]}px` } as React.CSSProperties}>
+              <Plate s={f} onOpen={() => open(FOCUS, i)} />
             </li>
           ))}
-        </ol>
-        <blockquote className="pt-decision pt-drop">
-          <p>
-            The cage silhouette was chosen because it represents restricted movement, while the open structure suggests the illusion of freedom.
-          </p>
-        </blockquote>
-        <details className="pt-more">
-          <summary>See the other six sketchbook pages</summary>
-          <ul className="pt-more-grid">
-            {MORE_SKETCHES.map((m, i) => (
-              <li key={m.src}>
-                <Plate s={m} onOpen={() => open(MORE_SKETCHES, i)} />
-              </li>
-            ))}
-          </ul>
-        </details>
-        <div className="pt-final-sketch">
-          <Plate s={FINAL_SKETCH} onOpen={() => open([FINAL_SKETCH, ...PROCESS], 0)} className="pt-drop" />
-          <div className="pt-process pt-drop">
+        </ul>
+
+        <div className="pt-chosen">
+          <span className="string" aria-hidden />
+          <Plate s={FINAL_SKETCH} onOpen={() => open([FINAL_SKETCH, ...PROCESS], 0)} className="pt-chosen-plate" />
+          <div className="pt-chosen-text">
+            <p className="verdict">The chosen design</p>
             <h3>The final sketch</h3>
-            <p className="pt-note">The cage direction drawn out: a cable halter and corset over a faceted lantern skirt, front and back. Then patterned.</p>
+            <p className="pt-note">A cable halter and corset over a faceted lantern skirt, front and back.</p>
+            <blockquote className="pt-decision">
+              <p>
+                The cage silhouette was chosen because it represents restricted movement, while the open structure suggests the illusion of
+                freedom.
+              </p>
+            </blockquote>
             <div className="pt-pair">
               {PROCESS.map((s, i) => (
                 <Plate key={s.src} s={s} onOpen={() => open([FINAL_SKETCH, ...PROCESS], i + 1)} />
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="pt-book">
+          <h3>The rest of the sketchbook</h3>
+          <ul className="pt-book-row" aria-label="More sketches">
+            {MORE_SKETCHES.map((m, i) => (
+              <li key={m.src} className="pt-hang" style={{ "--d": `${(i % 3) * 0.6}s`, "--l": `${[30, 58, 22, 44, 34][i % 5]}px` } as React.CSSProperties}>
+                <Plate s={m} onOpen={() => open(MORE_SKETCHES, i)} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
