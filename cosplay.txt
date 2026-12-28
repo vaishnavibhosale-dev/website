@@ -2,8 +2,8 @@
 d:"/_next/static/chunks/3-gkfb79yplgw.js"
 e:I[68027,["$d"],"default",1]
 :HL["/_next/static/chunks/3pbzsekoa6h50.css","style"]
-:HL["/_next/static/chunks/2fnkmesj8hrs0.css","style"]
-:HL["/_next/static/chunks/0d68gkdwybr3f.css","style"]
+:HL["/_next/static/chunks/12lbq9i13k6i4.css","style"]
+:HL["/_next/static/chunks/0w4ns2yli0-x0.css","style"]
 :HL["/_next/static/media/01c94cf8fbf681f0-s.p.0mh0q1hdow45z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/0419842a3170bddd-s.p.0hv5pa9fvdldx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/0590fcc808dfad70-s.p.2rtd4_em2kmrp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -96,7 +96,7 @@ e:I[68027,["$d"],"default",1]
 :HL["/_next/static/media/f872f3d966eabbf6-s.p.3k92o99w2r654.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fe11330d7288a9ae-s.p.08unp-5_f1nmc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fe2707e01f0385c2-s.p.0rzafts9fhw6x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/sketch/f-26.webp?v=1798494819","image",{"fetchPriority":"high"}]
+:HL["/_next/static/chunks/024864hymwelx.css","style"]
 2:T8fc,(function(){
 var d=document.documentElement;
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],nt=nv?nv.type:'';var back=nt==='reload'||nt==='back_forward'||/[?&]fresh=/.test(location.search);var hh=location.hash.slice(1),home=location.pathname==='/'||location.pathname==='/index.html';if((location.hash&&!home)||/[?&]fresh=/.test(location.search))history.replaceState(null,'',location.pathname+(home&&(hh==='work'||hh==='contact')&&!/[?&]fresh=/.test(location.search)?'#'+hh:''));if(!(home&&location.hash))window.scrollTo(0,0);var sv=back&&JSON.parse(sessionStorage.getItem('scroll:'+location.pathname)||'null');if(sv&&sv.y>2){window.__restoreScroll=sv;d.setAttribute('data-restoring','');setTimeout(function(){d.removeAttribute('data-restoring')},2500);}}catch(e){}
@@ -112,7 +112,7 @@ var p=window.matchMedia('(max-aspect-ratio: 11/10)').matches;
 var s=p?Math.min(w/450,h/920):Math.min(w/1795,h/1204);
 var ns=p?Math.min(1,(w-24)/506):Math.min(1,Math.max(s,0.62));
 d.style.setProperty('--s',String(s));d.style.setProperty('--cs',String(Math.min(w/1795,1.25)));d.style.setProperty('--ns',String(ns));
-})()3:T93f,<div class="loader" aria-hidden="false">
+})()3:T943,<div class="loader" aria-hidden="false">
 <p class="ld-name">Vaishnavi Bhosale</p>
 <div class="ld-tape" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 <div class="ld-ticks"></div><div class="ld-ticks ld-fill"></div>
@@ -122,7 +122,7 @@ d.style.setProperty('--s',String(s));d.style.setProperty('--cs',String(Math.min(
 <script>(function(){
 var R=document.getElementById('loader-root'),L=R&&R.firstElementChild,d=document.documentElement;if(!L)return;
 var path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/',home=path==='/'||path==='/index';
-var N={'/casa':'Casa Reimagined','/jewellery':'Jewellery in 3D','/cosplay':'Lady Macbeth','/blanco':'Blanco internship','/about':'About'};
+var N={'/casa':'Casa Reimagined','/jewellery':'Objects of Ornament','/cosplay':'Lady Macbeth','/blanco':'Blanco internship','/about':'About'};
 L.querySelector('.ld-name').textContent=N[path]||'Vaishnavi Bhosale';
 var bar=L.querySelector('.ld-tape'),s={dom:0,fonts:0,ready:0,load:0},done=false;
 function set(){var v=Math.round((s.dom*.15+s.fonts*.2+s.ready*.3+s.load*.35)*100);L.style.setProperty('--p',v+'%');bar.setAttribute('aria-valuenow',v);}
@@ -143,12 +143,12 @@ setTimeout(finish,8000);
 })()</script>9:X
 a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lb","p":false,"v":null}}]]
 7:[["children",{"s":"cosplay","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
-0:{"P":null,"c":["","cosplay"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2fnkmesj8hrs0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0d68gkdwybr3f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3-gkfb79yplgw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"eosBYq_variable _7c4RXG_variable JEYfIq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","link",null,{"rel":"preload","as":"image","href":"/sketch/f-26.webp?v=1798494819","fetchPriority":"high"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Lc","p":false,"v":null}},"m":"$undefined","G":["$e",["$Lf","$L10","$L11"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"p1D-9XhdujRMncX8V46VB"}
+0:{"P":null,"c":["","cosplay"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/12lbq9i13k6i4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0w4ns2yli0-x0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3-gkfb79yplgw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"eosBYq_variable _7c4RXG_variable JEYfIq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#000000"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","div",null,{"id":"loader-root","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Lc","p":false,"v":null}},"m":"$undefined","G":["$e",["$Lf","$L10","$L11"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"aYZzB-_omc3sHciVxkKYE"}
 12:I[39756,["$d"],"default"]
 13:I[37457,["$d"],"default"]
 14:I[79520,["$d"],""]
-15:"/_next/static/chunks/38jtpppigvmkv.js"
-16:"/_next/static/chunks/2xyax1vk8xiii.js"
+15:"/_next/static/chunks/3g6j15kipy6ga.js"
+16:"/_next/static/chunks/3931hhwiyy3f3.js"
 17:I[47420,["$d","$15","$16"],"default"]
 18:I[49668,["$d","$15","$16"],"default"]
 19:I[42724,["$d","$15","$16"],"default"]
@@ -161,15 +161,15 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lb","p":false,"v":null}}]]
 22:I[97367,["$d"],"$21"]
 4:["$","$L12",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L13",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]
 5:["$","div",null,{"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<div class=\"k-buddy\" id=\"buddy\" aria-hidden=\"true\">\n  <span class=\"k-say\" id=\"buddySay\"></span>\n  <button class=\"k-girl k-bob\" id=\"buddyGirl\" tabindex=\"-1\" aria-label=\"Poke\"><span class=\"k-face\"></span></button>\n</div>"}}]
-6:["$","$L14",null,{"src":"/sketch/sketch.js?v=1798494819","strategy":"afterInteractive"}]
+6:["$","$L14",null,{"src":"/sketch/sketch.js?v=1798493400","strategy":"afterInteractive"}]
 8:["$","$1","c",{"children":[null,["$","$L12",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L13",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-b:["$","$1","c",{"children":[["$","$L17",null,{"children":[["$","$L18",null,{}],["$","$L19",null,{"page":"project"}],["$","main",null,{"children":["$","$L1a",null,{}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/38jtpppigvmkv.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2xyax1vk8xiii.js","async":true,"nonce":"$undefined"}]],["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}]
+b:["$","$1","c",{"children":[["$","$L17",null,{"children":[["$","$L18",null,{}],["$","$L19",null,{"page":"project"}],["$","main",null,{"children":["$","$L1a",null,{}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/024864hymwelx.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3g6j15kipy6ga.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3931hhwiyy3f3.js","async":true,"nonce":"$undefined"}]],["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}]
 c:["$","$1","h",{"children":[null,["$","$L1f",null,{"children":"$L20"}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":"$L23"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
 f:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3pbzsekoa6h50.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-10:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2fnkmesj8hrs0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-11:["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0d68gkdwybr3f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+10:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/12lbq9i13k6i4.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+11:["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/0w4ns2yli0-x0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 9:C
 20:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
 24:I[27201,["$d"],"IconMark"]
 1d:null
-23:[["$","title","0",{"children":"Lady Macbeth | Narrative Fashion Collection by Vaishnavi Bhosale"}],["$","meta","1",{"name":"description","content":"Lady Macbeth, a fashion cosplay collection by Vaishnavi Bhosale: concept, mood board, draping, ideation, final line-up, tech pack, process and the final garment."}],["$","link","2",{"rel":"canonical","href":"https://vaishnavibhosale.com/cosplay"}],["$","meta","3",{"property":"og:title","content":"Lady Macbeth | Narrative Fashion Collection by Vaishnavi Bhosale"}],["$","meta","4",{"property":"og:description","content":"Lady Macbeth, a fashion cosplay collection by Vaishnavi Bhosale: concept, mood board, draping, ideation, final line-up, tech pack, process and the final garment."}],["$","meta","5",{"property":"og:url","content":"https://vaishnavibhosale.com/cosplay"}],["$","meta","6",{"property":"og:site_name","content":"Vaishnavi Bhosale"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://vaishnavibhosale.com/og/cosplay.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Lady Macbeth | Narrative Fashion Collection by Vaishnavi Bhosale"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Lady Macbeth | Narrative Fashion Collection by Vaishnavi Bhosale"}],["$","meta","15",{"name":"twitter:description","content":"Lady Macbeth, a fashion cosplay collection by Vaishnavi Bhosale: concept, mood board, draping, ideation, final line-up, tech pack, process and the final garment."}],["$","meta","16",{"name":"twitter:image","content":"https://vaishnavibhosale.com/og/cosplay.jpg"}],["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L24","18",{}]]
+23:[["$","title","0",{"children":"Lady Macbeth: A Narrative Fashion Collection | Vaishnavi Bhosale"}],["$","meta","1",{"name":"description","content":"Lady Macbeth, a narrative fashion collection by Vaishnavi Bhosale: concept, mood board, draping, ideation, final line-up, tech pack, process and the final garment."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L24","3",{}]]

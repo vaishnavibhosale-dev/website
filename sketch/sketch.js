@@ -30,7 +30,7 @@
 
   // faces load when first needed (and quietly in the background once the page has settled)
   function img(v, k) {
-    if (!v.imgs[k]) { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/f-${k}.webp?v=1798494819`; v.face.appendChild(im); v.imgs[k] = im; }
+    if (!v.imgs[k]) { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `/sketch/f-${k}.webp?v=1798489569`; v.face.appendChild(im); v.imgs[k] = im; }
     return v.imgs[k];
   }
   function build(btn) { return { btn, face: btn.querySelector('.k-face'), imgs: {} }; }
@@ -137,7 +137,7 @@
   const LINES = {
     'Lady Macbeth': ['content', 'so much drama in that one'],
     'Casa Reimagined': ['content', 'Gaud\u00ed made me do it'],
-    'Jewellery in 3D': ['wow', 'go on, spin them'],
+    'Casa Reimagined: Objects of Ornament': ['wow', 'go on, spin them'],
     'Puppet of Tech': ['wow', 'those strings took forever'],
     'Blanco internship': ['happy', 'my first internship!'],
   };
@@ -182,29 +182,23 @@
   if (form) {
     const status = d.getElementById('kStatus'), btn = form.querySelector('button');
     let typed = false;
-    form.addEventListener('input', (ev) => { if (ev.target.removeAttribute) ev.target.removeAttribute('aria-invalid'); if (!typed) { typed = true; if (react('content', 2000, 'ooh, a message?')) settle(2100); } });
+    form.addEventListener('input', () => { if (!typed) { typed = true; if (react('content', 2000, 'ooh, a message?')) settle(2100); } });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form).entries());
       Object.keys(f).forEach((k) => { f[k] = String(f[k]).trim(); });
-      const bad = [['first', !f.first, 'your first name'], ['last', !f.last, 'your last name'], ['email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email), 'an email I can reply to'], ['message', !f.message, 'a few words about the opportunity']].filter((x) => x[1]);
-      form.querySelectorAll('input, textarea').forEach((el) => el.removeAttribute('aria-invalid'));
-      if (bad.length) {
-        bad.forEach(([n]) => form.elements[n].setAttribute('aria-invalid', 'true'));
-        form.elements[bad[0][0]].focus();
-        status.dataset.state = 'error';
-        status.textContent = `Please add ${bad.map((x) => x[2]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
-        react('thinking', 2000, 'hmm?', true); settle(2100); return;
+      if (!f.first || !f.last || !f.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
+        status.textContent = 'fill in all four, with a real email'; react('thinking', 2000, 'hmm?', true); settle(2100); return;
       }
       if (f.website) { form.reset(); return; }
-      btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = ''; delete status.dataset.state;
+      btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = '';
       try {
         const res = await fetch('https://inbox.vaishnavibhosale.com/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ first: f.first, last: f.last, email: f.email, message: f.message, website: '' }) });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error();
-        status.dataset.state = 'ok'; status.textContent = `Thanks, ${f.first}. Your message is sent, and I\u2019ll reply to ${f.email}.`; react('laugh', 3000, 'yay! talk soon', true); settle(3100); form.reset(); typed = false;
+        status.textContent = `thanks ${f.first} ;)`; react('laugh', 3000, 'yay! talk soon', true); settle(3100); form.reset(); typed = false;
       } catch {
-        status.dataset.state = 'error'; status.innerHTML = 'That didn\u2019t send. Please email me at <a href="mailto:work@vaishnavibhosale.com">work@vaishnavibhosale.com</a> instead.'; react('sad', 2600, 'oh no', true); settle(2700);
+        status.textContent = 'that didn\u2019t go through, try my email above'; react('sad', 2600, 'oh no', true); settle(2700);
       } finally { btn.disabled = false; btn.textContent = 'Send message'; }
     });
   }
