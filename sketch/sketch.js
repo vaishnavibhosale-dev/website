@@ -137,7 +137,7 @@
   const LINES = {
     'Lady Macbeth': ['content', 'so much drama in that one'],
     'Casa Reimagined': ['content', 'Gaud\u00ed made me do it'],
-    'Jewellery in 3D': ['wow', 'go on, spin them'],
+    'Casa Reimagined: Objects of Ornament': ['wow', 'go on, spin them'],
     'Puppet of Tech': ['wow', 'those strings took forever'],
     'Blanco internship': ['happy', 'my first internship!'],
   };
