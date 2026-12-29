@@ -1,0 +1,31 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3-gkfb79yplgw.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/_next/static/chunks/36mttvy38gb5v.js"
+b:"/_next/static/chunks/3931hhwiyy3f3.js"
+c:I[47420,["$3","$a","$b"],"default"]
+d:I[49668,["$3","$a","$b"],"default"]
+e:I[42724,["$3","$a","$b"],"default"]
+f:I[23773,["$3","$a","$b"],"default"]
+10:I[97367,["$3"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$3"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3"],"$16"]
+18:I[27201,["$3"],"IconMark"]
+:HL["/_next/static/chunks/21a0vi9ji-coj.css","style"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Lc",null,{"children":[["$","$Ld",null,{}],["$","$Le",null,{"page":"project"}],["$","main",null,{"className":"Jdhgxq_variable mAEloq_variable","children":["$","$Lf",null,{}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/21a0vi9ji-coj.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/36mttvy38gb5v.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3931hhwiyy3f3.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$8"}}]]
+1:[["children",{"s":"cosplay","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Lady Macbeth: A Narrative Fashion Collection | Vaishnavi Bhosale"}],["$","meta","1",{"name":"description","content":"Lady Macbeth, a narrative fashion collection by Vaishnavi Bhosale: concept, mood board, draping, ideation, final line-up, tech pack, process and the final garment."}],["$","link","2",{"rel":"canonical","href":"https://vaishnavibhosale.com/cosplay"}],["$","meta","3",{"property":"og:title","content":"Lady Macbeth: A Narrative Fashion Collection | Vaishnavi Bhosale"}],["$","meta","4",{"property":"og:description","content":"Lady Macbeth, a narrative fashion collection by Vaishnavi Bhosale: concept, mood board, draping, ideation, final line-up, tech pack, process and the final garment."}],["$","meta","5",{"property":"og:url","content":"https://vaishnavibhosale.com/cosplay"}],["$","meta","6",{"property":"og:site_name","content":"Vaishnavi Bhosale"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://vaishnavibhosale.com/og/cosplay.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Lady Macbeth: A Narrative Fashion Collection | Vaishnavi Bhosale"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Lady Macbeth: A Narrative Fashion Collection | Vaishnavi Bhosale"}],["$","meta","15",{"name":"twitter:description","content":"Lady Macbeth, a narrative fashion collection by Vaishnavi Bhosale: concept, mood board, draping, ideation, final line-up, tech pack, process and the final garment."}],["$","meta","16",{"name":"twitter:image","content":"https://vaishnavibhosale.com/og/cosplay.jpg"}],["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.3n15zax85n72e.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L18","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$8"}},"u":"$@1a","b":"mSi2OZ_GMSx25jpGIJnJ2"}
+12:null
+1a:true
+8:300
+8:C
+6:"$undefined"
+19:"$undefined"
+13:"$undefined"
